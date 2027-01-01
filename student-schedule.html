@@ -1,263 +1,72 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>الجدول الدراسي - مدرسة التسامح</title>
-
-<style>
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
-}
-
-header {
-    background: #1565c0;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-main {
-    padding: 20px 15px;
-}
-
-.box {
-    background: white;
-    max-width: 800px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-}
-
-.info {
-    background: #e3f2fd;
-    padding: 15px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-
-th,
-td {
-    padding: 12px 5px;
-    border-bottom: 1px solid #ddd;
-    text-align: center;
-}
-
-th {
-    background: #1565c0;
-    color: white;
-}
-
-.empty {
-    text-align: center;
-    padding: 20px;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin: 25px;
-    color: #1565c0;
-    text-decoration: none;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدولي الدراسي - مدارس ورياض التسامح الخاصة</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; text-align: center; opacity: 0; transition: opacity 0.35s ease; }
+        body.page-ready { opacity: 1; }
+        header { background: #1565c0; color: #fff; padding: 20px 15px; }
+        header h1 { margin: 0; font-size: 22px; }
+        main { padding: 20px 15px; }
+        .box { background: #fff; max-width: 720px; margin: auto; padding: 20px; border-radius: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 10px 6px; border-bottom: 1px solid #ddd; font-size: 14px; }
+        th { background: #1565c0; color: #fff; }
+        .back { display: inline-block; margin: 20px; color: #1565c0; text-decoration: none; }
+    </style>
 </head>
-
 <body>
-
 <header>
-
-<h1>🏫 مدرسة التسامح الخاصة</h1>
-
-<p>📚 الجدول الدراسي</p>
-
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" class="tasamuh-logo">
+    <h1>مدارس ورياض التسامح الخاصة</h1>
+    <p>🗓️ جدولي الدراسي</p>
 </header>
-
 <main>
-
-<div class="box">
-
-<div class="info">
-
-<h2 id="studentName">
-الطالب
-</h2>
-
-<p>
-🏫 المرحلة:
-<strong id="stage">...</strong>
-</p>
-
-<p>
-📖 الصف:
-<strong id="grade">...</strong>
-</p>
-
-</div>
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>اليوم</th>
-<th>الحصة</th>
-<th>المادة</th>
-<th>المعلم</th>
-
-</tr>
-
-</thead>
-
-<tbody id="scheduleList"></tbody>
-
-</table>
-
-</div>
-
-<a
-href="student-dashboard.html"
-class="back">
-
-⬅ العودة إلى لوحة الطالب
-
-</a>
-
+    <div class="box">
+        <h2 id="studentHeader">الجدول الدراسي</h2>
+        <table>
+            <thead><tr><th>اليوم</th><th>الحصة</th><th>المادة</th></tr></thead>
+            <tbody id="scheduleBody"><tr><td colspan="3">جاري التحميل...</td></tr></tbody>
+        </table>
+    </div>
+    <a href="student-dashboard.html" class="back">⬅ العودة إلى لوحة الطالب</a>
 </main>
+<script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-<script>
+    const studentData = JSON.parse(localStorage.getItem("currentStudentData") || "null");
+    const studentId = localStorage.getItem("studentId");
+    if (!studentId && !studentData) {
+        window.location.replace("student-login.html");
+    }
 
-/* التأكد من دخول الطالب */
+    const tbody = document.getElementById("scheduleBody");
+    document.getElementById("studentHeader").innerText = studentData
+        ? `جدول ${studentData.name} (${studentData.stage} - ${studentData.grade})`
+        : "الجدول الدراسي";
 
-let studentId =
-localStorage.getItem("studentId");
+    async function loadSchedule() {
+        const snap = studentData?.grade
+            ? await getDocs(query(collection(db, "schedules"), where("grade", "==", studentData.grade)))
+            : await getDocs(collection(db, "schedules"));
 
-if (!studentId) {
-
-window.location.replace("student-login.html");
-
-}
-
-
-/* الحصول على بيانات الطلاب */
-
-let students =
-JSON.parse(
-localStorage.getItem("schoolStudents") || "[]"
-);
-
-
-/* البحث عن الطالب */
-
-let student =
-students.find(function(item) {
-
-return item.id === studentId;
-
-});
-
-
-if (!student) {
-
-document.getElementById("studentName").innerText =
-"❌ لم يتم العثور على الطالب";
-
-} else {
-
-document.getElementById("studentName").innerText =
-"👨‍🎓 " + student.name;
-
-document.getElementById("stage").innerText =
-student.stage;
-
-document.getElementById("grade").innerText =
-student.grade;
-
-}
-
-
-/* الحصول على الجدول */
-
-let schedule =
-JSON.parse(
-localStorage.getItem("schoolSchedule") || "[]"
-);
-
-
-/* جدول صف الطالب فقط */
-
-let studentSchedule =
-schedule.filter(function(item) {
-
-return item.stage === student.stage &&
-       item.grade === student.grade;
-
-});
-
-
-let list =
-document.getElementById("scheduleList");
-
-
-if (studentSchedule.length === 0) {
-
-list.innerHTML = `
-
-<tr>
-
-<td colspan="4"
-class="empty">
-
-📭 لا يوجد جدول دراسي لهذا الصف حتى الآن.
-
-</td>
-
-</tr>
-
-`;
-
-} else {
-
-studentSchedule.forEach(function(item) {
-
-let row =
-document.createElement("tr");
-
-row.innerHTML = `
-
-<td>${item.day}</td>
-
-<td>${item.period}</td>
-
-<td>${item.subject}</td>
-
-<td>${item.teacher}</td>
-
-`;
-
-list.appendChild(row);
-
-});
-
-}
-
+        if (snap.empty) {
+            tbody.innerHTML = '<tr><td colspan="3">لا يوجد جدول مسجل لهذا الصف بعد</td></tr>';
+            return;
+        }
+        tbody.innerHTML = "";
+        snap.docs.forEach(d => {
+            const s = d.data();
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${s.day}</td><td>${s.period}</td><td>${s.subject}</td>`;
+            tbody.appendChild(tr);
+        });
+    }
+    loadSchedule();
 </script>
-
+<script src="./school-branding.js"></script>
 </body>
-
 </html>
