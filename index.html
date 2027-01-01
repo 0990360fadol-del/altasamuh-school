@@ -43,22 +43,7 @@
             border: 2px solid #090d16;
             margin-bottom: 22px;
         }
-        .action-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-        .btn {
-            border: none;
-            border-radius: 12px;
-            padding: 11px 18px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .btn-primary { background: #090d16; color: #fff; border: 2px solid #1565c0; }
-        .btn-pink { background: #fdf2f8; color: #9d174d; border: 2px solid #ec4899; }
-        .btn-lime { background: #f7fee7; color: #365314; border: 2px solid #84cc16; }
+        .action-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
         .section-title { text-align: right; margin: 26px 4px 12px; font-size: 18px; font-weight: bold; color: #090d16; }
         .login-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .login-card {
@@ -67,7 +52,6 @@
             border-radius: 18px;
             text-decoration: none;
             color: #090d16;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
             border: 2px solid #090d16;
         }
         .card-primary { border-top: 6px solid #ec4899; }
@@ -85,6 +69,7 @@
         .visitor-card:nth-child(1) { border-top: 5px solid #ec4899; }
         .visitor-card:nth-child(2) { border-top: 5px solid #84cc16; }
         .visitor-card:nth-child(3) { border-top: 5px solid #1565c0; }
+        .visitor-card a { margin-top: 8px; }
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -165,22 +150,22 @@
             <p>متابعة الأبناء والنتائج والمواظبة</p>
         </a>
     </section>
-    <div class="section-title"><span>صلاحيات الزوار قبل تسجيل الدخول</span></div>
+    <div class="section-title"><span>الخدمات الأكاديمية والاعتمادات</span></div>
     <section class="visitor-grid">
         <div class="visitor-card">
             <h3>📚 الصفوف والمواد</h3>
             <p>إدارة الصفوف والمواد والاختبارات واعتماد النتائج.</p>
-            <a href="admin-classes-exams.html">فتح الإدارة الأكاديمية ←</a>
+            <a href="admin-classes-exams.html" class="btn btn-academic">🏫 الإدارة الأكاديمية ←</a>
         </div>
         <div class="visitor-card">
             <h3>🧮 نتائج المعلم</h3>
             <p>حساب النتيجة والترتيب التلقائي والإرسال للمدير.</p>
-            <a href="teacher-results.html">فتح نافذة النتائج ←</a>
+            <a href="teacher-results.html" class="btn btn-lime">🧮 نافذة النتائج ←</a>
         </div>
         <div class="visitor-card">
             <h3>✅ اعتماد الحسابات</h3>
             <p>مراجعة وقبول أو رفض طلبات المعلمين والطلاب.</p>
-            <a href="admin-approvals.html">فتح الاعتمادات ←</a>
+            <a href="admin-approvals.html" class="btn btn-pink">✅ الاعتمادات ←</a>
         </div>
     </section>
 </main>
