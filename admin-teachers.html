@@ -2,562 +2,228 @@
 <html lang="ar" dir="rtl">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>إدارة المعلمين - مدرسة التسامح</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المعلمين - مدارس ورياض التسامح الخاصة</title>
     <style>
-
         body {
             margin: 0;
             font-family: Arial, sans-serif;
             background: #f4f6f8;
+            text-align: center;
         }
-
         header {
             background: #1565c0;
             color: white;
-            text-align: center;
-            padding: 25px 15px;
+            padding: 20px 15px;
         }
-
+        header img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: white;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
         main {
             padding: 20px 15px;
         }
-
         .box {
             background: white;
             max-width: 700px;
-            margin: auto;
+            margin: 0 auto 20px;
             padding: 20px;
             border-radius: 15px;
             box-shadow: 0 3px 10px rgba(0,0,0,0.1);
         }
-
-        input,
-        select {
+        input, select {
             width: 90%;
-            padding: 12px;
-            margin: 7px 0;
+            padding: 13px;
+            margin: 8px 0;
             border: 1px solid #ddd;
-            border-radius: 8px;
+            border-radius: 9px;
             font-size: 16px;
         }
-
         button {
-            padding: 12px 20px;
+            width: 95%;
+            padding: 13px;
+            margin-top: 10px;
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
             background: #1565c0;
             color: white;
-            font-size: 16px;
-            margin-top: 10px;
+            font-size: 17px;
+            cursor: pointer;
         }
-
         table {
             width: 100%;
-            margin-top: 25px;
             border-collapse: collapse;
-            background: white;
+            margin-top: 15px;
         }
-
-        th,
-        td {
+        th, td {
             padding: 10px 5px;
             border-bottom: 1px solid #ddd;
             text-align: center;
+            font-size: 14px;
         }
-
         th {
             background: #1565c0;
             color: white;
         }
-
         .delete {
             background: #d32f2f;
-            padding: 7px 10px;
+            padding: 6px 10px;
             font-size: 13px;
+            width: auto;
+            margin-top: 0;
         }
-
-        .back {
-            display: block;
-            text-align: center;
-            margin: 25px;
-            color: #1565c0;
-        }
-
         #message {
-            text-align: center;
             font-weight: bold;
-            margin-top: 15px;
+            margin-top: 12px;
         }
-
+        .back {
+            display: inline-block;
+            margin: 20px;
+            color: #1565c0;
+            text-decoration: none;
+        }
     </style>
-
 </head>
-
 
 <body>
 
-
 <header>
-
-    <h1>🏫 مدرسة التسامح الخاصة</h1>
-
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
+    <h1>مدارس ورياض التسامح الخاصة</h1>
     <p>👨‍🏫 إدارة المعلمين</p>
-
 </header>
 
-
 <main>
-
-
-<div class="box">
-
-    <h2>➕ إضافة معلم</h2>
-
-
-    <input
-        type="text"
-        id="teacherName"
-        placeholder="اسم المعلم"
-    >
-
-
-    <input
-        type="text"
-        id="teacherId"
-        placeholder="رقم المعلم"
-    >
-
-
-    <select id="subject">
-
-        <option value="">
-            اختر المادة
-        </option>
-
-        <option>
-            التربية الإسلامية
-        </option>
-
-        <option>
-            اللغة العربية
-        </option>
-
-        <option>
-            الرياضيات
-        </option>
-
-        <option>
-            اللغة الإنجليزية
-        </option>
-
-        <option>
-            العلوم
-        </option>
-
-        <option>
-            الجغرافيا
-        </option>
-
-        <option>
-            التاريخ
-        </option>
-
-        <option>
-            التقنية
-        </option>
-
-    </select>
-
-
-    <select id="stage">
-
-        <option value="">
-            اختر المرحلة
-        </option>
-
-        <option>
-            المرحلة الابتدائية
-        </option>
-
-        <option>
-            المرحلة المتوسطة
-        </option>
-
-    </select>
-
-
-    <select id="grade">
-
-        <option value="">
-            اختر الصف
-        </option>
-
-        <option>
-            الصف الأول
-        </option>
-
-        <option>
-            الصف الثاني
-        </option>
-
-        <option>
-            الصف الثالث
-        </option>
-
-        <option>
-            الصف الرابع
-        </option>
-
-        <option>
-            الصف الخامس
-        </option>
-
-        <option>
-            الصف السادس
-        </option>
-
-        <option>
-            الأول متوسط
-        </option>
-
-        <option>
-            الثاني متوسط
-        </option>
-
-        <option>
-            الثالث متوسط
-        </option>
-
-    </select>
-
-
-    <button onclick="addTeacher()">
-
-        💾 حفظ المعلم
-
-    </button>
-
-
-    <p id="message"></p>
-
-</div>
-
-
-<div class="box" style="margin-top:20px;">
-
-    <h2>📋 قائمة المعلمين</h2>
-
-
-    <table>
-
-        <thead>
-
-            <tr>
-
-                <th>الاسم</th>
-
-                <th>الرقم</th>
-
-                <th>المادة</th>
-
-                <th>الصف</th>
-
-                <th>حذف</th>
-
-            </tr>
-
-        </thead>
-
-
-        <tbody id="teachersList">
-
-        </tbody>
-
-    </table>
-
-</div>
-
-
-<a href="admin-dashboard.html"
-   class="back">
-
-    ⬅ العودة إلى لوحة الإدارة
-
-</a>
-
-
+    <div class="box">
+        <h2>➕ إضافة معلم جديد</h2>
+        <input type="text" id="teacherId" placeholder="رقم المعلم (مثال: T001)">
+        <input type="text" id="teacherName" placeholder="اسم المعلم">
+        <input type="text" id="subject" placeholder="المادة (مثال: العلوم)">
+        <select id="stage">
+            <option value="">اختر المرحلة</option>
+            <option value="الابتدائية">المرحلة الابتدائية</option>
+            <option value="المتوسطة">المرحلة المتوسطة</option>
+        </select>
+        <input type="text" id="grade" placeholder="الصف (مثال: الثاني متوسط)">
+        <button id="saveTeacherBtn">💾 حفظ المعلم</button>
+        <p id="message"></p>
+    </div>
+
+    <div class="box">
+        <h2>📋 قائمة المعلمين</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>الرقم</th>
+                    <th>الاسم</th>
+                    <th>المادة</th>
+                    <th>المرحلة</th>
+                    <th>الصف</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="teachersList">
+                <tr><td colspan="6">جاري التحميل...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a href="admin-dashboard.html" class="back">⬅ العودة إلى لوحة الإدارة</a>
 </main>
 
+<script type="module">
+import { db } from "./firebase-config.js";
+import {
+    collection,
+    addDoc,
+    deleteDoc,
+    doc,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-<script>
-
-
-function getTeachers() {
-
-    let teachers =
-        localStorage.getItem(
-            "schoolTeachers"
-        );
-
-    if (teachers) {
-
-        return JSON.parse(teachers);
-
-    }
-
-    return [];
-
+if (localStorage.getItem("adminLoggedIn") !== "true") {
+    window.location.replace("admin-login.html");
 }
 
-
-function saveTeachers(teachers) {
-
-    localStorage.setItem(
-        "schoolTeachers",
-        JSON.stringify(teachers)
-    );
-
-}
-
-
-function addTeacher() {
-
-
-    let name =
-        document.getElementById(
-            "teacherName"
-        ).value.trim();
-
-
-    let id =
-        document.getElementById(
-            "teacherId"
-        ).value.trim();
-
-
-    let subject =
-        document.getElementById(
-            "subject"
-        ).value;
-
-
-    let stage =
-        document.getElementById(
-            "stage"
-        ).value;
-
-
-    let grade =
-        document.getElementById(
-            "grade"
-        ).value;
-
-
-    if (
-        !name ||
-        !id ||
-        !subject ||
-        !stage ||
-        !grade
-    ) {
-
-        document.getElementById(
-            "message"
-        ).innerText =
-            "⚠️ أكمل جميع بيانات المعلم.";
-
-        return;
-
-    }
-
-
-    let teachers = getTeachers();
-
-
-    let exists =
-        teachers.some(
-            function(teacher) {
-
-                return teacher.id === id;
-
-            }
-        );
-
-
-    if (exists) {
-
-        document.getElementById(
-            "message"
-        ).innerText =
-            "⚠️ رقم المعلم موجود مسبقًا.";
-
-        return;
-
-    }
-
-
-    teachers.push({
-
-        name: name,
-
-        id: id,
-
-        subject: subject,
-
-        stage: stage,
-
-        grade: grade
-
-    });
-
-
-    saveTeachers(teachers);
-
-
-    document.getElementById(
-        "teacherName"
-    ).value = "";
-
-
-    document.getElementById(
-        "teacherId"
-    ).value = "";
-
-
-    document.getElementById(
-        "subject"
-    ).value = "";
-
-
-    document.getElementById(
-        "stage"
-    ).value = "";
-
-
-    document.getElementById(
-        "grade"
-    ).value = "";
-
-
-    document.getElementById(
-        "message"
-    ).innerText =
-        "✅ تم حفظ المعلم بنجاح.";
-
-
-    displayTeachers();
-
-}
-
-
-function displayTeachers() {
-
-
-    let teachers =
-        getTeachers();
-
-
-    let list =
-        document.getElementById(
-            "teachersList"
-        );
-
-
-    list.innerHTML = "";
-
-
-    if (teachers.length === 0) {
-
-        list.innerHTML =
-            "<tr><td colspan='5'>لا يوجد معلمون حتى الآن</td></tr>";
-
-        return;
-
-    }
-
-
-    teachers.forEach(
-        function(teacher, index) {
-
-
-            let row =
-                document.createElement(
-                    "tr"
-                );
-
-
-            row.innerHTML = `
-
-                <td>
-                    ${teacher.name}
-                </td>
-
-                <td>
-                    ${teacher.id}
-                </td>
-
-                <td>
-                    ${teacher.subject}
-                </td>
-
-                <td>
-                    ${teacher.grade}
-                </td>
-
-                <td>
-
-                    <button
-                        class="delete"
-                        onclick="deleteTeacher(${index})">
-
-                        حذف
-
-                    </button>
-
-                </td>
-
-            `;
-
-
-            list.appendChild(row);
-
+async function displayTeachers() {
+    const list = document.getElementById("teachersList");
+    list.innerHTML = '<tr><td colspan="6">جاري التحميل...</td></tr>';
+
+    try {
+        const snapshot = await getDocs(collection(db, "teachers"));
+        if (snapshot.empty) {
+            list.innerHTML = '<tr><td colspan="6">لا يوجد معلمون مسجلون بعد</td></tr>';
+            return;
         }
-    );
 
+        list.innerHTML = "";
+        snapshot.docs.forEach(teacherDoc => {
+            const t = teacherDoc.data();
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${t.id}</td>
+                <td>${t.name}</td>
+                <td>${t.subject}</td>
+                <td>${t.stage}</td>
+                <td>${t.grade}</td>
+                <td><button class="delete" data-id="${teacherDoc.id}">حذف</button></td>
+            `;
+            list.appendChild(row);
+        });
+
+        document.querySelectorAll(".delete").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                await deleteDoc(doc(db, "teachers", btn.dataset.id));
+                displayTeachers();
+            });
+        });
+    } catch (error) {
+        console.error(error);
+        list.innerHTML = '<tr><td colspan="6">❌ خطأ في تحميل البيانات</td></tr>';
+    }
 }
 
+document.getElementById("saveTeacherBtn").addEventListener("click", async () => {
+    const msg = document.getElementById("message");
+    const id = document.getElementById("teacherId").value.trim();
+    const name = document.getElementById("teacherName").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const stage = document.getElementById("stage").value;
+    const grade = document.getElementById("grade").value.trim();
 
-function deleteTeacher(index) {
+    if (!id || !name || !subject || !stage || !grade) {
+        msg.innerText = "⚠️ أكمل جميع الحقول.";
+        return;
+    }
 
-
-    let teachers =
-        getTeachers();
-
-
-    teachers.splice(index, 1);
-
-
-    saveTeachers(teachers);
-
-
-    displayTeachers();
-
-}
-
+    try {
+        await addDoc(collection(db, "teachers"), { id, name, subject, stage, grade });
+        msg.innerText = "✅ تم حفظ المعلم في قاعدة البيانات السحابية.";
+        document.getElementById("teacherId").value = "";
+        document.getElementById("teacherName").value = "";
+        document.getElementById("subject").value = "";
+        document.getElementById("stage").value = "";
+        document.getElementById("grade").value = "";
+        displayTeachers();
+    } catch (error) {
+        console.error(error);
+        msg.innerText = "❌ تعذّر حفظ المعلم.";
+    }
+});
 
 displayTeachers();
-
-
 </script>
 
-
 </body>
-
 </html>
