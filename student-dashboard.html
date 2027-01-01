@@ -1,295 +1,254 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>لوحة الطالب - مدرسة التسامح</title>
-
-<style>
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
-}
-
-header {
-    background: #1565c0;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-header h1 {
-    margin: 0;
-}
-
-main {
-    padding: 20px 15px;
-}
-
-.welcome {
-    background: white;
-    max-width: 700px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-}
-
-.info {
-    background: #e3f2fd;
-    padding: 15px;
-    border-radius: 12px;
-    margin-top: 15px;
-}
-
-.dashboard {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    max-width: 700px;
-    margin: 25px auto;
-}
-
-.card {
-    background: white;
-    padding: 22px 10px;
-    border-radius: 15px;
-    text-align: center;
-    text-decoration: none;
-    color: #222;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-}
-
-.card span {
-    font-size: 38px;
-}
-
-.card h3 {
-    color: #1565c0;
-}
-
-.logout {
-    display: block;
-    margin: 25px auto;
-    padding: 13px 30px;
-    border: none;
-    border-radius: 10px;
-    background: #d32f2f;
-    color: white;
-    font-size: 16px;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الطالب - مدارس ورياض التسامح الخاصة</title>
+    <link rel="stylesheet" href="stage-theme.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #090d16; }
+        header {
+            padding: 24px 14px;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(125deg, #090d16 0%, #0d47a1 55%, #111827 100%);
+        }
+        header img {
+            width: 68px;
+            height: 68px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 14px;
+            padding: 4px;
+            border: 2px solid #090d16;
+        }
+        header h1 { margin: 8px 0 6px; font-size: 22px; }
+        main { max-width: 1040px; margin: 18px auto 40px; padding: 0 12px; display: grid; gap: 16px; }
+        .card {
+            background: #fff;
+            border: 2px solid #090d16;
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+        }
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        label { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; }
+        select, input {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1.5px solid #090d16;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; }
+        th { background: #090d16; color: #fff; }
+        .badge-ok {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .print-head {
+            display: none;
+            border: 2px solid #090d16;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-weight: 800;
+        }
+        footer {
+            background: #090d16;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            border-top: 3px solid #a3e635;
+        }
+        @media print {
+            @page { size: A4 portrait; margin: 10mm; }
+            header, .no-print, footer { display: none !important; }
+            .print-head { display: block !important; }
+            .card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+        }
+    </style>
 </head>
-
-<body>
-
+<body data-stage="all">
 <header>
-
-<h1>🏫 مدرسة التسامح الخاصة</h1>
-
-<p>👨‍🎓 لوحة الطالب</p>
-
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
+    <h1>بوابة الطالب — مدارس ورياض التسامح الخاصة</h1>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+        <a href="parent-dashboard.html" class="pill pill-dark">👨‍👩‍👧 بوابة ولي الأمر</a>
+        <a href="index.html" class="pill">⬅ الرئيسية</a>
+    </div>
 </header>
 
-
 <main>
+    <section class="card no-print">
+        <div class="filter-row">
+            <div>
+                <label for="stageFilter">المرحلة الدراسية</label>
+                <select id="stageFilter">
+                    <option value="all">كل المراحل</option>
+                    <option value="primary">الابتدائية (بمبي × أسود)</option>
+                    <option value="middle">المتوسطة (ليموني × أسود)</option>
+                </select>
+            </div>
+            <div>
+                <label for="examFilter">الكشف المعتمد</label>
+                <select id="examFilter">
+                    <option value="">كل الكشوف المعتمدة</option>
+                </select>
+            </div>
+            <div>
+                <label for="studentSearch">بحث باسم الطالب</label>
+                <input type="text" id="studentSearch" placeholder="اكتب اسم الطالب للعرض الفوري...">
+            </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <span id="studentStatus" style="font-weight:800;font-size:13px;color:#0d47a1;">⏳ جاري تحميل الكشوف المعتمدة...</span>
+            <button type="button" class="btn btn-print" onclick="window.print()">🖨️ طباعة النتيجة المعتمدة</button>
+        </div>
+    </section>
 
-<div class="welcome">
-
-<h2>
-مرحبًا
-<span id="studentName">بالطالب</span>
-👋
-</h2>
-
-<div class="info">
-
-<p>
-🆔 الرقم الدراسي:
-<strong id="studentId">...</strong>
-</p>
-
-<p>
-🏫 المرحلة:
-<strong id="stage">...</strong>
-</p>
-
-<p>
-📖 الصف:
-<strong id="grade">...</strong>
-</p>
-
-</div>
-
-</div>
-
-
-<div class="dashboard">
-
-
-<a href="#" class="card">
-
-<span>📚</span>
-
-<h3>موادي</h3>
-
-<p>المواد الدراسية</p>
-
-</a>
-
-
-<a href="#" class="card">
-
-<span>📝</span>
-
-<h3>الاختبارات</h3>
-
-<p>الاختبارات المتاحة</p>
-
-</a>
-
-
-<a href="student-grades.html" class="card">
-
-<span>📊</span>
-
-<h3>درجاتي</h3>
-
-<p>عرض النتائج والدرجات</p>
-
-</a>
-
-
-<a href="#" class="card">
-
-<span>📢</span>
-
-<h3>الإعلانات</h3>
-
-<p>إعلانات المدرسة</p>
-
-</a>
-
-
-<a href="#" class="card">
-
-<span>👤</span>
-
-<h3>بياناتي</h3>
-
-<p>بيانات الطالب</p>
-
-</a>
-
-
-<a href="student-schedule.html" class="card">
-
-<span>📅</span>
-
-<h3>الجدول الدراسي</h3>
-
-<p>جدول الحصص</p>
-
-</a>
-
-</div>
-
-
-<button
-class="logout"
-onclick="logoutStudent()">
-
-🚪 تسجيل الخروج
-
-</button>
-
+    <section class="card table-wrap">
+        <div class="print-head">
+            <div>بسم الله الرحمن الرحيم</div>
+            <div>وزارة التعليم والتربية الوطنية — مدرسة التسامح الخاصة بنين &amp; بنات</div>
+            <div style="font-size:12.5px;font-weight:700;">محلية شرق النيل — السودان | كشف نتيجة طالب معتمد</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>الترتيب</th>
+                    <th>اسم الطالب</th>
+                    <th>الصف / المرحلة</th>
+                    <th>الاختبار</th>
+                    <th>المجموع</th>
+                    <th>النسبة</th>
+                    <th>التقدير</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody id="studentResultsBody"></tbody>
+        </table>
+    </section>
 </main>
 
+<footer>© 2027 مدارس ورياض التسامح الخاصة — بوابة الطالب</footer>
 
-<script>
+<script type="module">
+    import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { db } from "./firebase-config.js";
 
-/* بيانات الطالب */
+    const stageFilter = document.getElementById("stageFilter");
+    const examFilter = document.getElementById("examFilter");
+    const studentSearch = document.getElementById("studentSearch");
+    const bodyEl = document.getElementById("studentResultsBody");
+    const statusEl = document.getElementById("studentStatus");
 
-let studentId =
-localStorage.getItem("studentId");
+    let approvedSheets = [];
 
-let studentName =
-localStorage.getItem("studentName");
+    function isApproved(status) {
+        return status === "approved_by_principal" || status === "approved";
+    }
 
+    async function loadApprovedSheets() {
+        try {
+            const q = query(collection(db, "results_submissions"), where("status", "==", "approved_by_principal"));
+            const snap = await getDocs(q);
+            approvedSheets = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            statusEl.style.color = "#166534";
+            statusEl.textContent = `✅ تم تحميل ${approvedSheets.length} كشفاً معتمداً من الإدارة.`;
+        } catch (_) {
+            const local = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
+            approvedSheets = local.filter((x) => isApproved(x.status));
+            statusEl.style.color = "#92400e";
+            statusEl.textContent = `⚠️ عرض الكشوف المعتمدة المتاحة محلياً (${approvedSheets.length}).`;
+        }
 
-/* بيانات الطلاب */
+        const params = new URLSearchParams(window.location.search);
+        const qStage = params.get("stage");
+        if (qStage === "primary" || qStage === "middle") {
+            stageFilter.value = qStage;
+            if (window.setTasamuhStage) window.setTasamuhStage(qStage);
+        }
 
-let students =
-JSON.parse(
-localStorage.getItem("schoolStudents")
-|| "[]"
-);
+        const studentInfo = JSON.parse(localStorage.getItem("studentInfo") || "{}");
+        if (studentInfo.name && !studentSearch.value) {
+            studentSearch.value = studentInfo.name;
+        }
 
+        examFilter.innerHTML = `<option value="">كل الكشوف المعتمدة</option>` +
+            approvedSheets.map((s) => `<option value="${s.id || s.examTitle}">${s.examTitle || "كشف"} (${s.gradeName || ""})</option>`).join("");
 
-/* البحث عن الطالب */
+        renderRows();
+    }
 
-let student =
-students.find(function(item) {
+    function renderRows() {
+        const stg = stageFilter.value;
+        const exm = examFilter.value;
+        const qName = studentSearch.value.trim().toLowerCase();
 
-return item.id === studentId;
+        const rows = [];
+        approvedSheets.forEach((sheet) => {
+            if (stg !== "all" && sheet.stage !== stg) return;
+            if (exm && (sheet.id || sheet.examTitle) !== exm) return;
+            (sheet.results || []).forEach((r) => {
+                if (qName && !String(r.name || "").toLowerCase().includes(qName)) return;
+                rows.push({
+                    rank: r.rank,
+                    name: r.name,
+                    gradeName: sheet.gradeName || sheet.stage || "-",
+                    examTitle: sheet.examTitle || "-",
+                    total: `${r.total ?? "-"} / ${r.totalMax ?? "-"}`,
+                    percentage: `${r.percentage ?? "-"}%`,
+                    rating: r.rating || "-",
+                    passed: r.passed
+                });
+            });
+        });
 
-});
+        bodyEl.innerHTML = rows.length
+            ? rows.map((r) => `
+                <tr>
+                    <td><strong>${r.rank ?? "-"}</strong></td>
+                    <td>${r.name || "-"}</td>
+                    <td>${r.gradeName}</td>
+                    <td>${r.examTitle}</td>
+                    <td><strong>${r.total}</strong></td>
+                    <td>${r.percentage}</td>
+                    <td>${r.rating}</td>
+                    <td><span class="badge-ok">${r.passed ? "ناجح" : "يحتاج متابعة"}</span></td>
+                </tr>
+            `).join("")
+            : `<tr><td colspan="8">لا توجد نتائج معتمدة من الإدارة مطابقة للبحث حالياً.</td></tr>`;
+    }
 
+    stageFilter.addEventListener("change", () => {
+        if (stageFilter.value !== "all" && window.setTasamuhStage) {
+            window.setTasamuhStage(stageFilter.value);
+        }
+        renderRows();
+    });
+    examFilter.addEventListener("change", renderRows);
+    studentSearch.addEventListener("input", renderRows);
 
-if (student) {
-
-document.getElementById(
-"studentName"
-).innerText =
-student.name;
-
-document.getElementById(
-"studentId"
-).innerText =
-student.id;
-
-document.getElementById(
-"stage"
-).innerText =
-student.stage;
-
-document.getElementById(
-"grade"
-).innerText =
-student.grade;
-
-}
-
-
-/* تسجيل الخروج */
-
-function logoutStudent() {
-
-localStorage.removeItem(
-"studentId"
-);
-
-localStorage.removeItem(
-"studentName"
-);
-
-window.location.href =
-"index.html";
-
-}
-
+    loadApprovedSheets();
 </script>
-
+<script src="./school-branding.js"></script>
+<script src="./stage-theme.js"></script>
+<script src="./tasamuh-bridge.js"></script>
 </body>
-
 </html>
