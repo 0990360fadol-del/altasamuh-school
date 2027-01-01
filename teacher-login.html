@@ -1,159 +1,102 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>دخول المعلم - مدارس ورياض التسامح الخاصة</title>
+    <link rel="stylesheet" href="stage-theme.css">
     <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            text-align: center;
-        }
-        header {
-            background: #1565c0;
-            color: white;
-            padding: 25px 15px;
-        }
-        header img {
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-            background: white;
-            border-radius: 12px;
-            padding: 4px;
-            margin-bottom: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-        header h1 {
-            margin: 0;
-            font-size: 22px;
-        }
-        main {
-            padding: 30px 15px;
-        }
-        .login-box {
-            background: white;
-            max-width: 420px;
-            margin: auto;
-            padding: 30px 20px;
-            border-radius: 18px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-        }
-        .icon {
-            font-size: 65px;
-        }
-        input {
-            width: 90%;
-            padding: 13px;
-            margin: 8px 0;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 16px;
-        }
-        button {
-            width: 95%;
-            padding: 14px;
-            margin-top: 15px;
-            border: none;
-            border-radius: 10px;
-            background: #1565c0;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-        }
-        button:disabled {
-            background: #90caf9;
-        }
-        #message {
-            margin-top: 15px;
-            font-weight: bold;
-        }
-        .back {
-            display: block;
-            margin: 25px;
-            color: #1565c0;
-            text-decoration: none;
-        }
+        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; text-align: center; }
+        header { padding: 24px 14px; color: #fff; }
+        main { padding: 26px 14px; }
+        .box { background: #fff; max-width: 430px; margin: auto; padding: 24px 20px; border-radius: 18px; border: 2px solid #090d16; box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
+        input { width: 94%; padding: 12px; margin: 8px 0; border: 1.5px solid #090d16; border-radius: 10px; font-size: 15px; }
+        button { width: 96%; padding: 12px; margin-top: 10px; border: 2px solid #090d16; border-radius: 10px; background: #090d16; color: #a3e635; font-size: 16px; font-weight: bold; cursor: pointer; }
+        #msg { margin-top: 12px; font-weight: bold; font-size: 14px; color: #b91c1c; }
     </style>
 </head>
-
-<body>
-
+<body data-stage="middle">
 <header>
-    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
-    <h1>مدارس ورياض التسامح الخاصة</h1>
-    <p>نظام المعلم</p>
+    <img src="logo.png" alt="شعار المدرسة" style="width:68px;height:68px;background:#fff;border-radius:14px;padding:4px;">
+    <h1>بوابة المعلم — مدارس ورياض التسامح الخاصة</h1>
 </header>
-
 <main>
-    <div class="login-box">
-        <div class="icon">👨‍🏫</div>
-        <h2>دخول المعلم</h2>
-        <p>أدخل رقم المعلم</p>
-
-        <input type="text" id="teacherId" placeholder="مثال: T001">
-
-        <button id="loginBtn">🔐 دخول</button>
-
-        <div id="message"></div>
+    <div class="box">
+        <h2>👨‍🏫 دخول المعلم</h2>
+        <form id="teacherLoginForm">
+            <input type="email" id="teacherEmail" placeholder="البريد الإلكتروني للمعلم" required>
+            <input type="password" id="teacherPassword" placeholder="كلمة المرور" required>
+            <input type="text" id="teacherName" placeholder="الاسم الكامل (اختياري لأول مرة)">
+            <button type="submit" id="teacherLoginBtn">دخول وإرسال حالة للمدير</button>
+        </form>
+        <div id="msg"></div>
+        <div style="margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+            <a href="teacher-results.html">🧮 نافذة حساب النتائج</a>
+            <a href="index.html">⬅ الرئيسية</a>
+        </div>
     </div>
-
-    <a href="index.html" class="back">⬅ العودة إلى الرئيسية</a>
 </main>
-
 <script type="module">
-import { db } from "./firebase-config.js";
-import {
-    collection,
-    query,
-    where,
-    getDocs
-} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { collection, query, where, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { auth, db } from "./firebase-config.js";
 
-const loginBtn = document.getElementById("loginBtn");
-const messageEl = document.getElementById("message");
+    const form = document.getElementById("teacherLoginForm");
+    const msg = document.getElementById("msg");
 
-loginBtn.addEventListener("click", async () => {
-    const teacherId = document.getElementById("teacherId").value.trim();
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("teacherEmail").value.trim().toLowerCase();
+        const password = document.getElementById("teacherPassword").value;
+        const fullName = document.getElementById("teacherName").value.trim() || email.split("@")[0];
 
-    if (!teacherId) {
-        messageEl.innerText = "⚠️ أدخل رقم المعلم.";
-        return;
-    }
+        msg.style.color = "#0d47a1";
+        msg.textContent = "⏳ جاري التحقق من الحساب...";
 
-    loginBtn.disabled = true;
-    messageEl.innerText = "⏳ جاري التحقق من البيانات...";
+        try {
+            const cred = await signInWithEmailAndPassword(auth, email, password);
 
-    try {
-        const q = query(
-            collection(db, "teachers"),
-            where("id", "==", teacherId)
-        );
-        const snapshot = await getDocs(q);
+            // التحقق هل يوجد طلب للمعلم مسبقاً في Firestore
+            const q = query(collection(db, "account_requests"), where("uid", "==", cred.user.uid));
+            const snap = await getDocs(q);
 
-        if (snapshot.empty) {
-            messageEl.innerText = "❌ رقم المعلم غير موجود.";
-            loginBtn.disabled = false;
-            return;
+            let status = "pending_approval";
+            if (snap.empty) {
+                const reqDoc = {
+                    uid: cred.user.uid,
+                    role: "teacher",
+                    fullName,
+                    email,
+                    status: "pending_approval",
+                    lastLoginAt: new Date().toISOString(),
+                    createdAt: serverTimestamp()
+                };
+                await addDoc(collection(db, "account_requests"), reqDoc);
+            } else {
+                status = snap.docs[0].data().status || "pending_approval";
+            }
+
+            localStorage.setItem("teacherSession", JSON.stringify({
+                uid: cred.user.uid,
+                email,
+                fullName,
+                status
+            }));
+
+            if (status === "approved" || status === "active") {
+                window.location.href = "teacher-results.html";
+            } else {
+                msg.style.color = "#b45309";
+                msg.textContent = "⏳ تم تسجيل دخولك وحسابك الآن بانتظار اعتماد المدير من لوحة الإدارة.";
+                setTimeout(() => { window.location.href = "teacher-results.html"; }, 1400);
+            }
+        } catch (err) {
+            msg.style.color = "#b91c1c";
+            msg.textContent = "❌ تعذّر الدخول: " + (err?.message || "تحقق من البريد وكلمة المرور.");
         }
-
-        const teacherData = snapshot.docs[0].data();
-
-        localStorage.setItem("teacherLoggedIn", "true");
-        localStorage.setItem("currentTeacherId", teacherData.id);
-        localStorage.setItem("currentTeacherData", JSON.stringify(teacherData));
-
-        window.location.href = "teacher-dashboard.html";
-    } catch (error) {
-        console.error(error);
-        messageEl.innerText = "❌ تعذّر الاتصال بقاعدة البيانات.";
-        loginBtn.disabled = false;
-    }
-});
+    });
 </script>
-
+<script src="./stage-theme.js"></script>
+<script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
