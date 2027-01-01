@@ -21,28 +21,23 @@
         normalizeStage(localStorage.getItem("tasamuhTheme")) ||
         "all";
 
+    const oldStyle = document.getElementById("tasamuh-force-theme");
+    if (oldStyle) oldStyle.remove();
+
     const styleTag = document.createElement("style");
     styleTag.id = "tasamuh-force-theme";
     styleTag.textContent = `
-        :root {
-            --tasamuh-ink: #090d16;
-            --tasamuh-pink: #ec4899;
-            --tasamuh-pink-dark: #9d174d;
-            --tasamuh-lime: #a3e635;
-            --tasamuh-lime-dark: #365314;
-            --tasamuh-blue: #1565c0;
-        }
         body[data-stage="all"], body:not([data-stage]) {
             background:
-                radial-gradient(circle at 12% 8%, rgba(236,72,153,0.16), transparent 36%),
-                radial-gradient(circle at 88% 10%, rgba(163,230,53,0.20), transparent 38%),
+                radial-gradient(circle at 12% 8%, rgba(236,72,153,0.18), transparent 36%),
+                radial-gradient(circle at 88% 10%, rgba(163,230,53,0.22), transparent 38%),
                 #f1f5f9 !important;
         }
         body[data-stage="primary"] {
-            background: radial-gradient(circle at 15% 10%, rgba(236,72,153,0.28), transparent 45%), #090d16 !important;
+            background: radial-gradient(circle at 15% 10%, rgba(236,72,153,0.32), transparent 45%), #090d16 !important;
         }
         body[data-stage="middle"] {
-            background: radial-gradient(circle at 85% 10%, rgba(163,230,53,0.26), transparent 45%), #090d16 !important;
+            background: radial-gradient(circle at 85% 10%, rgba(163,230,53,0.30), transparent 45%), #090d16 !important;
         }
         body[data-stage="primary"] header {
             background: linear-gradient(130deg, #090d16 0%, #111827 58%, #9d174d 100%) !important;
@@ -58,6 +53,12 @@
             background: linear-gradient(125deg, #090d16 0%, #0d47a1 50%, #111827 100%) !important;
             border-bottom: 4px solid #a3e635 !important;
             color: #fff !important;
+        }
+        body[data-stage="primary"] .card, body[data-stage="primary"] .box, body[data-stage="primary"] .panel, body[data-stage="primary"] table {
+            border-color: #ec4899 !important;
+        }
+        body[data-stage="middle"] .card, body[data-stage="middle"] .box, body[data-stage="middle"] .panel, body[data-stage="middle"] table {
+            border-color: #a3e635 !important;
         }
         .tasamuh-bridge-bar {
             display: flex;
@@ -117,12 +118,21 @@
             bar.appendChild(a);
         }
 
-        if (isAdminPage && !path.includes("admin-classes-exams")) {
-            const a = document.createElement("a");
-            a.href = "admin-classes-exams.html";
-            a.className = "tasamuh-bridge-btn dark";
-            a.textContent = "🏫 الصفوف والاختبارات والاعتماد";
-            bar.appendChild(a);
+        if (isAdminPage) {
+            if (!path.includes("admin-classes-exams")) {
+                const a1 = document.createElement("a");
+                a1.href = "admin-classes-exams.html";
+                a1.className = "tasamuh-bridge-btn dark";
+                a1.textContent = "🏫 الصفوف والاختبارات";
+                bar.appendChild(a1);
+            }
+            if (!path.includes("admin-approvals")) {
+                const a2 = document.createElement("a");
+                a2.href = "admin-approvals.html";
+                a2.className = "tasamuh-bridge-btn pink";
+                a2.textContent = "✅ اعتماد المعلمين";
+                bar.appendChild(a2);
+            }
         }
 
         bar.addEventListener("click", (e) => {
