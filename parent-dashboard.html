@@ -5,14 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بوابة ولي الأمر - مدارس ورياض التسامح الخاصة</title>
     <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
     <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #090d16; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            color: #1e293b;
+        }
         header {
-            padding: 24px 14px;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            padding: 24px 12px;
             text-align: center;
             color: #fff;
-            background: linear-gradient(125deg, #090d16 0%, #0d47a1 55%, #111827 100%);
         }
         header img {
             width: 68px;
@@ -21,34 +32,51 @@
             background: #fff;
             border-radius: 14px;
             padding: 4px;
-            border: 2px solid #090d16;
+            border: 1.5px solid #cbd5e1;
         }
-        header h1 { margin: 8px 0 6px; font-size: 22px; }
-        main { max-width: 1040px; margin: 18px auto 40px; padding: 0 12px; display: grid; gap: 16px; }
+        header h1 { margin: 8px 0 6px; font-size: clamp(18px, 3.4vw, 22px); }
+        main {
+            width: 100%;
+            max-width: 1040px;
+            margin: 16px auto 36px;
+            padding: 0 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 14px;
+            overflow-x: clip;
+        }
         .card {
             background: #fff;
-            border: 2px solid #090d16;
-            border-radius: 18px;
-            padding: 16px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            min-width: 0;
+            max-width: 100%;
         }
         .form-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
             gap: 10px;
         }
-        label { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; }
+        label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
         input, select {
             width: 100%;
+            min-width: 0;
             padding: 9px 10px;
-            border: 1.5px solid #090d16;
+            border: 1px solid #94a3b8;
             border-radius: 10px;
             font-size: 14px;
         }
-        .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-        th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; }
-        th { background: #090d16; color: #fff; }
+        .table-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 6px; text-align: center; }
+        th { background: #1e293b; color: #f8fafc; white-space: nowrap; }
         .badge-ok {
             display: inline-block;
             padding: 3px 9px;
@@ -56,15 +84,19 @@
             background: #dcfce7;
             color: #166534;
             font-size: 12px;
-            font-weight: 800;
+            font-weight: 700;
+            white-space: nowrap;
         }
         footer {
-            background: #090d16;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            background: #1e293b;
             color: #e2e8f0;
             text-align: center;
-            padding: 16px;
+            padding: 16px 12px;
             font-size: 13px;
-            border-top: 3px solid #a3e635;
+            border-top: 3px solid #7c9a5e;
         }
     </style>
 </head>
@@ -73,14 +105,16 @@
     <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
     <h1>بوابة ولي الأمر — مدارس ورياض التسامح الخاصة</h1>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
-        <a href="student-dashboard.html" class="pill pill-pink">👨‍🎓 بوابة الطالب</a>
-        <a href="index.html" class="pill">⬅ الرئيسية</a>
+        <a href="student-dashboard.html" class="pill pill-pink">بوابة الطالب</a>
+        <a href="index.html" class="pill">الرئيسية</a>
     </div>
 </header>
 
 <main>
+    <div id="parentIdentityStrip" class="tasamuh-identity-strip"></div>
+
     <section class="card">
-        <h2 style="margin:0 0 10px;font-size:18px;">📊 متابعة نتائج الأبناء المعتمدة</h2>
+        <h2 style="margin:0 0 10px;font-size:18px;">متابعة نتائج الأبناء المعتمدة</h2>
         <div class="form-grid" style="margin-bottom:10px;">
             <div>
                 <label for="childSearch">اسم الابن / الابنة</label>
@@ -90,8 +124,8 @@
                 <label for="childStage">المرحلة</label>
                 <select id="childStage">
                     <option value="all">الكل</option>
-                    <option value="primary">ابتدائي</option>
-                    <option value="middle">متوسط</option>
+                    <option value="primary">المرحلة الابتدائية</option>
+                    <option value="middle">المرحلة المتوسطة</option>
                 </select>
             </div>
         </div>
@@ -114,7 +148,7 @@
     </section>
 
     <section class="card">
-        <h2 style="margin:0 0 10px;font-size:18px;">📝 طلب تسجيل أو حجز مقعد جديد</h2>
+        <h2 style="margin:0 0 10px;font-size:18px;">طلب تسجيل أو حجز مقعد جديد</h2>
         <form id="bookingForm" class="form-grid">
             <div>
                 <label for="parentName">اسم ولي الأمر</label>
@@ -127,8 +161,8 @@
             <div>
                 <label for="bookingStage">المرحلة المطلوبة</label>
                 <select id="bookingStage">
-                    <option value="primary">ابتدائي (بمبي × أسود)</option>
-                    <option value="middle">متوسط (ليموني × أسود)</option>
+                    <option value="primary">المرحلة الابتدائية</option>
+                    <option value="middle">المرحلة المتوسطة</option>
                 </select>
             </div>
             <div>
@@ -139,12 +173,13 @@
                 <button type="submit" class="btn btn-ok">إرسال طلب التسجيل والحجز للإدارة</button>
             </div>
         </form>
-        <div id="bookingMsg" style="margin-top:10px;font-weight:800;font-size:13.5px;"></div>
+        <div id="bookingMsg" style="margin-top:10px;font-weight:700;font-size:13.5px;"></div>
     </section>
 </main>
 
 <footer>© 2027 مدارس ورياض التسامح الخاصة — بوابة ولي الأمر</footer>
 
+<script src="./session-status.js"></script>
 <script type="module">
     import { collection, getDocs, query, where, doc, setDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
@@ -155,6 +190,8 @@
     const bookingMsg = document.getElementById("bookingMsg");
 
     let approvedSheets = [];
+
+    window.TasamuhSession?.renderIdentityStrip("parentIdentityStrip", "parent");
 
     function renderParentResults() {
         const qName = childSearch.value.trim().toLowerCase();
@@ -207,17 +244,30 @@
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const contact = document.getElementById("parentContact").value.trim();
+        const parentName = document.getElementById("parentName").value.trim();
+        const studentName = document.getElementById("studentName").value.trim();
+        const stage = document.getElementById("bookingStage").value;
         const uid = auth.currentUser?.uid || null;
+
         const payload = {
             uid,
             role: "parent",
-            stage: document.getElementById("bookingStage").value,
-            fullName: `${document.getElementById("parentName").value.trim()} — ولي أمر: ${document.getElementById("studentName").value.trim()}`,
+            stage,
+            fullName: `${parentName} — ولي أمر: ${studentName}`,
             code: contact,
             email: contact,
             status: "pending_approval",
             createdAt: new Date().toISOString()
         };
+
+        localStorage.setItem("parentSession", JSON.stringify({
+            uid,
+            fullName: parentName,
+            email: contact,
+            status: "pending_approval",
+            loggedInAt: new Date().toISOString()
+        }));
+        window.TasamuhSession?.renderIdentityStrip("parentIdentityStrip", "parent");
 
         const localReqs = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
         localReqs.unshift(payload);
@@ -230,10 +280,10 @@
                 await addDoc(collection(db, "account_requests"), { ...payload, createdAt: serverTimestamp() });
             }
             bookingMsg.style.color = "#166534";
-            bookingMsg.textContent = "✅ تم إرسال طلب التسجيل والحجز إلى إدارة المدرسة بنجاح.";
+            bookingMsg.textContent = "تم إرسال طلب التسجيل والحجز إلى إدارة المدرسة بنجاح.";
         } catch (_) {
             bookingMsg.style.color = "#92400e";
-            bookingMsg.textContent = "⚠️ حُفظ الطلب محلياً للمراجعة؛ تأكد من صلاحيات Firestore للمزامنة السحابية.";
+            bookingMsg.textContent = "حُفظ الطلب محلياً للمراجعة؛ تأكد من صلاحيات Firestore للمزامنة السحابية.";
         }
         e.target.reset();
     });
