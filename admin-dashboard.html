@@ -14,35 +14,15 @@
             max-width: 100%;
             overflow-x: clip;
             font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            color: #090d16;
-            background:
-                radial-gradient(circle at 10% 8%, rgba(236, 72, 153, 0.16), transparent 36%),
-                radial-gradient(circle at 90% 10%, rgba(163, 230, 53, 0.20), transparent 38%),
-                #f1f5f9;
-        }
-        body[data-stage="primary"] {
-            background: radial-gradient(circle at 15% 10%, rgba(236, 72, 153, 0.28), transparent 45%), #090d16;
-        }
-        body[data-stage="middle"] {
-            background: radial-gradient(circle at 85% 10%, rgba(163, 230, 53, 0.26), transparent 45%), #090d16;
+            color: #1e293b;
         }
         header {
             width: 100%;
             max-width: 100%;
             overflow-x: clip;
-            background: linear-gradient(125deg, #090d16 0%, #0d47a1 50%, #111827 100%);
             color: #fff;
             padding: 20px 12px;
             text-align: center;
-            border-bottom: 4px solid #a3e635;
-        }
-        body[data-stage="primary"] header {
-            background: linear-gradient(130deg, #090d16 0%, #111827 58%, #9d174d 100%);
-            border-bottom: 4px solid #ec4899;
-        }
-        body[data-stage="middle"] header {
-            background: linear-gradient(130deg, #090d16 0%, #111827 58%, #365314 100%);
-            border-bottom: 4px solid #a3e635;
         }
         header img {
             width: 66px;
@@ -51,7 +31,7 @@
             background: #fff;
             border-radius: 14px;
             padding: 4px;
-            border: 2px solid #090d16;
+            border: 1.5px solid #cbd5e1;
         }
         header h1 {
             margin: 8px 0 6px;
@@ -90,8 +70,8 @@
         }
         .auth-strip {
             background: #fff;
-            border: 2px solid #090d16;
-            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
             padding: 12px 14px;
             display: flex;
             flex-wrap: wrap;
@@ -114,24 +94,24 @@
         }
         .stat-card {
             background: #fff;
-            border: 2px solid #090d16;
-            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
             padding: 16px 14px;
             text-align: center;
             text-decoration: none;
-            color: #090d16;
+            color: #1e293b;
             min-width: 0;
         }
-        .stat-card.blue { border-top: 6px solid #1565c0; }
-        .stat-card.pink { border-top: 6px solid #ec4899; }
-        .stat-card.lime { border-top: 6px solid #84cc16; }
+        .stat-card.blue { border-top: 4px solid #1e3a5f; }
+        .stat-card.pink { border-top: 4px solid #b56584; }
+        .stat-card.lime { border-top: 4px solid #7c9a5e; }
         .stat-num { font-size: 26px; font-weight: 800; margin: 8px 0 12px; }
         .section-card {
             background: #fff;
-            border: 2px solid #090d16;
-            border-radius: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
             padding: 14px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
             min-width: 0;
             max-width: 100%;
         }
@@ -167,7 +147,7 @@
             text-align: center;
             vertical-align: middle;
         }
-        th { background: #090d16; color: #fff; white-space: nowrap; }
+        th { background: #1e293b; color: #f8fafc; white-space: nowrap; }
         .action-cell {
             display: inline-flex;
             flex-wrap: nowrap;
@@ -185,7 +165,7 @@
             padding: 3px 9px;
             border-radius: 999px;
             font-size: 11.5px;
-            font-weight: 800;
+            font-weight: 700;
             white-space: nowrap;
         }
         .badge-wait { background: #fef3c7; color: #92400e; }
@@ -200,7 +180,7 @@
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(9, 13, 22, 0.72);
+            background: rgba(15, 23, 42, 0.65);
             display: none;
             align-items: center;
             justify-content: center;
@@ -214,12 +194,12 @@
             max-height: 90dvh;
             overflow: auto;
             background: #fff;
-            border: 2px solid #090d16;
-            border-radius: 16px;
+            border: 1.5px solid #334155;
+            border-radius: 14px;
             padding: 16px;
         }
         .official-head {
-            border: 2px solid #090d16;
+            border: 1.5px solid #1e293b;
             border-radius: 10px;
             padding: 10px 12px;
             margin-bottom: 12px;
@@ -230,7 +210,7 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
             align-items: center;
             gap: 8px;
-            border-bottom: 2px solid #090d16;
+            border-bottom: 1.5px solid #1e293b;
             padding-bottom: 8px;
             font-size: 12.5px;
             font-weight: 700;
@@ -240,7 +220,7 @@
         .official-sign {
             margin-top: 16px;
             padding-top: 10px;
-            border-top: 1.5px dashed #090d16;
+            border-top: 1px dashed #334155;
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
@@ -252,12 +232,12 @@
             width: 100%;
             max-width: 100%;
             overflow-x: clip;
-            background: #090d16;
+            background: #1e293b;
             color: #e2e8f0;
             text-align: center;
             padding: 16px 12px;
             font-size: 13px;
-            border-top: 3px solid #a3e635;
+            border-top: 3px solid #7c9a5e;
         }
         @media (max-width: 640px) {
             .toolbar-row {
@@ -290,25 +270,25 @@
 
     <div class="toolbar-stack">
         <div class="toolbar-row themes">
-            <button type="button" class="pill pill-dark" onclick="setStage('all')">🎨 عام (مزيج)</button>
-            <button type="button" class="pill pill-pink" onclick="setStage('primary')">🎀 ابتدائي (بمبي × أسود)</button>
-            <button type="button" class="pill pill-lime" onclick="setStage('middle')">🍋 متوسط (ليموني × أسود)</button>
+            <button type="button" class="pill pill-dark" onclick="setStage('all')">الهوية العامة</button>
+            <button type="button" class="pill pill-pink" onclick="setStage('primary')">المرحلة الابتدائية</button>
+            <button type="button" class="pill pill-lime" onclick="setStage('middle')">المرحلة المتوسطة</button>
         </div>
         <div class="toolbar-row nav">
-            <a href="#teachers-section" class="pill pill-pink">👨‍🏫 المعلمون الجدد</a>
-            <a href="#parents-section" class="pill pill-dark">👨‍👩‍👧 أولياء الأمور</a>
-            <a href="#results-section" class="pill pill-lime">📊 الاختبارات والدرجات</a>
-            <a href="admin-classes-exams.html" class="pill btn-academic">🏫 الإدارة الأكاديمية</a>
-            <a href="teacher-results.html" class="pill pill-lime">🧮 حساب النتائج</a>
-            <a href="admin-approvals.html" class="pill pill-pink">✅ الاعتمادات</a>
-            <a href="index.html" class="pill">⬅ الرئيسية</a>
+            <a href="#teachers-section" class="pill pill-pink">المعلمون الجدد</a>
+            <a href="#parents-section" class="pill pill-dark">أولياء الأمور</a>
+            <a href="#results-section" class="pill pill-lime">الاختبارات والدرجات</a>
+            <a href="admin-classes-exams.html" class="pill btn-academic">الإدارة الأكاديمية</a>
+            <a href="teacher-results.html" class="pill pill-lime">حساب النتائج</a>
+            <a href="admin-approvals.html" class="pill pill-pink">الاعتمادات</a>
+            <a href="index.html" class="pill">الرئيسية</a>
         </div>
     </div>
 </header>
 
 <main>
     <div class="auth-strip">
-        <span id="adminAuthStatus">🔐 جاري التحقق من جلسة المدير...</span>
+        <span id="adminAuthStatus">جاري التحقق من جلسة المدير...</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a href="admin-login.html" class="pill pill-dark">دخول المدير</a>
             <button type="button" id="adminLogoutBtn" class="act btn-no">تسجيل الخروج</button>
@@ -335,8 +315,8 @@
 
     <section class="section-card" id="teachers-section">
         <div class="section-head">
-            <h2>👨‍🏫 نافذة المعلمون الجدد</h2>
-            <button type="button" class="act btn-ref" id="refreshAllBtn">🔄 تحديث كل البيانات</button>
+            <h2>نافذة المعلمون الجدد</h2>
+            <button type="button" class="act btn-ref" id="refreshAllBtn">تحديث كل البيانات</button>
         </div>
         <div class="table-wrap">
             <table>
@@ -358,7 +338,7 @@
 
     <section class="section-card" id="parents-section">
         <div class="section-head">
-            <h2>👨‍👩‍👧 طلبات التسجيل والحجز لأولياء الأمور والطلاب</h2>
+            <h2>طلبات التسجيل والحجز لأولياء الأمور والطلاب</h2>
         </div>
         <div class="table-wrap">
             <table>
@@ -380,8 +360,8 @@
 
     <section class="section-card" id="results-section">
         <div class="section-head">
-            <h2>📊 ملف الاختبارات والدرجات (الكشوف المرسلة من المعلمين)</h2>
-            <a href="admin-classes-exams.html" class="pill btn-academic">🏫 الإدارة الأكاديمية</a>
+            <h2>ملف الاختبارات والدرجات (الكشوف المرسلة من المعلمين)</h2>
+            <a href="admin-classes-exams.html" class="pill btn-academic">الإدارة الأكاديمية</a>
         </div>
         <div class="table-wrap">
             <table>
@@ -446,7 +426,7 @@
         </div>
 
         <div class="no-print" style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;">
-            <button type="button" class="act btn-print" onclick="window.print()">🖨️ طباعة A4</button>
+            <button type="button" class="act btn-print" onclick="window.print()">طباعة A4</button>
             <button type="button" class="act btn-no" id="closePreviewBtn">إغلاق</button>
         </div>
     </div>
@@ -500,12 +480,12 @@
             const snap = await getDocs(collection(db, "account_requests"));
             rows = snap.docs.map((d) => ({ id: d.id, source: "cloud", ...d.data() }));
             adminNote.style.color = "#15803d";
-            adminNote.textContent = "✅ متصل بقاعدة بيانات Firestore.";
+            adminNote.textContent = "متصل بقاعدة بيانات Firestore.";
         } catch (err) {
             const local = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
             rows = local.map((item, i) => ({ id: "local-" + i, source: "local", ...item }));
             adminNote.style.color = "#b45309";
-            adminNote.textContent = "⚠️ يتم العرض من النسخة المحلية مؤقتاً: " + err.message;
+            adminNote.textContent = "يتم العرض من النسخة المحلية مؤقتاً: " + err.message;
         }
 
         const teachers = rows.filter((r) => r.role === "teacher");
@@ -590,9 +570,9 @@
 
     onAuthStateChanged(auth, (user) => {
         if (user) {
-            adminAuthStatus.textContent = `🔐 جلسة الإدارة نشطة: ${user.email || user.uid}`;
+            adminAuthStatus.textContent = `جلسة الإدارة نشطة: ${user.email || user.uid}`;
         } else {
-            adminAuthStatus.textContent = "⚠️ غير مسجّل في Firebase Auth؛ الاعتمادات السحابية تتطلب دخول المدير.";
+            adminAuthStatus.textContent = "غير مسجّل في Firebase Auth؛ الاعتمادات السحابية تتطلب دخول المدير.";
         }
     });
 
@@ -639,11 +619,11 @@
             try {
                 await updateDoc(doc(db, "account_requests", id), { status });
                 adminNote.style.color = "#15803d";
-                adminNote.textContent = "✅ تم تحديث حالة الطلب في قاعدة البيانات.";
+                adminNote.textContent = "تم تحديث حالة الطلب في قاعدة البيانات.";
                 loadAccountRequests();
             } catch (err) {
                 adminNote.style.color = "#b91c1c";
-                adminNote.textContent = "❌ تعذّر تحديث الطلب: " + err.message;
+                adminNote.textContent = "تعذّر تحديث الطلب: " + err.message;
             }
         }
 
@@ -655,11 +635,11 @@
                 try {
                     await updateDoc(doc(db, "results_submissions", id), { status: "approved_by_principal" });
                     adminNote.style.color = "#15803d";
-                    adminNote.textContent = "✅ تم اعتماد الكشف سحابياً.";
+                    adminNote.textContent = "تم اعتماد الكشف سحابياً.";
                     loadResultsSubmissions();
                 } catch (err) {
                     adminNote.style.color = "#b91c1c";
-                    adminNote.textContent = "❌ تعذّر اعتماد الكشف: " + err.message;
+                    adminNote.textContent = "تعذّر اعتماد الكشف: " + err.message;
                 }
             } else {
                 const local = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
@@ -672,16 +652,4 @@
     });
 
     document.getElementById("refreshAllBtn").addEventListener("click", () => {
-        loadAccountRequests();
-        loadResultsSubmissions();
-    });
-
-    loadAccountRequests();
-    loadResultsSubmissions();
-</script>
-<script src="./school-branding.js"></script>
-<script src="./stage-theme.js"></script>
-<script src="./tasamuh-bridge.js"></script>
-</body>
-</html>
  
