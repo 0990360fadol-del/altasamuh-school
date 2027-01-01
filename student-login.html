@@ -4,189 +4,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>دخول الطالب - مدرسة التسامح الخاصة</title>
-
+    <title>دخول الطالب - مدارس ورياض التسامح الخاصة</title>
     <style>
-
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
+            background: #f4f6f8;
             text-align: center;
         }
-
         header {
-            background-color: #1565c0;
+            background: #1565c0;
             color: white;
-            padding: 30px 15px;
+            padding: 25px 15px;
         }
-
+        header img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: white;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
         header h1 {
             margin: 0;
-            font-size: 27px;
+            font-size: 22px;
         }
-
         main {
             padding: 30px 15px;
         }
-
         .login-box {
-            background-color: white;
-            max-width: 400px;
+            background: white;
+            max-width: 420px;
             margin: auto;
             padding: 30px 20px;
             border-radius: 18px;
             box-shadow: 0 3px 12px rgba(0,0,0,0.12);
         }
-
-        .login-box h2 {
-            color: #1565c0;
+        .icon {
+            font-size: 65px;
         }
-
         input {
             width: 90%;
-            padding: 14px;
-            margin: 10px 0;
+            padding: 13px;
+            margin: 8px 0;
             border: 1px solid #ddd;
             border-radius: 10px;
             font-size: 16px;
-            text-align: right;
         }
-
-        .login-button {
+        button {
             width: 95%;
             padding: 14px;
             margin-top: 15px;
             border: none;
             border-radius: 10px;
-            background-color: #1565c0;
+            background: #1565c0;
             color: white;
             font-size: 18px;
+            cursor: pointer;
         }
-
+        button:disabled {
+            background: #90caf9;
+        }
         #message {
             margin-top: 15px;
             font-weight: bold;
         }
-
         .back {
             display: block;
             margin: 25px;
             color: #1565c0;
             text-decoration: none;
         }
-
-        footer {
-            margin-top: 30px;
-            padding: 20px;
-            background-color: #222;
-            color: white;
-        }
-
     </style>
-
 </head>
 
 <body>
 
 <header>
-
-    <h1>🏫 مدرسة التسامح الخاصة</h1>
-
-    <p>المرحلة الابتدائية والمتوسطة</p>
-
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
+    <h1>مدارس ورياض التسامح الخاصة</h1>
+    <p>بوابة الطالب</p>
 </header>
 
-
 <main>
-
     <div class="login-box">
+        <div class="icon">👨‍🎓</div>
+        <h2>دخول الطالب</h2>
+        <p>أدخل الرقم الدراسي</p>
 
-        <h2>👨‍🎓 دخول الطالب</h2>
+        <input type="text" id="studentId" placeholder="مثال: S001">
 
-        <p>أدخل بياناتك للدخول إلى المنصة</p>
-
-
-        <input
-            type="text"
-            id="studentName"
-            placeholder="اسم الطالب"
-        >
-
-
-        <input
-            type="password"
-            id="password"
-            placeholder="كلمة المرور"
-        >
-
-
-        <button
-            class="login-button"
-            onclick="loginStudent()"
-        >
-            🔐 تسجيل الدخول
-        </button>
-
+        <button id="loginBtn">🔐 دخول</button>
 
         <div id="message"></div>
-
     </div>
 
-
-    <a href="index.html" class="back">
-        ⬅ العودة إلى الرئيسية
-    </a>
-
+    <a href="index.html" class="back">⬅ العودة إلى الرئيسية</a>
 </main>
 
+<script type="module">
+import { db } from "./firebase-config.js";
+import {
+    collection,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-<footer>
+const loginBtn = document.getElementById("loginBtn");
+const messageEl = document.getElementById("message");
 
-    مدرسة التسامح الخاصة © 2026
+loginBtn.addEventListener("click", async () => {
+    const studentId = document.getElementById("studentId").value.trim();
 
-</footer>
-
-
-<script>
-
-function loginStudent() {
-
-    let name = document.getElementById("studentName").value;
-
-    let password = document.getElementById("password").value;
-
-    if (name === "" || password === "") {
-
-        document.getElementById("message").innerHTML =
-            "⚠️ الرجاء إدخال اسم الطالب وكلمة المرور.";
-
+    if (!studentId) {
+        messageEl.innerText = "⚠️ أدخل الرقم الدراسي.";
         return;
     }
 
-    /*
-       تسجيل دخول تجريبي
-       سنستبدله لاحقًا بقاعدة بيانات حقيقية
-    */
+    loginBtn.disabled = true;
+    messageEl.innerText = "⏳ جاري التحقق من البيانات...";
 
-    if (name === "طالب" && password === "1234") {
+    try {
+        const q = query(
+            collection(db, "students"),
+            where("id", "==", studentId)
+        );
+        const snapshot = await getDocs(q);
 
-        localStorage.setItem("studentName", name);
+        if (snapshot.empty) {
+            messageEl.innerText = "❌ الرقم الدراسي غير موجود.";
+            loginBtn.disabled = false;
+            return;
+        }
+
+        const studentData = snapshot.docs[0].data();
+
+        localStorage.setItem("studentId", studentData.id);
+        localStorage.setItem("studentName", studentData.name);
+        localStorage.setItem("currentStudentData", JSON.stringify(studentData));
 
         window.location.href = "student-dashboard.html";
-
-    } else {
-
-        document.getElementById("message").innerHTML =
-            "❌ بيانات الدخول غير صحيحة.";
-
+    } catch (error) {
+        console.error(error);
+        messageEl.innerText = "❌ تعذّر الاتصال بقاعدة البيانات.";
+        loginBtn.disabled = false;
     }
-
-}
-
+});
 </script>
 
 </body>
-
 </html>
