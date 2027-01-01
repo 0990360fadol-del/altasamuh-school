@@ -1,0 +1,75 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+header,
+main,
+section,
+article,
+footer,
+.card,
+.box,
+.hero-card,
+.section-card,
+.modal-backdrop,
+.modal-box,
+.modal-sheet {
+    max-width: 100%;
+    min-width: 0;
+}
+
+main,
+.grid,
+.login-container,
+.visitor-grid,
+.quick-grid,
+.controls,
+.form-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 681px) {
+    .login-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .visitor-grid,
+    .quick-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.table-wrap,
+.table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+img,
+svg,
+iframe,
+video,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+span,
+div,
+a,
+button {
+    overflow-wrap: anywhere;
+}
