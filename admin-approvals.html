@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اعتماد المعلمين والطلبات - الإدارة</title>
+    <link rel="stylesheet" href="stage-theme.css">
+    <style>
+        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+        header { padding: 20px 14px; text-align: center; color: #fff; }
+        main { max-width: 980px; margin: 18px auto 40px; padding: 0 12px; }
+        .card { background: #fff; border-radius: 16px; padding: 16px; border: 2px solid #090d16; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { border: 1px solid #cbd5e1; padding: 9px; text-align: center; }
+        th { background: #090d16; color: #fff; }
+        button { padding: 7px 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; margin: 0 3px; }
+        .ok { background: #15803d; color: #fff; }
+        .no { background: #b91c1c; color: #fff; }
+    </style>
+</head>
+<body data-stage="all">
+<header>
+    <h1>اعتماد المعلمين وطلبات الحسابات</h1>
+    <div style="margin-top:8px;">
+        <a href="admin-dashboard.html" style="color:#93c5fd;margin:0 8px;">لوحة الإدارة</a>
+        <a href="admin-classes-exams.html" style="color:#a3e635;margin:0 8px;">الصفوف والاختبارات</a>
+        <a href="teacher-results.html" style="color:#fbcfe8;margin:0 8px;">نافذة النتائج</a>
+    </div>
+</header>
+<main>
+    <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h2 style="margin:0;">قائمة الطلبات (Firestore: account_requests)</h2>
+            <button type="button" id="refreshBtn" style="background:#0d47a1;color:#fff;">🔄 تحديث القائمة</button>
+        </div>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>البريد</th>
+                        <th>الصفة</th>
+                        <th>الحالة</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+                <tbody id="reqBody"></tbody>
+            </table>
+        </div>
+        <div id="statusNote" style="margin-top:10px;font-weight:bold;"></div>
+    </section>
+</main>
+<script type="module">
+    import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { db } from "./firebase-config.js";
+
+    const reqBody = document.getElementById("reqBody");
+    const statusNote = document.getElementById("statusNote");
+
+    async function loadRequests() {
+        reqBody.innerHTML = `<tr><td colspan="5">⏳ جاري التحميل...</td></tr>`;
+        try {
+            const snap = await getDocs(collection(db, "account_requests"));
+            const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            if (!rows.length) {
+                reqBody.innerHTML = `<tr><td colspan="5">لا توجد طلبات مسجلة حالياً.</td></tr>`;
+                return;
+            }
+            reqBody.innerHTML = rows.map((r) => `
+                <tr>
+                    <td>${r.fullName || "-"}</td>
+                    <td>${r.email || "-"}</td>
+                    <td>${r.role === "teacher" ? "معلم" : (r.role || "-")}</td>
+                    <td><strong>${r.status || "pending_approval"}</strong></td>
+                    <td>
+                        <button class="ok" data-id="${r.id}" data-status="approved">اعتماد</button>
+                        <button class="no" data-id="${r.id}" data-status="rejected">رفض</button>
+                    </td>
+                </tr>
+            `).join("");
+        } catch (err) {
+            reqBody.innerHTML = `<tr><td colspan="5">تعذّر القراءة من Firestore: ${err.message}</td></tr>`;
+        }
+    }
+
+    reqBody.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-id]");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        const nextStatus = btn.dataset.status;
+        try {
+            await updateDoc(doc(db, "account_requests", id), { status: nextStatus });
+            statusNote.style.color = "#15803d";
+            statusNote.textContent = `✅ تم تحديث حالة الطلب إلى: ${nextStatus}`;
+            loadRequests();
+        } catch (err) {
+            statusNote.style.color = "#b91c1c";
+            statusNote.textContent = `❌ فشل التحديث: ${err.message}`;
+        }
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadRequests);
+    loadRequests();
+</script>
+<script src="./stage-theme.js"></script>
+<script src="./tasamuh-bridge.js"></script>
+</body>
+</html>
