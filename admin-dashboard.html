@@ -124,6 +124,56 @@
         .badge-ok { background: #dcfce7; color: #166534; }
         .badge-no { background: #fee2e2; color: #991b1b; }
         .note { font-size: 13px; font-weight: bold; margin-top: 8px; }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 99999;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-sheet {
+            width: 100%;
+            max-width: 820px;
+            max-height: 90dvh;
+            overflow-y: auto;
+            background: #fff;
+            border: 2px solid #090d16;
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .official-head {
+            border: 2px solid #090d16;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+        }
+        .official-top { text-align: center; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+        .official-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #090d16;
+            padding-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .official-left { text-align: left; }
+        .official-sign {
+            margin-top: 18px;
+            padding-top: 10px;
+            border-top: 1.5px dashed #090d16;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
         footer {
             background: #090d16;
             color: #e2e8f0;
@@ -131,6 +181,14 @@
             padding: 16px;
             font-size: 13px;
             border-top: 3px solid #a3e635;
+        }
+        @media print {
+            @page { size: A4 portrait; margin: 10mm; }
+            body * { visibility: hidden !important; }
+            #previewModal, #previewModal * { visibility: visible !important; }
+            #previewModal { position: static !important; background: #fff !important; padding: 0 !important; }
+            .modal-sheet { border: none !important; max-height: none !important; overflow: visible !important; padding: 0 !important; }
+            .no-print { display: none !important; }
         }
     </style>
 </head>
@@ -238,7 +296,7 @@
             <table>
                 <thead>
                     <tr>
-                        <th>عنوان الاختبار</th>
+                        <th>الوثيقة / الاختبار</th>
                         <th>الصف / المرحلة</th>
                         <th>عدد الطلاب</th>
                         <th>الأول على الكشف</th>
@@ -252,6 +310,56 @@
         </div>
     </section>
 </main>
+
+<div id="previewModal" class="modal-backdrop">
+    <div class="modal-sheet">
+        <div class="official-head">
+            <div class="official-top">بسم الله الرحمن الرحيم</div>
+            <div class="official-grid">
+                <div>
+                    <div>وزارة التعليم والتربية الوطنية</div>
+                    <div>مدرسة التسامح الخاصة بنين &amp; بنات</div>
+                    <div>محلية شرق النيل — السودان</div>
+                </div>
+                <img src="logo.png" alt="شعار المدرسة" style="width:54px;height:54px;object-fit:contain;">
+                <div class="official-left">
+                    <div>الوثيقة: <span id="prevDocType">كشف نتيجة</span></div>
+                    <div>العام الدراسي: 2026 / 2027م</div>
+                    <div>الصف: <span id="prevGrade">-</span></div>
+                </div>
+            </div>
+            <div style="padding-top:8px;font-size:13px;font-weight:700;">
+                العنوان: <span id="prevTitle">-</span> | المعلم: <span id="prevTeacher">-</span>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الترتيب</th>
+                        <th>الاسم</th>
+                        <th>المجموع</th>
+                        <th>النسبة</th>
+                        <th>التقدير</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="previewRows"></tbody>
+            </table>
+        </div>
+
+        <div class="official-sign">
+            <div>مراجعة الكنترول: 2nd Intermediate / القسم</div>
+            <div>اعتماد مدير المدرسة: الأستاذ إبراهيم</div>
+        </div>
+
+        <div class="no-print" style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">
+            <button type="button" class="act btn-print" onclick="window.print()">🖨️ طباعة A4</button>
+            <button type="button" class="act btn-no" id="closePreviewBtn">إغلاق</button>
+        </div>
+    </div>
+</div>
 
 <footer>© 2027 مدارس ورياض التسامح الخاصة — لوحة الإدارة الموحدة</footer>
 
@@ -275,6 +383,9 @@
     const resultsBody = document.getElementById("resultsBody");
     const adminNote = document.getElementById("adminNote");
     const adminAuthStatus = document.getElementById("adminAuthStatus");
+    const previewModal = document.getElementById("previewModal");
+
+    let cachedSubmissions = [];
 
     function badgeFor(status) {
         if (status === "approved" || status === "active" || status === "approved_by_principal") {
@@ -356,6 +467,7 @@
                 .map((item, idx) => ({ id: item.id || "local-" + idx, source: "local", ...item }));
         }
 
+        cachedSubmissions = list;
         document.getElementById("countResults").textContent = list.length;
 
         resultsBody.innerHTML = list.length
@@ -363,13 +475,14 @@
                 const top = item.results?.[0];
                 return `
                     <tr>
-                        <td>${item.examTitle || "-"}</td>
+                        <td><strong>${item.docType || "كشف نتيجة"}:</strong> ${item.examTitle || "-"}</td>
                         <td>${item.gradeName || "-"}</td>
                         <td>${item.results?.length || 0}</td>
                         <td>${top ? `${top.name} (${top.percentage}%)` : "-"}</td>
                         <td>${sourceBadge(item.source)}</td>
                         <td>${badgeFor(item.status)}</td>
                         <td>
+                            <button class="act btn-ref" data-preview-id="${item.id}">معاينة / طباعة</button>
                             <button class="act btn-ok" data-sub-id="${item.id}" data-source="${item.source}">اعتماد الكشف</button>
                         </td>
                     </tr>
@@ -392,7 +505,36 @@
         window.location.href = "admin-login.html";
     });
 
+    document.getElementById("closePreviewBtn").addEventListener("click", () => {
+        previewModal.classList.remove("open");
+    });
+
     document.addEventListener("click", async (e) => {
+        const prevBtn = e.target.closest("button[data-preview-id]");
+        if (prevBtn) {
+            const item = cachedSubmissions.find((x) => String(x.id) === String(prevBtn.dataset.previewId));
+            if (!item) return;
+            document.getElementById("prevDocType").textContent = item.docType || "كشف نتيجة";
+            document.getElementById("prevGrade").textContent = item.gradeName || "-";
+            document.getElementById("prevTitle").textContent = item.examTitle || "-";
+            document.getElementById("prevTeacher").textContent = item.teacherEmail || "أ. فضل إسحاق";
+            const rows = Array.isArray(item.results) ? item.results : [];
+            document.getElementById("previewRows").innerHTML = rows.length
+                ? rows.map((r) => `
+                    <tr>
+                        <td>${r.rank ?? "-"}</td>
+                        <td>${r.name || "-"}</td>
+                        <td>${r.total ?? "-"} / ${r.totalMax ?? "-"}</td>
+                        <td>${r.percentage ?? "-"}%</td>
+                        <td>${r.rating || "-"}</td>
+                        <td>${r.passed ? "ناجح" : "يحتاج متابعة"}</td>
+                    </tr>
+                `).join("")
+                : `<tr><td colspan="6">لا توجد بيانات تفصيلية للكشف.</td></tr>`;
+            previewModal.classList.add("open");
+            return;
+        }
+
         const reqBtn = e.target.closest("button[data-req-id]");
         if (reqBtn) {
             const id = reqBtn.dataset.reqId;
@@ -445,4 +587,3 @@
 <script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
- 
