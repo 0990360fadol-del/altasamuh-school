@@ -1,170 +1,63 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>دخول الإدارة - مدرسة التسامح</title>
-
+    <title>دخول الإدارة - مدارس ورياض التسامح الخاصة</title>
     <style>
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            text-align: center;
-        }
-
-        header {
-            background: #1565c0;
-            color: white;
-            padding: 30px 15px;
-        }
-
-        header h1 {
-            margin: 0;
-        }
-
-        main {
-            padding: 30px 15px;
-        }
-
-        .login-box {
-            background: white;
-            max-width: 400px;
-            margin: auto;
-            padding: 30px 20px;
-            border-radius: 18px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-        }
-
-        .icon {
-            font-size: 60px;
-        }
-
-        input {
-            width: 90%;
-            padding: 13px;
-            margin: 8px 0;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 16px;
-        }
-
-        button {
-            width: 95%;
-            padding: 14px;
-            margin-top: 15px;
-            border: none;
-            border-radius: 10px;
-            background: #1565c0;
-            color: white;
-            font-size: 18px;
-        }
-
-        #message {
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        .back {
-            display: block;
-            margin: 25px;
-            color: #1565c0;
-            text-decoration: none;
-        }
-
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; text-align: center; opacity: 0; transition: opacity 0.35s ease; }
+        body.page-ready { opacity: 1; }
+        header { background: #1565c0; color: #fff; padding: 24px 15px; }
+        header h1 { margin: 0; font-size: 22px; }
+        main { padding: 28px 15px; }
+        .box { background: #fff; max-width: 420px; margin: auto; padding: 28px 20px; border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+        input { width: 92%; padding: 13px; margin: 8px 0; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; }
+        button { width: 96%; padding: 13px; margin-top: 12px; border: none; border-radius: 10px; background: #1565c0; color: #fff; font-size: 17px; cursor: pointer; }
+        #msg { margin-top: 14px; font-weight: bold; }
+        .back { display: block; margin-top: 22px; color: #1565c0; text-decoration: none; }
     </style>
-
 </head>
-
 <body>
-
 <header>
-
-    <h1>🏫 مدرسة التسامح الخاصة</h1>
-
-    <p>نظام إدارة المدرسة</p>
-
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" class="tasamuh-logo">
+    <h1>مدارس ورياض التسامح الخاصة</h1>
+    <p>بوابة الإدارة</p>
 </header>
-
-
 <main>
-
-    <div class="login-box">
-
-        <div class="icon">👨‍💼</div>
-
-        <h2>دخول الإدارة</h2>
-
-        <p>أدخل بيانات المدير</p>
-
-
-        <input
-            type="text"
-            id="username"
-            placeholder="اسم المستخدم"
-        >
-
-
-        <input
-            type="password"
-            id="password"
-            placeholder="كلمة المرور"
-        >
-
-
-        <button onclick="loginAdmin()">
-            🔐 دخول
-        </button>
-
-
-        <div id="message"></div>
-
+    <div class="box">
+        <h2>🔐 دخول الإدارة</h2>
+        <input type="email" id="adminEmail" placeholder="البريد الإلكتروني للإدارة">
+        <input type="password" id="adminPassword" placeholder="كلمة المرور">
+        <button id="adminLoginBtn">دخول</button>
+        <div id="msg"></div>
     </div>
-
-
-    <a href="index.html" class="back">
-        ⬅ العودة إلى الرئيسية
-    </a>
-
+    <a href="index.html" class="back">⬅ العودة إلى الرئيسية</a>
 </main>
+<script type="module">
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { app } from "./firebase-config.js";
 
+    const auth = getAuth(app);
+    const msg = document.getElementById("msg");
 
-<script>
-
-function loginAdmin() {
-
-    let username =
-        document.getElementById("username").value.trim();
-
-    let password =
-        document.getElementById("password").value;
-
-
-    /*
-       بيانات الدخول التجريبية
-    */
-
-    if (username === "admin" && password === "1234") {
-
-        localStorage.setItem("adminLoggedIn", "true");
-
-        window.location.href =
-            "admin-dashboard.html";
-
-    } else {
-
-        document.getElementById("message").innerHTML =
-            "❌ اسم المستخدم أو كلمة المرور غير صحيحة.";
-
-    }
-
-}
-
+    document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+        const email = document.getElementById("adminEmail").value.trim();
+        const password = document.getElementById("adminPassword").value;
+        if (!email || !password) {
+            msg.innerText = "⚠️ أدخل البريد الإلكتروني وكلمة المرور.";
+            return;
+        }
+        msg.innerText = "⏳ جاري التحقق...";
+        try {
+            const cred = await signInWithEmailAndPassword(auth, email, password);
+            localStorage.setItem("adminLoggedIn", "true");
+            localStorage.setItem("adminUid", cred.user.uid);
+            window.location.href = "admin-dashboard.html";
+        } catch (e) {
+            msg.innerText = "❌ بيانات الدخول غير صحيحة أو الحساب غير مفعّل.";
+        }
+    });
 </script>
-
+<script src="./school-branding.js"></script>
 </body>
-
 </html>
