@@ -51,26 +51,9 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
-            margin-top: 10px;
+            gap: 10px;
+            margin-top: 12px;
         }
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 7px 12px;
-            border-radius: 10px;
-            border: 1.5px solid #090d16;
-            font-size: 12.5px;
-            font-weight: bold;
-            text-decoration: none;
-            cursor: pointer;
-            background: #fff;
-            color: #090d16;
-        }
-        .pill-dark { background: #090d16; color: #fff; border-color: #60a5fa; }
-        .pill-pink { background: #fdf2f8; color: #9d174d; border-color: #ec4899; }
-        .pill-lime { background: #f7fee7; color: #365314; border-color: #a3e635; }
         main { max-width: 1120px; margin: 18px auto 40px; padding: 0 12px; display: grid; gap: 16px; }
         .quick-grid {
             display: grid;
@@ -89,7 +72,7 @@
         .stat-card.blue { border-top: 6px solid #1565c0; }
         .stat-card.pink { border-top: 6px solid #ec4899; }
         .stat-card.lime { border-top: 6px solid #84cc16; }
-        .stat-num { font-size: 26px; font-weight: bold; margin: 6px 0; }
+        .stat-num { font-size: 26px; font-weight: bold; margin: 8px 0 10px; }
         .section-card {
             background: #fff;
             border: 2px solid #090d16;
@@ -110,18 +93,6 @@
         table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
         th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; }
         th { background: #090d16; color: #fff; }
-        button.act {
-            padding: 6px 11px;
-            border-radius: 8px;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 2px;
-            font-size: 12.5px;
-        }
-        .btn-ok { background: #15803d; color: #fff; }
-        .btn-no { background: #b91c1c; color: #fff; }
-        .btn-ref { background: #0d47a1; color: #fff; }
         .badge {
             display: inline-block;
             padding: 3px 9px;
@@ -151,7 +122,7 @@
         <button type="button" class="pill pill-dark" onclick="setStage('all')">🎨 عام (مزيج)</button>
         <button type="button" class="pill pill-pink" onclick="setStage('primary')">🎀 ابتدائي (بمبي × أسود)</button>
         <button type="button" class="pill pill-lime" onclick="setStage('middle')">🍋 متوسط (ليموني × أسود)</button>
-        <a href="admin-classes-exams.html" class="pill pill-dark">🏫 الصفوف والمواد</a>
+        <a href="admin-classes-exams.html" class="pill btn-academic">🏫 الإدارة الأكاديمية</a>
         <a href="teacher-results.html" class="pill pill-lime">🧮 حساب النتائج</a>
         <a href="admin-approvals.html" class="pill pill-pink">✅ الاعتمادات</a>
         <a href="index.html" class="pill">⬅ الرئيسية</a>
@@ -177,7 +148,6 @@
         </div>
     </section>
 
-    <!-- 1. نافذة المعلمون الجدد -->
     <section class="section-card" id="teachers-section">
         <div class="section-head">
             <h2>👨‍🏫 نافذة المعلمون الجدد</h2>
@@ -200,7 +170,6 @@
         <div id="adminNote" class="note"></div>
     </section>
 
-    <!-- 2. طلبات التسجيل والحجز لأولياء الأمور -->
     <section class="section-card" id="parents-section">
         <div class="section-head">
             <h2>👨‍👩‍👧 طلبات التسجيل والحجز لأولياء الأمور والطلاب</h2>
@@ -222,11 +191,10 @@
         </div>
     </section>
 
-    <!-- 3. ملف الاختبارات والدرجات -->
     <section class="section-card" id="results-section">
         <div class="section-head">
             <h2>📊 ملف الاختبارات والدرجات (الكشوف المرسلة من المعلمين)</h2>
-            <a href="admin-classes-exams.html" class="pill pill-dark">فتح إدارة الصفوف والمواد</a>
+            <a href="admin-classes-exams.html" class="pill btn-academic">🏫 الإدارة الأكاديمية</a>
         </div>
         <div class="table-wrap">
             <table>
