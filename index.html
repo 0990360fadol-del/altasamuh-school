@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#1b2b40">
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="stage-theme.css">
     <title>مدرسة التسامح الخاصة | المنصة الإلكترونية</title>
     <style>
-        * { box-sizing: border-box; }
-        body {
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
             margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
             font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            color: #090d16;
+            color: #1e293b;
             text-align: center;
-            opacity: 1;
         }
         body.modal-open { overflow: hidden; }
         header {
-            background: linear-gradient(125deg, #090d16 0%, #0d47a1 48%, #1e293b 100%);
+            width: 100%;
             color: #fff;
             padding: 28px 16px 38px;
         }
@@ -30,52 +33,67 @@
             border-radius: 18px;
             padding: 6px;
             margin-bottom: 10px;
-            border: 3px solid #090d16;
+            border: 1.5px solid #cbd5e1;
         }
-        header h1 { margin: 0 0 6px; font-size: 26px; }
-        header p { margin: 0; font-size: 15px; opacity: 0.95; }
-        main { max-width: 900px; margin: -20px auto 0; padding: 0 15px 38px; }
+        header h1 { margin: 0 0 6px; font-size: clamp(20px, 3.8vw, 26px); }
+        header p { margin: 0; font-size: 14.5px; opacity: 0.92; }
+        main {
+            width: 100%;
+            max-width: 920px;
+            margin: -20px auto 0;
+            padding: 0 14px 38px;
+            overflow-x: clip;
+        }
         .hero-card {
             background: #fff;
-            border-radius: 22px;
-            padding: 24px 18px;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
-            border: 2px solid #090d16;
+            border-radius: 18px;
+            padding: 22px 18px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+            border: 1px solid #cbd5e1;
             margin-bottom: 22px;
         }
-        .action-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .section-title { text-align: right; margin: 26px 4px 12px; font-size: 18px; font-weight: bold; color: #090d16; }
-        .login-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .hero-card h2 { margin: 0 0 6px; font-size: 20px; }
+        .hero-card p { margin: 0 0 14px; color: #475569; font-size: 14px; }
+        .action-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .section-title { text-align: right; margin: 24px 4px 12px; font-size: 17px; font-weight: 800; color: #1e293b; }
+        .login-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
         .login-card {
             background: #fff;
-            padding: 22px 14px;
-            border-radius: 18px;
+            padding: 20px 14px;
+            border-radius: 16px;
             text-decoration: none;
-            color: #090d16;
-            border: 2px solid #090d16;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
         }
-        .card-primary { border-top: 6px solid #ec4899; }
-        .card-middle  { border-top: 6px solid #84cc16; }
-        .card-admin   { border-top: 6px solid #1565c0; }
-        .icon { font-size: 42px; line-height: 1.2; }
-        .visitor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .login-card h3 { margin: 6px 0 4px; font-size: 17px; }
+        .login-card p { margin: 0; font-size: 13px; color: #475569; }
+        .card-primary { border-top: 4px solid #b56584; }
+        .card-middle  { border-top: 4px solid #7c9a5e; }
+        .card-admin   { border-top: 4px solid #1e3a5f; }
+        .icon { font-size: 36px; line-height: 1.25; }
+        .visitor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
         .visitor-card {
             background: #fff;
             border-radius: 16px;
             padding: 18px 14px;
             text-align: right;
-            border: 2px solid #090d16;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
         }
-        .visitor-card:nth-child(1) { border-top: 5px solid #ec4899; }
-        .visitor-card:nth-child(2) { border-top: 5px solid #84cc16; }
-        .visitor-card:nth-child(3) { border-top: 5px solid #1565c0; }
-        .visitor-card a { margin-top: 8px; }
+        .visitor-card h3 { margin: 0; font-size: 16px; }
+        .visitor-card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.5; }
+        .visitor-card:nth-child(1) { border-top: 4px solid #1e3a5f; }
+        .visitor-card:nth-child(2) { border-top: 4px solid #7c9a5e; }
+        .visitor-card:nth-child(3) { border-top: 4px solid #b56584; }
         .modal-backdrop {
             position: fixed;
             inset: 0;
             width: 100vw;
             height: 100dvh;
-            background: rgba(9, 13, 22, 0.72);
+            background: rgba(15, 23, 42, 0.65);
             display: none;
             align-items: center;
             justify-content: center;
@@ -89,23 +107,24 @@
             max-height: 90dvh;
             overflow-y: auto;
             background: #fff;
-            border-radius: 20px;
-            padding: 22px 18px;
+            border-radius: 18px;
+            padding: 20px 18px;
             text-align: right;
-            border: 2px solid #090d16;
+            border: 1px solid #cbd5e1;
         }
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .close-btn { background: #f1f5f9; border: 1px solid #090d16; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; }
+        .modal-header h3 { margin: 0; font-size: 17px; }
+        .close-btn { background: #f1f5f9; border: 1px solid #cbd5e1; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; }
         .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-        .tab-btn { padding: 10px; border: 1.5px solid #090d16; background: #f8fafc; border-radius: 10px; font-weight: bold; cursor: pointer; }
-        .tab-btn.active { background: #090d16; color: #a3e635; }
+        .tab-btn { padding: 10px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; font-weight: 700; cursor: pointer; color: #1e293b; }
+        .tab-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
         .form-group { margin-bottom: 11px; }
-        .form-group label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold; }
-        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1.5px solid #94a3b8; border-radius: 10px; font-size: 14px; }
-        .submit-btn { width: 100%; padding: 12px; border: 2px solid #090d16; border-radius: 11px; background: #090d16; color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; }
-        .status-msg { margin-top: 12px; font-size: 13px; font-weight: bold; text-align: center; }
-        footer { background: #090d16; color: #e2e8f0; padding: 18px 14px; font-size: 13px; border-top: 3px solid #a3e635; }
-        @media (max-width: 680px) {
+        .form-group label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: 700; }
+        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 10px; font-size: 14px; }
+        .submit-btn { width: 100%; padding: 12px; border: 1px solid #1e3a5f; border-radius: 11px; background: #1e3a5f; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+        .status-msg { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; }
+        footer { background: #1e293b; color: #e2e8f0; padding: 18px 14px; font-size: 13px; border-top: 3px solid #7c9a5e; }
+        @media (max-width: 720px) {
             .login-container, .visitor-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -119,15 +138,16 @@
 <main>
     <section class="hero-card">
         <h2>مرحبًا بكم في المنصة الإلكترونية</h2>
-        <p>الابتدائي: بمبي × أسود | المتوسط: ليموني × أسود | الواجهة العامة: مزيج متوازن</p>
+        <p>هوية موحدة للابتدائي والمتوسط مع عرض هادئ ومناسب للطباعة</p>
         <div class="action-bar">
-            <button type="button" class="btn btn-primary" onclick="openAccountModal('register')">✨ تسجيل حساب جديد</button>
-            <a href="student-dashboard.html?stage=primary" class="btn btn-pink">🎀 بوابة الابتدائي</a>
-            <a href="student-dashboard.html?stage=middle" class="btn btn-lime">🍋 بوابة المتوسط</a>
-            <button type="button" class="btn btn-primary" onclick="openAccountModal('reset')">🔑 استعادة كلمة المرور</button>
+            <button type="button" class="btn btn-primary" onclick="openAccountModal('register')">تسجيل حساب جديد</button>
+            <a href="student-dashboard.html?stage=primary" class="btn btn-pink">بوابة المرحلة الابتدائية</a>
+            <a href="student-dashboard.html?stage=middle" class="btn btn-lime">بوابة المرحلة المتوسطة</a>
+            <button type="button" class="btn" onclick="openAccountModal('reset')">استعادة كلمة المرور</button>
         </div>
     </section>
-    <div class="section-title"><span>بوابات الدخول</span></div>
+
+    <div class="section-title">بوابات الدخول</div>
     <section class="login-container">
         <a href="admin-login.html" class="login-card card-admin">
             <div class="icon">👨‍💼</div>
@@ -142,7 +162,7 @@
         <a href="student-login.html" class="login-card card-primary">
             <div class="icon">👨‍🎓</div>
             <h3>الطالب</h3>
-            <p>هوية الابتدائي بمبي والأسود والمتوسط ليموني والأسود</p>
+            <p>متابعة النتائج والبيانات المعتمدة حسب المرحلة</p>
         </a>
         <a href="parent-dashboard.html" class="login-card card-admin">
             <div class="icon">👨‍👩‍👧</div>
@@ -150,26 +170,35 @@
             <p>متابعة الأبناء والنتائج والمواظبة</p>
         </a>
     </section>
-    <div class="section-title"><span>الخدمات الأكاديمية والاعتمادات</span></div>
+
+    <div class="section-title">الخدمات الأكاديمية والاعتمادات</div>
     <section class="visitor-grid">
         <div class="visitor-card">
-            <h3>📚 الصفوف والمواد</h3>
-            <p>إدارة الصفوف والمواد والاختبارات واعتماد النتائج.</p>
-            <a href="admin-classes-exams.html" class="btn btn-academic">🏫 الإدارة الأكاديمية ←</a>
+            <div>
+                <h3>الصفوف والمواد</h3>
+                <p>إدارة الصفوف والمواد والاختبارات واعتماد النتائج.</p>
+            </div>
+            <a href="admin-classes-exams.html" class="btn btn-academic">الإدارة الأكاديمية ←</a>
         </div>
         <div class="visitor-card">
-            <h3>🧮 نتائج المعلم</h3>
-            <p>حساب النتيجة والترتيب التلقائي والإرسال للمدير.</p>
-            <a href="teacher-results.html" class="btn btn-lime">🧮 نافذة النتائج ←</a>
+            <div>
+                <h3>نتائج المعلم</h3>
+                <p>حساب النتيجة والترتيب التلقائي والإرسال للمدير.</p>
+            </div>
+            <a href="teacher-results.html" class="btn btn-lime">نافذة النتائج ←</a>
         </div>
         <div class="visitor-card">
-            <h3>✅ اعتماد الحسابات</h3>
-            <p>مراجعة وقبول أو رفض طلبات المعلمين والطلاب.</p>
-            <a href="admin-approvals.html" class="btn btn-pink">✅ الاعتمادات ←</a>
+            <div>
+                <h3>اعتماد الحسابات</h3>
+                <p>مراجعة وقبول أو رفض طلبات المعلمين والطلاب.</p>
+            </div>
+            <a href="admin-approvals.html" class="btn btn-pink">الاعتمادات ←</a>
         </div>
     </section>
 </main>
+
 <footer>© 2027 مدارس ورياض التسامح الخاصة — جميع الحقوق محفوظة</footer>
+
 <div id="accountModal" class="modal-backdrop">
     <div class="modal-box">
         <div class="modal-header">
@@ -192,8 +221,8 @@
             <div class="form-group">
                 <label for="regStage">المرحلة الدراسية</label>
                 <select id="regStage">
-                    <option value="primary">المرحلة الابتدائية (بمبي × أسود)</option>
-                    <option value="middle">المرحلة المتوسطة (ليموني × أسود)</option>
+                    <option value="primary">المرحلة الابتدائية</option>
+                    <option value="middle">المرحلة المتوسطة</option>
                 </select>
             </div>
             <div class="form-group">
@@ -224,6 +253,7 @@
         <div id="modalStatus" class="status-msg"></div>
     </div>
 </div>
+
 <script type="module">
     import { createUserWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
     import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
@@ -238,8 +268,8 @@
         const code = document.getElementById("regCode").value.trim();
         const email = document.getElementById("regEmail").value.trim().toLowerCase();
         const password = document.getElementById("regPassword").value;
-        modalStatus.style.color = "#0d47a1";
-        modalStatus.textContent = "⏳ جاري الإرسال...";
+        modalStatus.style.color = "#1e3a5f";
+        modalStatus.textContent = "جاري الإرسال...";
         try {
             const cred = await createUserWithEmailAndPassword(auth, email, password);
             const uid = cred.user.uid;
@@ -259,25 +289,26 @@
             localReqs.unshift({ uid, role, stage, fullName, code, email, status: "pending_approval", createdAt: new Date().toISOString() });
             localStorage.setItem("tasamuh_account_requests", JSON.stringify(localReqs));
 
-            modalStatus.style.color = "#15803d";
-            modalStatus.textContent = "✅ تم إرسال الطلب وربطه بحسابك بنجاح.";
+            modalStatus.style.color = "#2f6f5e";
+            modalStatus.textContent = "تم إرسال الطلب وربطه بحسابك بنجاح.";
             e.target.reset();
         } catch (err) {
-            modalStatus.style.color = "#b91c1c";
-            modalStatus.textContent = "❌ " + (err?.message || "تعذّر الإرسال");
+            modalStatus.style.color = "#9e4747";
+            modalStatus.textContent = err?.message || "تعذّر الإرسال";
         }
     });
+
     document.getElementById("resetForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const email = document.getElementById("resetEmail").value.trim().toLowerCase();
         try {
             await sendPasswordResetEmail(auth, email);
-            modalStatus.style.color = "#15803d";
-            modalStatus.textContent = "✅ تم إرسال رابط الاستعادة.";
+            modalStatus.style.color = "#2f6f5e";
+            modalStatus.textContent = "تم إرسال رابط الاستعادة.";
             e.target.reset();
         } catch (err) {
-            modalStatus.style.color = "#b91c1c";
-            modalStatus.textContent = "❌ " + (err?.message || "تعذّر الإرسال");
+            modalStatus.style.color = "#9e4747";
+            modalStatus.textContent = err?.message || "تعذّر الإرسال";
         }
     });
 </script>
@@ -309,4 +340,3 @@
 <script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
- 
