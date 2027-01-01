@@ -5,99 +5,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة المعلم - مدارس ورياض التسامح الخاصة</title>
     <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
     <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; text-align: center; }
-        header { padding: 24px 14px; color: #fff; }
-        main { max-width: 980px; margin: 22px auto 40px; padding: 0 14px; display: grid; gap: 14px; }
+        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1e293b; }
+        header { padding: 24px 14px; text-align: center; color: #fff; }
+        header img { width: 68px; height: 68px; object-fit: contain; background: #fff; border-radius: 14px; padding: 4px; border: 1.5px solid #cbd5e1; }
+        header h1 { margin: 8px 0 4px; font-size: clamp(19px, 3.5vw, 24px); }
+        main { max-width: 980px; margin: 20px auto 40px; padding: 0 14px; display: grid; gap: 14px; }
         .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-        .card { background: #fff; border: 2px solid #090d16; border-radius: 18px; padding: 22px 14px; text-decoration: none; color: #090d16; font-weight: bold; }
-        .status-banner {
-            background: #fff;
-            border: 2px solid #090d16;
-            border-radius: 16px;
-            padding: 14px 16px;
-            text-align: right;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-weight: bold;
-        }
-        .status-banner.pending { border-right: 6px solid #d97706; background: #fffbeb; color: #92400e; }
-        .status-banner.approved { border-right: 6px solid #16a34a; background: #f0fdf4; color: #166534; }
-        .status-banner.rejected { border-right: 6px solid #dc2626; background: #fef2f2; color: #991b1b; }
+        .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 22px 14px; text-decoration: none; color: #1e293b; font-weight: 700; text-align: center; }
+        .action-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+        footer { background: #1e293b; color: #e2e8f0; text-align: center; padding: 16px; font-size: 13px; border-top: 3px solid #7c9a5e; }
     </style>
 </head>
 <body data-stage="middle">
 <header>
-    <img src="logo.png" alt="شعار المدرسة" style="width:68px;height:68px;background:#fff;border-radius:14px;padding:4px;">
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
     <h1>لوحة المعلم — مدارس ورياض التسامح الخاصة</h1>
 </header>
+
 <main>
-    <div id="teacherStatusBanner" class="status-banner pending">
-        <span id="teacherStatusText">⏳ جاري التحقق من حالة الاعتماد في قاعدة البيانات...</span>
+    <div id="teacherIdentityStrip" class="tasamuh-identity-strip"></div>
+
+    <div class="action-row">
+        <a href="teacher-login.html" class="btn">تبديل الحساب</a>
         <button type="button" id="teacherLogoutBtn" class="btn btn-no">تسجيل الخروج</button>
     </div>
 
     <div class="grid-cards">
-        <a href="teacher-results.html" class="card btn-lime">🧮 حساب وترتيب النتائج وإرسالها للمدير</a>
-        <a href="admin-classes-exams.html" class="card btn-academic">🏫 الإدارة الأكاديمية والصفوف</a>
-        <a href="index.html" class="card">⬅ الرئيسية</a>
+        <a href="teacher-results.html" class="card btn-lime">حساب وترتيب النتائج وإرسالها للمدير</a>
+        <a href="admin-classes-exams.html" class="card btn-academic">الإدارة الأكاديمية والصفوف</a>
+        <a href="index.html" class="card">الرئيسية</a>
     </div>
 </main>
 
+<footer>© 2027 مدارس ورياض التسامح الخاصة — بوابة المعلم</footer>
+
+<script src="./session-status.js"></script>
 <script type="module">
     import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
     import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
 
-    const banner = document.getElementById("teacherStatusBanner");
-    const statusText = document.getElementById("teacherStatusText");
-    const logoutBtn = document.getElementById("teacherLogoutBtn");
-
-    function setBannerState(state, text) {
-        banner.className = `status-banner ${state}`;
-        statusText.textContent = text;
-    }
+    window.TasamuhSession?.renderIdentityStrip("teacherIdentityStrip", "teacher");
 
     onAuthStateChanged(auth, async (user) => {
-        if (!user) {
-            setBannerState("pending", "⚠️ لا توجد جلسة نشطة في Firebase Auth. يمكنك التحضير محلياً أو تسجيل الدخول من بوابة المعلم.");
-            return;
-        }
-
-        const fallbackSession = JSON.parse(localStorage.getItem("teacherSession") || "{}");
-        const displayName = fallbackSession.fullName || user.email?.split("@")[0] || "معلم";
-
+        if (!user) return;
+        const prev = JSON.parse(localStorage.getItem("teacherSession") || "{}");
+        let fullName = prev.fullName || user.email?.split("@")[0] || "معلم";
+        let status = prev.status || "pending_approval";
         try {
             const snap = await getDoc(doc(db, "account_requests", user.uid));
-            const status = snap.exists() ? (snap.data().status || "pending_approval") : "pending_approval";
-            const cloudName = snap.exists() ? (snap.data().fullName || displayName) : displayName;
-
-            localStorage.setItem("teacherSession", JSON.stringify({
-                uid: user.uid,
-                email: user.email,
-                fullName: cloudName,
-                status,
-                loggedInAt: new Date().toISOString()
-            }));
-            if (window.refreshTasamuhGreeting) window.refreshTasamuhGreeting();
-
-            if (status === "approved" || status === "active") {
-                setBannerState("approved", `✅ الحساب معتمد سحابياً (${cloudName}) — يمكنك إرسال الكشوف مباشرة للمدير.`);
-            } else if (status === "rejected") {
-                setBannerState("rejected", `❌ تم رفض طلب الحساب (${cloudName}). راجع الإدارة لتحديث الحالة.`);
-            } else {
-                setBannerState("pending", `⏳ الحساب قيد المراجعة (${cloudName}). يُحفظ الكشف محلياً حتى يعتمد المدير حسابك في Firestore.`);
+            if (snap.exists()) {
+                fullName = snap.data().fullName || fullName;
+                status = snap.data().status || status;
             }
-        } catch (_) {
-            setBannerState("pending", `⚠️ تعذّر قراءة حالة الاعتماد سحابياً (${displayName})؛ تحقق من قواعد Firestore.`);
-        }
+        } catch (_) {}
+        localStorage.setItem("teacherSession", JSON.stringify({
+            uid: user.uid,
+            email: user.email,
+            fullName,
+            status,
+            emailVerified: Boolean(user.emailVerified),
+            loggedInAt: prev.loggedInAt || new Date().toISOString()
+        }));
+        window.TasamuhSession?.renderIdentityStrip("teacherIdentityStrip", "teacher");
+        if (window.refreshTasamuhGreeting) window.refreshTasamuhGreeting();
     });
 
-    logoutBtn.addEventListener("click", async () => {
+    document.getElementById("teacherLogoutBtn").addEventListener("click", async () => {
         localStorage.removeItem("teacherSession");
         try { await signOut(auth); } catch (_) {}
         window.location.href = "teacher-login.html";
