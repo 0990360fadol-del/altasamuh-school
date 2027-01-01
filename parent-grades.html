@@ -1,299 +1,63 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>درجات الطالب - مدرسة التسامح</title>
-
-<style>
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
-}
-
-header {
-    background: #1565c0;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-main {
-    padding: 20px 15px;
-}
-
-.box {
-    background: white;
-    max-width: 750px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-}
-
-.info {
-    background: #e3f2fd;
-    padding: 15px;
-    border-radius: 12px;
-    text-align: center;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-
-th,
-td {
-    padding: 12px 5px;
-    border-bottom: 1px solid #ddd;
-    text-align: center;
-}
-
-th {
-    background: #1565c0;
-    color: white;
-}
-
-.empty {
-    text-align: center;
-    padding: 20px;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin: 25px;
-    color: #1565c0;
-    text-decoration: none;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درجات الأبناء - مدارس ورياض التسامح الخاصة</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; text-align: center; opacity: 0; transition: opacity 0.35s ease; }
+        body.page-ready { opacity: 1; }
+        header { background: #1565c0; color: #fff; padding: 20px 15px; }
+        header h1 { margin: 0; font-size: 22px; }
+        main { padding: 20px 15px; }
+        .box { background: #fff; max-width: 720px; margin: auto; padding: 20px; border-radius: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 10px 6px; border-bottom: 1px solid #ddd; font-size: 14px; }
+        th { background: #1565c0; color: #fff; }
+        .back { display: inline-block; margin: 20px; color: #1565c0; text-decoration: none; }
+    </style>
 </head>
-
 <body>
-
 <header>
-
-<h1>🏫 مدرسة التسامح الخاصة</h1>
-
-<p>📊 درجات الطالب</p>
-
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" class="tasamuh-logo">
+    <h1>مدارس ورياض التسامح الخاصة</h1>
+    <p>📊 درجات الأبناء</p>
 </header>
-
-
 <main>
-
-<div class="box">
-
-<div class="info">
-
-<h2 id="studentName">
-الطالب
-</h2>
-
-<p>
-🆔 الرقم الدراسي:
-<strong id="studentId">...</strong>
-</p>
-
-</div>
-
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>المادة</th>
-
-<th>الاختبار</th>
-
-<th>الدرجة</th>
-
-<th>النسبة</th>
-
-</tr>
-
-</thead>
-
-<tbody id="gradesList">
-
-</tbody>
-
-</table>
-
-</div>
-
-
-<a href="parent-dashboard.html"
-class="back">
-
-⬅ العودة إلى لوحة ولي الأمر
-
-</a>
-
+    <div class="box">
+        <h2 id="title">الدرجات</h2>
+        <table>
+            <thead><tr><th>المادة</th><th>الاختبار</th><th>الدرجة</th><th>النسبة</th></tr></thead>
+            <tbody id="body"><tr><td colspan="4">جاري التحميل...</td></tr></tbody>
+        </table>
+    </div>
+    <a href="parent-dashboard.html" class="back">⬅ العودة إلى لوحة ولي الأمر</a>
 </main>
+<script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
+    const studentId = localStorage.getItem("parentStudentId");
+    if (!studentId) window.location.replace("parent-login.html");
+    document.getElementById("title").innerText = `درجات ${localStorage.getItem("parentStudentName") || studentId}`;
 
-<script>
-
-/* التأكد من دخول ولي الأمر */
-
-let loggedIn =
-localStorage.getItem(
-"parentLoggedIn"
-);
-
-
-if (loggedIn !== "true") {
-
-window.location.replace(
-"parent-login.html"
-);
-
-}
-
-
-/* رقم الطالب المرتبط بولي الأمر */
-
-let studentId =
-localStorage.getItem(
-"parentStudentId"
-);
-
-
-/* بيانات الطلاب */
-
-let students =
-JSON.parse(
-localStorage.getItem(
-"schoolStudents"
-) || "[]"
-);
-
-
-let student =
-students.find(function(item) {
-
-return item.id === studentId;
-
-});
-
-
-if (!student) {
-
-document.getElementById(
-"studentName"
-).innerText =
-"❌ لم يتم العثور على الطالب";
-
-} else {
-
-document.getElementById(
-"studentName"
-).innerText =
-"👨‍🎓 " + student.name;
-
-document.getElementById(
-"studentId"
-).innerText =
-student.id;
-
-}
-
-
-/* الحصول على الدرجات */
-
-let grades =
-JSON.parse(
-localStorage.getItem(
-"schoolGrades"
-) || "[]"
-);
-
-
-/* درجات الابن فقط */
-
-let studentGrades =
-grades.filter(function(grade) {
-
-return grade.studentId === studentId;
-
-});
-
-
-let list =
-document.getElementById(
-"gradesList"
-);
-
-
-if (studentGrades.length === 0) {
-
-list.innerHTML = `
-
-<tr>
-
-<td colspan="4"
-class="empty">
-
-📭 لا توجد درجات مسجلة حتى الآن.
-
-</td>
-
-</tr>
-
-`;
-
-} else {
-
-
-studentGrades.forEach(function(grade) {
-
-let row =
-document.createElement("tr");
-
-
-row.innerHTML = `
-
-<td>
-${grade.subject}
-</td>
-
-<td>
-${grade.exam}
-</td>
-
-<td>
-${grade.score} / ${grade.total}
-</td>
-
-<td>
-${grade.percentage}%
-</td>
-
-`;
-
-
-list.appendChild(row);
-
-});
-
-}
-
+    async function load() {
+        const tbody = document.getElementById("body");
+        const snap = await getDocs(query(collection(db, "grades"), where("studentId", "==", studentId)));
+        if (snap.empty) {
+            tbody.innerHTML = '<tr><td colspan="4">لا توجد درجات مسجلة</td></tr>';
+            return;
+        }
+        tbody.innerHTML = "";
+        snap.docs.forEach(d => {
+            const g = d.data();
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${g.subject}</td><td>${g.exam}</td><td>${g.score} / ${g.total}</td><td>${g.percentage}%</td>`;
+            tbody.appendChild(tr);
+        });
+    }
+    load();
 </script>
-
+<script src="./school-branding.js"></script>
 </body>
-
 </html>
