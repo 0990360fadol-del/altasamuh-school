@@ -14,7 +14,39 @@
     --lime-soft: #f7fee7;
 }
 
-/* أزرار موحدة واحترافية لكل البوابات */
+.tasamuh-greeting-banner {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin: 10px auto 4px;
+    padding: 9px 18px;
+    border-radius: 16px;
+    background: rgba(9, 13, 22, 0.72);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(6px);
+}
+
+.greeting-main {
+    font-size: 14.5px;
+    font-weight: 700;
+}
+
+.greeting-main strong {
+    color: #a3e635;
+}
+
+body[data-stage="primary"] .greeting-main strong {
+    color: #fbcfe8;
+}
+
+.greeting-sub {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
 .btn,
 .pill,
 .tasamuh-bridge-btn,
@@ -73,7 +105,6 @@ a.portal-btn:focus-visible {
     outline-offset: 2px;
 }
 
-/* أنماط الأزرار حسب الهوية والوظيفة */
 .btn-primary,
 .pill-dark,
 .tasamuh-bridge-btn.dark,
@@ -135,7 +166,6 @@ a.portal-btn:focus-visible {
     box-shadow: 0 4px 0 #365314;
 }
 
-/* تكيف تلقائي للأزرار الأساسية حسب هوية المرحلة */
 body[data-stage="primary"] .btn-primary,
 body[data-stage="primary"] .btn-academic {
     background: linear-gradient(145deg, #090d16 0%, #831843 100%);
@@ -152,7 +182,6 @@ body[data-stage="middle"] .btn-academic {
     box-shadow: 0 4px 0 #3f6212;
 }
 
-/* بطاقات الدخول والأقسام التفاعلية */
 .login-card,
 .stat-card,
 .visitor-card,
@@ -191,7 +220,6 @@ main > a.card:hover::after {
     opacity: 1;
 }
 
-/* المزيج الثلاثي للواجهات المشتركة */
 body[data-stage="all"],
 body:not([data-stage]) {
     background:
@@ -311,5 +339,5 @@ body[data-stage="middle"] button.primary {
 }
 
 @media print {
-    .btn, .pill, .tasamuh-bridge-btn, .theme-switcher-bar { display: none !important; }
+    .btn, .pill, .tasamuh-bridge-btn, .theme-switcher-bar, .tasamuh-greeting-banner { display: none !important; }
 }
