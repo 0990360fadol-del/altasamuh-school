@@ -62,6 +62,19 @@
         .toolbar-row.themes { order: 1; }
         .toolbar-row.nav    { order: 2; }
         main { max-width: 1120px; margin: 18px auto 40px; padding: 0 12px; display: grid; gap: 16px; }
+        .auth-strip {
+            background: #fff;
+            border: 2px solid #090d16;
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 13.5px;
+        }
         .quick-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -145,6 +158,14 @@
 </header>
 
 <main>
+    <div class="auth-strip">
+        <span id="adminAuthStatus">🔐 جاري التحقق من جلسة المدير...</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="admin-login.html" class="pill pill-dark">دخول المدير</a>
+            <button type="button" id="adminLogoutBtn" class="act btn-no">تسجيل الخروج</button>
+        </div>
+    </div>
+
     <section class="quick-grid">
         <div class="stat-card pink">
             <div>المعلمون الجدد بانتظار القبول</div>
@@ -175,6 +196,7 @@
                         <th>الاسم</th>
                         <th>البريد الإلكتروني</th>
                         <th>الرقم الوظيفي</th>
+                        <th>المصدر</th>
                         <th>الحالة</th>
                         <th>إجراء</th>
                     </tr>
@@ -197,6 +219,7 @@
                         <th>الصفة</th>
                         <th>المرحلة</th>
                         <th>البريد / الرقم</th>
+                        <th>المصدر</th>
                         <th>الحالة</th>
                         <th>إجراء</th>
                     </tr>
@@ -219,6 +242,7 @@
                         <th>الصف / المرحلة</th>
                         <th>عدد الطلاب</th>
                         <th>الأول على الكشف</th>
+                        <th>المصدر</th>
                         <th>الحالة</th>
                         <th>إجراء</th>
                     </tr>
@@ -242,13 +266,15 @@
 </script>
 
 <script type="module">
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
     import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-    import { db } from "./firebase-config.js";
+    import { auth, db } from "./firebase-config.js";
 
     const teachersBody = document.getElementById("teachersBody");
     const parentsBody = document.getElementById("parentsBody");
     const resultsBody = document.getElementById("resultsBody");
     const adminNote = document.getElementById("adminNote");
+    const adminAuthStatus = document.getElementById("adminAuthStatus");
 
     function badgeFor(status) {
         if (status === "approved" || status === "active" || status === "approved_by_principal") {
@@ -260,11 +286,19 @@
         return `<span class="badge badge-wait">بانتظار المراجعة</span>`;
     }
 
+    function sourceBadge(source) {
+        return source === "cloud"
+            ? `<span class="badge badge-ok">سحابي</span>`
+            : `<span class="badge badge-wait">محلي</span>`;
+    }
+
     async function loadAccountRequests() {
         let rows = [];
         try {
             const snap = await getDocs(collection(db, "account_requests"));
             rows = snap.docs.map((d) => ({ id: d.id, source: "cloud", ...d.data() }));
+            adminNote.style.color = "#15803d";
+            adminNote.textContent = "✅ متصل بقاعدة بيانات Firestore.";
         } catch (err) {
             const local = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
             rows = local.map((item, i) => ({ id: "local-" + i, source: "local", ...item }));
@@ -284,6 +318,7 @@
                     <td>${t.fullName || "-"}</td>
                     <td>${t.email || "-"}</td>
                     <td>${t.code || "-"}</td>
+                    <td>${sourceBadge(t.source)}</td>
                     <td>${badgeFor(t.status)}</td>
                     <td>
                         <button class="act btn-ok" data-req-id="${t.id}" data-status="approved">اعتماد</button>
@@ -291,7 +326,7 @@
                     </td>
                 </tr>
             `).join("")
-            : `<tr><td colspan="5">لا توجد طلبات معلمين جدد حالياً.</td></tr>`;
+            : `<tr><td colspan="6">لا توجد طلبات معلمين جدد حالياً.</td></tr>`;
 
         parentsBody.innerHTML = parentsAndStudents.length
             ? parentsAndStudents.map((p) => `
@@ -300,6 +335,7 @@
                     <td>${p.role === "parent" ? "ولي أمر" : "طالب / حجز"}</td>
                     <td>${p.stage === "primary" ? "ابتدائي" : (p.stage === "middle" ? "متوسط" : "-")}</td>
                     <td>${p.email || p.code || "-"}</td>
+                    <td>${sourceBadge(p.source)}</td>
                     <td>${badgeFor(p.status)}</td>
                     <td>
                         <button class="act btn-ok" data-req-id="${p.id}" data-status="approved">قبول الطلب</button>
@@ -307,7 +343,7 @@
                     </td>
                 </tr>
             `).join("")
-            : `<tr><td colspan="6">لا توجد طلبات تسجيل أو حجز حالياً.</td></tr>`;
+            : `<tr><td colspan="7">لا توجد طلبات تسجيل أو حجز حالياً.</td></tr>`;
     }
 
     async function loadResultsSubmissions() {
@@ -331,6 +367,7 @@
                         <td>${item.gradeName || "-"}</td>
                         <td>${item.results?.length || 0}</td>
                         <td>${top ? `${top.name} (${top.percentage}%)` : "-"}</td>
+                        <td>${sourceBadge(item.source)}</td>
                         <td>${badgeFor(item.status)}</td>
                         <td>
                             <button class="act btn-ok" data-sub-id="${item.id}" data-source="${item.source}">اعتماد الكشف</button>
@@ -338,8 +375,22 @@
                     </tr>
                 `;
             }).join("")
-            : `<tr><td colspan="6">لا توجد كشوف نتائج مرسلة بعد.</td></tr>`;
+            : `<tr><td colspan="7">لا توجد كشوف نتائج مرسلة بعد.</td></tr>`;
     }
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            adminAuthStatus.textContent = `🔐 جلسة الإدارة نشطة: ${user.email || user.uid}`;
+        } else {
+            adminAuthStatus.textContent = "⚠️ غير مسجّل في Firebase Auth؛ الاعتمادات السحابية تتطلب دخول المدير.";
+        }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+        localStorage.removeItem("adminSession");
+        try { await signOut(auth); } catch (_) {}
+        window.location.href = "admin-login.html";
+    });
 
     document.addEventListener("click", async (e) => {
         const reqBtn = e.target.closest("button[data-req-id]");
