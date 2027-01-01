@@ -146,8 +146,8 @@
 <footer>© 2027 مدارس ورياض التسامح الخاصة — بوابة ولي الأمر</footer>
 
 <script type="module">
-    import { collection, getDocs, query, where, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-    import { db } from "./firebase-config.js";
+    import { collection, getDocs, query, where, doc, setDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { auth, db } from "./firebase-config.js";
 
     const parentResultsBody = document.getElementById("parentResultsBody");
     const childSearch = document.getElementById("childSearch");
@@ -206,12 +206,15 @@
 
     document.getElementById("bookingForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const contact = document.getElementById("parentContact").value.trim();
+        const uid = auth.currentUser?.uid || null;
         const payload = {
+            uid,
             role: "parent",
             stage: document.getElementById("bookingStage").value,
             fullName: `${document.getElementById("parentName").value.trim()} — ولي أمر: ${document.getElementById("studentName").value.trim()}`,
-            code: document.getElementById("parentContact").value.trim(),
-            email: document.getElementById("parentContact").value.trim(),
+            code: contact,
+            email: contact,
             status: "pending_approval",
             createdAt: new Date().toISOString()
         };
@@ -221,7 +224,11 @@
         localStorage.setItem("tasamuh_account_requests", JSON.stringify(localReqs));
 
         try {
-            await addDoc(collection(db, "account_requests"), { ...payload, createdAt: serverTimestamp() });
+            if (uid) {
+                await setDoc(doc(db, "account_requests", uid), { ...payload, createdAt: serverTimestamp() }, { merge: true });
+            } else {
+                await addDoc(collection(db, "account_requests"), { ...payload, createdAt: serverTimestamp() });
+            }
             bookingMsg.style.color = "#166534";
             bookingMsg.textContent = "✅ تم إرسال طلب التسجيل والحجز إلى إدارة المدرسة بنجاح.";
         } catch (_) {
