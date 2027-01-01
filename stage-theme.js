@@ -56,6 +56,72 @@
         window.dispatchEvent(new CustomEvent("tasamuh:stage-changed", { detail: { stage } }));
     }
 
+    function getTimeGreeting() {
+        const hour = new Date().getHours();
+        if (hour >= 4 && hour < 12) return "صباح الخير والنور والبركة";
+        if (hour >= 12 && hour < 17) return "طاب يومك بكل خير وسكينة";
+        if (hour >= 17 && hour < 21) return "مساء الخير والمودة";
+        return "ليلة هادئة ومباركة";
+    }
+
+    function getWarmSubPhrase() {
+        const hour = new Date().getHours();
+        if (hour >= 4 && hour < 12) return "جعل الله يومك بداية طيبة ومليئة بالإنجاز";
+        if (hour >= 12 && hour < 17) return "خطواتك اليوم تصنع أثراً جميلاً في مدرسة التسامح الخاصة";
+        if (hour >= 17 && hour < 21) return "شكراً لجهدك الصادق وروحك التي تنير المكان";
+        return "استرح قليلاً، فالأثر الجميل يبقى والغد أرحب";
+    }
+
+    function detectSignedUserName() {
+        const keys = ["teacherSession", "adminSession", "studentInfo", "parentSession", "tasamuhUser"];
+        for (const key of keys) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) continue;
+                const parsed = JSON.parse(raw);
+                const candidate =
+                    parsed?.fullName ||
+                    parsed?.name ||
+                    parsed?.displayName ||
+                    (parsed?.email ? String(parsed.email).split("@")[0] : "");
+                if (candidate && String(candidate).trim()) {
+                    return String(candidate).trim();
+                }
+            } catch (_) {}
+        }
+        return "";
+    }
+
+    function mountUserGreetingBanner() {
+        const header = document.querySelector("header");
+        if (!header) return;
+
+        const userName = detectSignedUserName();
+        let banner = document.getElementById("tasamuhGreetingBanner");
+
+        if (!userName) {
+            if (banner) banner.remove();
+            return;
+        }
+
+        if (!banner) {
+            banner = document.createElement("div");
+            banner.id = "tasamuhGreetingBanner";
+            banner.className = "tasamuh-greeting-banner";
+            const h1 = header.querySelector("h1");
+            if (h1 && h1.nextSibling) {
+                header.insertBefore(banner, h1.nextSibling);
+            } else {
+                header.appendChild(banner);
+            }
+        }
+
+        banner.innerHTML = `
+            <span class="greeting-main">${getTimeGreeting()}، <strong>${userName}</strong></span>
+            <span class="greeting-sub">${getWarmSubPhrase()}</span>
+        `;
+    }
+
     function mountSwitcherBar() {
         const header = document.querySelector("header");
         if (!header || document.getElementById("tasamuhThemeSwitcher")) return;
@@ -86,7 +152,12 @@
         return document.body?.dataset?.stage || "all";
     };
 
+    window.refreshTasamuhGreeting = function () {
+        mountUserGreetingBanner();
+    };
+
     function boot() {
+        mountUserGreetingBanner();
         mountSwitcherBar();
         applyStageTheme(detectInitialStage(), false);
     }
