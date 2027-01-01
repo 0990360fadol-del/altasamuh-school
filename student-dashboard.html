@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بوابة الطالب - مدارس ورياض التسامح الخاصة</title>
     <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         html, body {
@@ -14,7 +15,7 @@
             max-width: 100%;
             overflow-x: clip;
             font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            color: #090d16;
+            color: #1e293b;
         }
         header {
             width: 100%;
@@ -23,7 +24,6 @@
             padding: 24px 12px;
             text-align: center;
             color: #fff;
-            background: linear-gradient(125deg, #090d16 0%, #0d47a1 55%, #111827 100%);
         }
         header img {
             width: 68px;
@@ -32,7 +32,7 @@
             background: #fff;
             border-radius: 14px;
             padding: 4px;
-            border: 2px solid #090d16;
+            border: 1.5px solid #cbd5e1;
         }
         header h1 { margin: 8px 0 6px; font-size: clamp(18px, 3.4vw, 22px); }
         main {
@@ -47,10 +47,10 @@
         }
         .card {
             background: #fff;
-            border: 2px solid #090d16;
-            border-radius: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
             padding: 14px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.14);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
             min-width: 0;
             max-width: 100%;
         }
@@ -60,12 +60,12 @@
             gap: 10px;
             margin-bottom: 12px;
         }
-        label { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; }
+        label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
         select, input {
             width: 100%;
             min-width: 0;
             padding: 9px 10px;
-            border: 1.5px solid #090d16;
+            border: 1px solid #94a3b8;
             border-radius: 10px;
             font-size: 14px;
         }
@@ -77,7 +77,7 @@
         }
         table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 13px; }
         th, td { border: 1px solid #cbd5e1; padding: 8px 6px; text-align: center; }
-        th { background: #090d16; color: #fff; white-space: nowrap; }
+        th { background: #1e293b; color: #f8fafc; white-space: nowrap; }
         .badge-ok {
             display: inline-block;
             padding: 3px 9px;
@@ -85,12 +85,12 @@
             background: #dcfce7;
             color: #166534;
             font-size: 12px;
-            font-weight: 800;
+            font-weight: 700;
             white-space: nowrap;
         }
         .print-head {
             display: none;
-            border: 2px solid #090d16;
+            border: 1.5px solid #1e293b;
             border-radius: 10px;
             padding: 10px 14px;
             margin-bottom: 12px;
@@ -101,12 +101,12 @@
             width: 100%;
             max-width: 100%;
             overflow-x: clip;
-            background: #090d16;
+            background: #1e293b;
             color: #e2e8f0;
             text-align: center;
             padding: 16px 12px;
             font-size: 13px;
-            border-top: 3px solid #a3e635;
+            border-top: 3px solid #7c9a5e;
         }
         @media print {
             @page { size: A4 portrait; margin: 10mm; }
@@ -121,20 +121,22 @@
     <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
     <h1>بوابة الطالب — مدارس ورياض التسامح الخاصة</h1>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
-        <a href="parent-dashboard.html" class="pill pill-dark">👨‍👩‍👧 بوابة ولي الأمر</a>
-        <a href="index.html" class="pill">⬅ الرئيسية</a>
+        <a href="parent-dashboard.html" class="pill pill-dark">بوابة ولي الأمر</a>
+        <a href="index.html" class="pill">الرئيسية</a>
     </div>
 </header>
 
 <main>
+    <div id="studentIdentityStrip" class="tasamuh-identity-strip no-print"></div>
+
     <section class="card no-print">
         <div class="filter-row">
             <div>
                 <label for="stageFilter">المرحلة الدراسية</label>
                 <select id="stageFilter">
                     <option value="all">كل المراحل</option>
-                    <option value="primary">الابتدائية (بمبي × أسود)</option>
-                    <option value="middle">المتوسطة (ليموني × أسود)</option>
+                    <option value="primary">المرحلة الابتدائية</option>
+                    <option value="middle">المرحلة المتوسطة</option>
                 </select>
             </div>
             <div>
@@ -149,8 +151,8 @@
             </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
-            <span id="studentStatus" style="font-weight:800;font-size:13px;color:#0d47a1;">⏳ جاري تحميل الكشوف المعتمدة...</span>
-            <button type="button" class="btn btn-print" onclick="window.print()">🖨️ طباعة النتيجة المعتمدة</button>
+            <span id="studentStatus" style="font-weight:700;font-size:13px;color:#1e3a5f;">جاري تحميل الكشوف المعتمدة...</span>
+            <button type="button" class="btn btn-print" onclick="window.print()">طباعة النتيجة المعتمدة</button>
         </div>
     </section>
 
@@ -180,6 +182,7 @@
 
 <footer>© 2027 مدارس ورياض التسامح الخاصة — بوابة الطالب</footer>
 
+<script src="./session-status.js"></script>
 <script type="module">
     import { collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { db } from "./firebase-config.js";
@@ -192,6 +195,8 @@
 
     let approvedSheets = [];
 
+    window.TasamuhSession?.renderIdentityStrip("studentIdentityStrip", "student");
+
     function isApproved(status) {
         return status === "approved_by_principal" || status === "approved";
     }
@@ -202,12 +207,12 @@
             const snap = await getDocs(q);
             approvedSheets = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
             statusEl.style.color = "#166534";
-            statusEl.textContent = `✅ تم تحميل ${approvedSheets.length} كشفاً معتمداً من الإدارة.`;
+            statusEl.textContent = `تم تحميل ${approvedSheets.length} كشفاً معتمداً من الإدارة.`;
         } catch (_) {
             const local = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
             approvedSheets = local.filter((x) => isApproved(x.status));
             statusEl.style.color = "#92400e";
-            statusEl.textContent = `⚠️ عرض الكشوف المعتمدة المتاحة محلياً (${approvedSheets.length}).`;
+            statusEl.textContent = `عرض الكشوف المعتمدة المتاحة محلياً (${approvedSheets.length}).`;
         }
 
         const params = new URLSearchParams(window.location.search);
