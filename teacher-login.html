@@ -9,10 +9,10 @@
         body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; text-align: center; }
         header { padding: 24px 14px; color: #fff; }
         main { padding: 26px 14px; }
-        .box { background: #fff; max-width: 430px; margin: auto; padding: 24px 20px; border-radius: 18px; border: 2px solid #090d16; box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
-        input { width: 94%; padding: 12px; margin: 8px 0; border: 1.5px solid #090d16; border-radius: 10px; font-size: 15px; }
-        button { width: 96%; padding: 12px; margin-top: 10px; border: 2px solid #090d16; border-radius: 10px; background: #090d16; color: #a3e635; font-size: 16px; font-weight: bold; cursor: pointer; }
-        #msg { margin-top: 12px; font-weight: bold; font-size: 14px; color: #b91c1c; }
+        .box { background: #fff; max-width: 440px; margin: auto; padding: 24px 20px; border-radius: 18px; border: 2px solid #090d16; box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
+        input { width: 94%; padding: 12px; margin: 7px 0; border: 1.5px solid #090d16; border-radius: 10px; font-size: 15px; }
+        .btn-row { display: grid; gap: 10px; margin-top: 10px; }
+        #msg { margin-top: 12px; font-weight: bold; font-size: 13.5px; color: #b91c1c; }
     </style>
 </head>
 <body data-stage="middle">
@@ -25,24 +25,53 @@
         <h2>👨‍🏫 دخول المعلم</h2>
         <form id="teacherLoginForm">
             <input type="email" id="teacherEmail" placeholder="البريد الإلكتروني للمعلم" required>
-            <input type="password" id="teacherPassword" placeholder="كلمة المرور" required>
-            <input type="text" id="teacherName" placeholder="الاسم الكامل (اختياري لأول مرة)">
-            <button type="submit" id="teacherLoginBtn">دخول وإرسال حالة للمدير</button>
+            <input type="password" id="teacherPassword" placeholder="كلمة المرور (6 أحرف فأكثر)" minlength="6" required>
+            <input type="text" id="teacherName" placeholder="الاسم الكامل (لإنشاء حساب أو إظهار الاسم)">
+            <div class="btn-row">
+                <button type="submit" id="teacherLoginBtn" class="btn btn-calc">دخول إلى لوحة المعلم</button>
+                <button type="button" id="teacherSignupBtn" class="btn btn-lime">✨ إنشاء حساب معلم وإرسال طلب للمدير</button>
+            </div>
         </form>
         <div id="msg"></div>
-        <div style="margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-            <a href="teacher-results.html">🧮 نافذة حساب النتائج</a>
-            <a href="index.html">⬅ الرئيسية</a>
+        <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a href="teacher-results.html" class="pill pill-lime">🧮 نافذة النتائج</a>
+            <a href="index.html" class="pill">⬅ الرئيسية</a>
         </div>
     </div>
 </main>
 <script type="module">
-    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-    import { collection, query, where, getDocs, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
 
     const form = document.getElementById("teacherLoginForm");
+    const signupBtn = document.getElementById("teacherSignupBtn");
     const msg = document.getElementById("msg");
+
+    function saveLocalSession(uid, email, fullName, status) {
+        localStorage.setItem("teacherSession", JSON.stringify({
+            uid, email, fullName, status, loggedInAt: new Date().toISOString()
+        }));
+        if (window.refreshTasamuhGreeting) window.refreshTasamuhGreeting();
+    }
+
+    async function ensureRequestDoc(uid, email, fullName) {
+        const ref = doc(db, "account_requests", uid);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+            await setDoc(ref, {
+                uid,
+                role: "teacher",
+                fullName,
+                email,
+                status: "pending_approval",
+                lastLoginAt: new Date().toISOString(),
+                createdAt: serverTimestamp()
+            });
+            return "pending_approval";
+        }
+        return snap.data().status || "pending_approval";
+    }
 
     form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -55,47 +84,48 @@
 
         try {
             const cred = await signInWithEmailAndPassword(auth, email, password);
-
-            // التحقق هل يوجد طلب للمعلم مسبقاً في Firestore
-            const q = query(collection(db, "account_requests"), where("uid", "==", cred.user.uid));
-            const snap = await getDocs(q);
-
             let status = "pending_approval";
-            if (snap.empty) {
-                const reqDoc = {
-                    uid: cred.user.uid,
-                    role: "teacher",
-                    fullName,
-                    email,
-                    status: "pending_approval",
-                    lastLoginAt: new Date().toISOString(),
-                    createdAt: serverTimestamp()
-                };
-                await addDoc(collection(db, "account_requests"), reqDoc);
-            } else {
-                status = snap.docs[0].data().status || "pending_approval";
-            }
-
-            localStorage.setItem("teacherSession", JSON.stringify({
-                uid: cred.user.uid,
-                email,
-                fullName,
-                status
-            }));
-
-            if (status === "approved" || status === "active") {
-                window.location.href = "teacher-results.html";
-            } else {
-                msg.style.color = "#b45309";
-                msg.textContent = "⏳ تم تسجيل دخولك وحسابك الآن بانتظار اعتماد المدير من لوحة الإدارة.";
-                setTimeout(() => { window.location.href = "teacher-results.html"; }, 1400);
-            }
+            try {
+                status = await ensureRequestDoc(cred.user.uid, email, fullName);
+            } catch (_) {}
+            saveLocalSession(cred.user.uid, email, fullName, status);
+            window.location.href = "teacher-dashboard.html";
         } catch (err) {
             msg.style.color = "#b91c1c";
-            msg.textContent = "❌ تعذّر الدخول: " + (err?.message || "تحقق من البريد وكلمة المرور.");
+            msg.textContent = "❌ تعذّر الدخول: " + (err?.code === "auth/invalid-credential"
+                ? "البريد أو كلمة المرور غير صحيحة، أو الحساب غير منشأ بعد (اضغط إنشاء حساب معلم)."
+                : (err?.message || "تحقق من البيانات."));
+        }
+    });
+
+    signupBtn.addEventListener("click", async () => {
+        const email = document.getElementById("teacherEmail").value.trim().toLowerCase();
+        const password = document.getElementById("teacherPassword").value;
+        const fullName = document.getElementById("teacherName").value.trim() || email.split("@")[0];
+
+        if (!email || password.length < 6) {
+            msg.style.color = "#b91c1c";
+            msg.textContent = "❌ أدخل بريداً صحيحاً وكلمة مرور 6 أحرف فأكثر.";
+            return;
+        }
+
+        msg.style.color = "#0d47a1";
+        msg.textContent = "⏳ جاري إنشاء الحساب وإرسال الطلب للمدير...";
+
+        try {
+            const cred = await createUserWithEmailAndPassword(auth, email, password);
+            await ensureRequestDoc(cred.user.uid, email, fullName);
+            saveLocalSession(cred.user.uid, email, fullName, "pending_approval");
+            msg.style.color = "#15803d";
+            msg.textContent = "✅ تم إنشاء الحساب وإرسال الطلب للمدير؛ جاري التحويل...";
+            setTimeout(() => { window.location.href = "teacher-dashboard.html"; }, 1100);
+        } catch (err) {
+            msg.style.color = "#b91c1c";
+            msg.textContent = "❌ تعذّر الإنشاء: " + (err?.message || "تحقق من البيانات.");
         }
     });
 </script>
+<script src="./school-branding.js"></script>
 <script src="./stage-theme.js"></script>
 <script src="./tasamuh-bridge.js"></script>
 </body>
