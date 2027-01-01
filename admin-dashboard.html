@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة الإدارة - مدارس ورياض التسامح الخاصة</title>
     <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         html, body {
@@ -287,6 +288,8 @@
 </header>
 
 <main>
+    <div id="adminIdentityStrip" class="tasamuh-identity-strip"></div>
+
     <div class="auth-strip">
         <span id="adminAuthStatus">جاري التحقق من جلسة المدير...</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -444,9 +447,10 @@
     if (savedTheme) document.body.dataset.stage = savedTheme;
 </script>
 
+<script src="./session-status.js"></script>
 <script type="module">
     import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-    import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { collection, getDocs, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
 
     const teachersBody = document.getElementById("teachersBody");
@@ -457,6 +461,8 @@
     const previewModal = document.getElementById("previewModal");
 
     let cachedSubmissions = [];
+
+    window.TasamuhSession?.renderIdentityStrip("adminIdentityStrip", "admin");
 
     function badgeFor(status) {
         if (status === "approved" || status === "active" || status === "approved_by_principal") {
@@ -568,12 +574,35 @@
             : `<tr><td colspan="7">لا توجد كشوف نتائج مرسلة بعد.</td></tr>`;
     }
 
-    onAuthStateChanged(auth, (user) => {
-        if (user) {
-            adminAuthStatus.textContent = `جلسة الإدارة نشطة: ${user.email || user.uid}`;
-        } else {
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
             adminAuthStatus.textContent = "غير مسجّل في Firebase Auth؛ الاعتمادات السحابية تتطلب دخول المدير.";
+            window.TasamuhSession?.renderIdentityStrip("adminIdentityStrip", "admin");
+            return;
         }
+        const prev = JSON.parse(localStorage.getItem("adminSession") || "{}");
+        let fullName = prev.fullName || user.email?.split("@")[0] || "مدير النظام";
+        let role = prev.role || "admin";
+        try {
+            const snap = await getDoc(doc(db, "users", user.uid));
+            if (snap.exists()) {
+                fullName = snap.data().fullName || fullName;
+                role = snap.data().role || role;
+            }
+        } catch (_) {}
+
+        localStorage.setItem("adminSession", JSON.stringify({
+            uid: user.uid,
+            email: user.email,
+            fullName,
+            role,
+            status: "active",
+            emailVerified: Boolean(user.emailVerified),
+            loggedInAt: prev.loggedInAt || new Date().toISOString()
+        }));
+        adminAuthStatus.textContent = `جلسة الإدارة نشطة: ${user.email || user.uid}`;
+        window.TasamuhSession?.renderIdentityStrip("adminIdentityStrip", "admin");
+        if (window.refreshTasamuhGreeting) window.refreshTasamuhGreeting();
     });
 
     document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
@@ -652,4 +681,16 @@
     });
 
     document.getElementById("refreshAllBtn").addEventListener("click", () => {
+        loadAccountRequests();
+        loadResultsSubmissions();
+    });
+
+    loadAccountRequests();
+    loadResultsSubmissions();
+</script>
+<script src="./school-branding.js"></script>
+<script src="./stage-theme.js"></script>
+<script src="./tasamuh-bridge.js"></script>
+</body>
+</html>
  
