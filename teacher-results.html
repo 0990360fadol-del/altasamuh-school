@@ -30,6 +30,51 @@
             margin-bottom: 14px;
             box-shadow: 0 8px 20px rgba(0,0,0,0.22);
         }
+        .official-header {
+            display: none;
+            border: 2px solid #090d16;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            background: #fff;
+            color: #090d16;
+        }
+        .official-top {
+            text-align: center;
+            font-weight: 800;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .official-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #090d16;
+            padding-bottom: 8px;
+        }
+        .official-side { text-align: right; font-size: 13.5px; line-height: 1.65; font-weight: 700; }
+        .official-side.left { text-align: left; }
+        .official-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+        .official-sign {
+            display: none;
+            margin-top: 22px;
+            padding-top: 12px;
+            border-top: 1.5px dashed #090d16;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
         .controls {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -90,9 +135,20 @@
         .nav-links a { color: #a3e635; text-decoration: none; font-size: 13px; font-weight: bold; }
         @media (max-width: 600px) {
             .subject-row { grid-template-columns: 1fr 90px auto; }
+            .official-grid { grid-template-columns: 1fr; text-align: center; }
+            .official-side, .official-side.left { text-align: center; }
         }
         @media print {
-            .toolbar, .subjects-panel, .nav-links, .del-btn { display: none !important; }
+            @page { size: A4 portrait; margin: 10mm; }
+            body { background: #fff !important; color: #000 !important; }
+            header, .card:first-of-type, .toolbar, .subjects-panel, .nav-links, .del-btn, #statusMsg { display: none !important; }
+            main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+            .official-header, .official-sign { display: grid !important; }
+            .official-header { display: block !important; }
+            .card.table-wrap { border: none !important; box-shadow: none !important; padding: 0 !important; }
+            th { background: #e2e8f0 !important; color: #000 !important; border: 1px solid #000 !important; }
+            td { border: 1px solid #000 !important; }
+            td input.name-input, td input.score-input, select { border: none !important; background: transparent !important; padding: 0 !important; font-weight: 700; }
         }
     </style>
 </head>
@@ -111,6 +167,15 @@
 <main>
     <section class="card">
         <div class="controls">
+            <div>
+                <label for="docTypeSelect">نوع الوثيقة الرسمية</label>
+                <select id="docTypeSelect">
+                    <option value="كشف نتيجة واختبارات" selected>كشف نتيجة واختبارات</option>
+                    <option value="ورقة عمل">ورقة عمل</option>
+                    <option value="امتحان رسمي">امتحان رسمي</option>
+                    <option value="مرسوم إداري">مرسوم إداري</option>
+                </select>
+            </div>
             <div>
                 <label for="stageSelect">المرحلة الدراسية</label>
                 <select id="stageSelect">
@@ -137,10 +202,12 @@
             <button type="button" id="addStudentBtn">+ إضافة طالب</button>
             <button type="button" id="calcBtn" class="btn-calc">🧮 حساب وترتيب تلقائي</button>
             <button type="button" id="sendToPrincipalBtn" class="btn-send">📤 إرسال للمدير للمعاينة</button>
+            <button type="button" id="exportJsonBtn">💾 تصدير JSON</button>
+            <button type="button" id="importJsonBtn">📥 استيراد JSON</button>
+            <input type="file" id="importJsonInput" accept="application/json" style="display:none;">
             <button type="button" id="printBtn" class="btn-print">🖨️ طباعة الكشف</button>
         </div>
 
-        <!-- لوحة تعديل المواد والنهايات العظمى -->
         <div id="subjectsPanel" class="subjects-panel">
             <h3 style="margin:0 0 10px;font-size:16px;">تعديل أسماء المواد والدرجات الأصلية (النهاية العظمى)</h3>
             <div id="subjectsEditorList"></div>
@@ -155,10 +222,39 @@
     </section>
 
     <section class="card table-wrap">
+        <div id="officialHeader" class="official-header">
+            <div class="official-top">بسم الله الرحمن الرحيم</div>
+            <div class="official-grid">
+                <div class="official-side">
+                    <div>وزارة التعليم والتربية الوطنية</div>
+                    <div>مدرسة التسامح الخاصة بنين &amp; بنات</div>
+                    <div>محلية شرق النيل — السودان</div>
+                </div>
+                <img src="logo.png" alt="شعار المدرسة" style="width:58px;height:58px;object-fit:contain;">
+                <div class="official-side left">
+                    <div>الوثيقة: <span id="printDocType">كشف نتيجة واختبارات</span></div>
+                    <div>العام الدراسي: 2026 / 2027م</div>
+                    <div>المرحلة: <span id="printStage">المتوسطة</span></div>
+                </div>
+            </div>
+            <div class="official-meta">
+                <span>الصف: <strong id="printGrade">-</strong></span>
+                <span>العنوان: <strong id="printTitle">-</strong></span>
+                <span>المشرف / المعلم: <strong id="printTeacher">-</strong></span>
+                <span>التاريخ: <strong id="printDate">-</strong></span>
+            </div>
+        </div>
+
         <table id="resultsTable">
             <thead id="resultsHead"></thead>
             <tbody id="resultsBody"></tbody>
         </table>
+
+        <div id="officialSign" class="official-sign">
+            <div>إعداد ومراجعة: <span id="printSignTeacher">المعلم / المشرف</span></div>
+            <div>مراقبة الكنترول: 2nd Intermediate / القسم</div>
+            <div>اعتماد مدير المدرسة: الأستاذ إبراهيم</div>
+        </div>
     </section>
 </main>
 
@@ -167,6 +263,7 @@
     import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
 
+    const docTypeSelect = document.getElementById("docTypeSelect");
     const stageSelect = document.getElementById("stageSelect");
     const gradeSelect = document.getElementById("gradeSelect");
     const resultsHead = document.getElementById("resultsHead");
@@ -182,6 +279,26 @@
     ];
 
     let activeSubjects = [];
+
+    function getTeacherLabel() {
+        try {
+            const s = JSON.parse(localStorage.getItem("teacherSession") || "{}");
+            return s.fullName || auth.currentUser?.email || "أ. فضل إسحاق";
+        } catch (_) {
+            return "أ. فضل إسحاق";
+        }
+    }
+
+    function syncPrintHeader() {
+        document.getElementById("printDocType").textContent = docTypeSelect.value;
+        document.getElementById("printStage").textContent = stageSelect.value === "primary" ? "الابتدائية" : "المتوسطة";
+        document.getElementById("printGrade").textContent = gradeSelect.options[gradeSelect.selectedIndex]?.text || "-";
+        document.getElementById("printTitle").textContent = document.getElementById("examTitle").value.trim() || "-";
+        const teacherName = getTeacherLabel();
+        document.getElementById("printTeacher").textContent = teacherName;
+        document.getElementById("printSignTeacher").textContent = teacherName;
+        document.getElementById("printDate").textContent = new Date().toLocaleDateString("ar-EG");
+    }
 
     function getCustomGrades() {
         return JSON.parse(localStorage.getItem("tasamuh_custom_grades") || "[]");
@@ -231,17 +348,16 @@
 
     function syncSubjectsFromEditor() {
         const rows = [...subjectsEditorList.querySelectorAll(".subject-row")];
-        activeSubjects = rows
-            .map((row, idx) => {
-                const id = row.dataset.subId || `sub_${idx}_${Date.now()}`;
-                const name = row.querySelector(".sub-edit-name").value.trim();
-                const max = Number(row.querySelector(".sub-edit-max").value);
-                return {
-                    id,
-                    name: name || `مادة ${idx + 1}`,
-                    max: max > 0 ? max : 30
-                };
-            });
+        activeSubjects = rows.map((row, idx) => {
+            const id = row.dataset.subId || `sub_${idx}_${Date.now()}`;
+            const name = row.querySelector(".sub-edit-name").value.trim();
+            const max = Number(row.querySelector(".sub-edit-max").value);
+            return {
+                id,
+                name: name || `مادة ${idx + 1}`,
+                max: max > 0 ? max : 30
+            };
+        });
     }
 
     function populateGrades() {
@@ -307,6 +423,8 @@
                 </tr>
             `)
             .join("");
+
+        syncPrintHeader();
     }
 
     function syncInputsToState() {
@@ -327,7 +445,6 @@
         });
     }
 
-    // أحداث لوحة تعديل المواد
     document.getElementById("toggleSubjectsBtn").addEventListener("click", () => {
         subjectsPanel.classList.toggle("open");
         renderSubjectsEditor();
@@ -335,11 +452,7 @@
 
     document.getElementById("addSubjectBtn").addEventListener("click", () => {
         syncSubjectsFromEditor();
-        activeSubjects.push({
-            id: "sub_" + Date.now(),
-            name: "مادة جديدة",
-            max: 30
-        });
+        activeSubjects.push({ id: "sub_" + Date.now(), name: "مادة جديدة", max: 30 });
         renderSubjectsEditor();
     });
 
@@ -352,8 +465,7 @@
             statusMsg.textContent = "⚠️ يجب بقاء مادة واحدة على الأقل في النتيجة.";
             return;
         }
-        const idx = Number(rmBtn.dataset.removeSub);
-        activeSubjects.splice(idx, 1);
+        activeSubjects.splice(Number(rmBtn.dataset.removeSub), 1);
         renderSubjectsEditor();
     });
 
@@ -378,7 +490,8 @@
         statusMsg.textContent = "↩️ تمت استعادة المواد والدرجات الأصلية الافتراضية لهذا الصف.";
     });
 
-    // أحداث الجدول والصفوف
+    docTypeSelect.addEventListener("change", syncPrintHeader);
+    document.getElementById("examTitle").addEventListener("input", syncPrintHeader);
     stageSelect.addEventListener("change", populateGrades);
     gradeSelect.addEventListener("change", () => {
         syncInputsToState();
@@ -393,12 +506,7 @@
 
     document.getElementById("addStudentBtn").addEventListener("click", () => {
         syncInputsToState();
-        students.push({
-            id: "st-" + Date.now(),
-            name: `طالب ${students.length + 1}`,
-            gender: "بنين",
-            scores: {}
-        });
+        students.push({ id: "st-" + Date.now(), name: `طالب ${students.length + 1}`, gender: "بنين", scores: {} });
         renderTable();
     });
 
@@ -417,6 +525,59 @@
         statusMsg.textContent = "✅ تم حساب المجاميع والنسب وترتيب الطلاب تلقائياً.";
     });
 
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        syncInputsToState();
+        const data = {
+            docType: docTypeSelect.value,
+            stage: stageSelect.value,
+            gradeId: gradeSelect.value,
+            gradeName: gradeSelect.options[gradeSelect.selectedIndex]?.text || "",
+            examTitle: document.getElementById("examTitle").value.trim(),
+            passPercent: Number(document.getElementById("passPercent").value || 50),
+            subjects: activeSubjects,
+            students,
+            exportedAt: new Date().toISOString()
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `tasamuh-${gradeSelect.value}-results.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+
+    const importInput = document.getElementById("importJsonInput");
+    document.getElementById("importJsonBtn").addEventListener("click", () => importInput.click());
+    importInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+            const parsed = JSON.parse(await file.text());
+            if (parsed.docType) docTypeSelect.value = parsed.docType;
+            if (parsed.stage) stageSelect.value = parsed.stage;
+            populateGrades();
+            if (parsed.gradeId) gradeSelect.value = parsed.gradeId;
+            if (parsed.examTitle) document.getElementById("examTitle").value = parsed.examTitle;
+            if (parsed.passPercent) document.getElementById("passPercent").value = parsed.passPercent;
+            if (Array.isArray(parsed.subjects) && parsed.subjects.length) {
+                activeSubjects = parsed.subjects;
+                saveSubjectOverrides(gradeSelect.value, activeSubjects);
+                renderSubjectsEditor();
+            }
+            if (Array.isArray(parsed.students)) {
+                students = parsed.students;
+            }
+            renderTable();
+            statusMsg.style.color = "#15803d";
+            statusMsg.textContent = "✅ تم استيراد الكشف والمواد بنجاح.";
+        } catch (err) {
+            statusMsg.style.color = "#b91c1c";
+            statusMsg.textContent = "❌ تعذّر استيراد الملف: " + err.message;
+        }
+        importInput.value = "";
+    });
+
     document.getElementById("sendToPrincipalBtn").addEventListener("click", async () => {
         syncInputsToState();
         renderTable();
@@ -426,6 +587,7 @@
         const examTitle = document.getElementById("examTitle").value.trim() || "كشف نتيجة";
 
         const payload = {
+            docType: docTypeSelect.value,
             stage: stageSelect.value,
             gradeId: gradeSelect.value,
             gradeName: gradeSelect.options[gradeSelect.selectedIndex]?.text || "",
@@ -457,7 +619,11 @@
         }
     });
 
-    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("printBtn").addEventListener("click", () => {
+        syncInputsToState();
+        renderTable();
+        window.print();
+    });
 
     populateGrades();
 </script>
