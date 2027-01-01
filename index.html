@@ -9,35 +9,19 @@
     <title>مدرسة التسامح الخاصة | المنصة الإلكترونية</title>
     <style>
         * { box-sizing: border-box; }
-
         body {
             margin: 0;
             font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            background:
-                radial-gradient(circle at 12% 8%, rgba(236, 72, 153, 0.16), transparent 36%),
-                radial-gradient(circle at 88% 12%, rgba(163, 230, 53, 0.20), transparent 38%),
-                #f1f5f9;
-            color: var(--ink);
+            color: #090d16;
             text-align: center;
-            opacity: 0;
-            transition: opacity 0.35s ease;
+            opacity: 1;
         }
-
-        body.page-ready { opacity: 1; }
-        body.page-leaving { opacity: 0; }
         body.modal-open { overflow: hidden; }
-
         header {
             background: linear-gradient(125deg, #090d16 0%, #0d47a1 48%, #1e293b 100%);
             color: #fff;
             padding: 28px 16px 38px;
-            border-bottom: 4px solid transparent;
-            border-image: linear-gradient(90deg, #ec4899, #1565c0, #a3e635) 1;
-            box-shadow: 0 8px 24px rgba(9, 13, 22, 0.28);
         }
-
-        .brand-wrap { max-width: 760px; margin: 0 auto; }
-
         header img {
             width: 84px;
             height: 84px;
@@ -47,57 +31,19 @@
             padding: 6px;
             margin-bottom: 10px;
             border: 3px solid #090d16;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
         }
-
         header h1 { margin: 0 0 6px; font-size: 26px; }
         header p { margin: 0; font-size: 15px; opacity: 0.95; }
-
-        .stage-badges {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 14px;
-        }
-
-        .stage-chip {
-            padding: 5px 13px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: bold;
-            background: #090d16;
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .chip-primary { border-color: #f472b6; color: #fbcfe8; }
-        .chip-middle  { border-color: #a3e635; color: #ecfccb; }
-
-        main {
-            max-width: 900px;
-            margin: -20px auto 0;
-            padding: 0 15px 38px;
-        }
-
+        main { max-width: 900px; margin: -20px auto 0; padding: 0 15px 38px; }
         .hero-card {
             background: #fff;
             border-radius: 22px;
             padding: 24px 18px;
             box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
-            border: 1.5px solid #cbd5e1;
+            border: 2px solid #090d16;
             margin-bottom: 22px;
         }
-
-        .hero-card h2 { margin: 0 0 6px; color: #090d16; font-size: 22px; }
-        .hero-card p { margin: 0 0 16px; color: var(--ink-soft); font-size: 14px; }
-
-        .action-bar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
+        .action-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
         .btn {
             border: none;
             border-radius: 12px;
@@ -109,84 +55,36 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-
-        .btn:hover { transform: translateY(-2px); }
         .btn-primary { background: #090d16; color: #fff; border: 2px solid #1565c0; }
         .btn-pink { background: #fdf2f8; color: #9d174d; border: 2px solid #ec4899; }
         .btn-lime { background: #f7fee7; color: #365314; border: 2px solid #84cc16; }
-
-        .section-title {
-            text-align: right;
-            margin: 26px 4px 12px;
-            font-size: 18px;
-            font-weight: bold;
-            color: #090d16;
-        }
-
-        .login-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-        }
-
+        .section-title { text-align: right; margin: 26px 4px 12px; font-size: 18px; font-weight: bold; color: #090d16; }
+        .login-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
         .login-card {
             background: #fff;
             padding: 22px 14px;
             border-radius: 18px;
             text-decoration: none;
-            color: var(--ink);
+            color: #090d16;
             box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
             border: 2px solid #090d16;
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-
-        .login-card:hover { transform: translateY(-4px); }
-        .login-card.card-primary { border-top: 6px solid #ec4899; }
-        .login-card.card-middle  { border-top: 6px solid #84cc16; }
-        .login-card.card-admin   { border-top: 6px solid #1565c0; }
-
+        .card-primary { border-top: 6px solid #ec4899; }
+        .card-middle  { border-top: 6px solid #84cc16; }
+        .card-admin   { border-top: 6px solid #1565c0; }
         .icon { font-size: 42px; line-height: 1.2; }
-        .login-card h3 { margin: 10px 0 4px; font-size: 18px; color: #090d16; }
-        .login-card p { margin: 0; color: var(--ink-soft); font-size: 13px; }
-
-        .visitor-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-        }
-
+        .visitor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
         .visitor-card {
             background: #fff;
             border-radius: 16px;
             padding: 18px 14px;
             text-align: right;
-            box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07);
-            border: 1.5px solid #090d16;
+            border: 2px solid #090d16;
         }
-
         .visitor-card:nth-child(1) { border-top: 5px solid #ec4899; }
         .visitor-card:nth-child(2) { border-top: 5px solid #84cc16; }
         .visitor-card:nth-child(3) { border-top: 5px solid #1565c0; }
-
-        .visitor-card h3 { margin: 0 0 6px; font-size: 16px; color: #090d16; }
-        .visitor-card p { margin: 0 0 12px; font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
-        .visitor-link { color: #090d16; font-weight: bold; font-size: 13px; text-decoration: none; }
-
-        .info-panel {
-            display: none;
-            background: #fff;
-            border-radius: 16px;
-            padding: 18px;
-            margin-top: 14px;
-            text-align: right;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-            border-right: 5px solid #090d16;
-        }
-
-        .info-panel.active { display: block; }
-
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -198,82 +96,45 @@
             justify-content: center;
             padding: 14px;
             z-index: 99999;
-            overflow-y: auto;
         }
-
         .modal-backdrop.open { display: flex; }
-
         .modal-box {
             width: 100%;
             max-width: 440px;
             max-height: 90dvh;
             overflow-y: auto;
-            margin: auto;
             background: #fff;
             border-radius: 20px;
             padding: 22px 18px;
             text-align: right;
             border: 2px solid #090d16;
-            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
         }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            position: sticky;
-            top: 0;
-            background: #fff;
-            padding-bottom: 8px;
-            z-index: 2;
-        }
-
-        .modal-header h3 { margin: 0; color: #090d16; font-size: 19px; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .close-btn { background: #f1f5f9; border: 1px solid #090d16; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; }
         .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
         .tab-btn { padding: 10px; border: 1.5px solid #090d16; background: #f8fafc; border-radius: 10px; font-weight: bold; cursor: pointer; }
         .tab-btn.active { background: #090d16; color: #a3e635; }
         .form-group { margin-bottom: 11px; }
-        .form-group label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold; color: #090d16; }
+        .form-group label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: bold; }
         .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1.5px solid #94a3b8; border-radius: 10px; font-size: 14px; }
         .submit-btn { width: 100%; padding: 12px; border: 2px solid #090d16; border-radius: 11px; background: #090d16; color: #fff; font-size: 15px; font-weight: bold; cursor: pointer; }
-        .status-msg { margin-top: 12px; font-size: 13px; font-weight: bold; text-align: center; min-height: 20px; }
-        .status-ok { color: #166534; }
-        .status-err { color: #b91c1c; }
-
-        footer {
-            background: #090d16;
-            color: #e2e8f0;
-            padding: 18px 14px;
-            font-size: 13px;
-            border-top: 3px solid #a3e635;
-        }
-
+        .status-msg { margin-top: 12px; font-size: 13px; font-weight: bold; text-align: center; }
+        footer { background: #090d16; color: #e2e8f0; padding: 18px 14px; font-size: 13px; border-top: 3px solid #a3e635; }
         @media (max-width: 680px) {
-            .login-container { grid-template-columns: 1fr; }
-            .visitor-grid { grid-template-columns: 1fr; }
+            .login-container, .visitor-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
-<body>
-
+<body data-stage="all">
 <header>
-    <div class="brand-wrap">
-        <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
-        <h1>مدارس ورياض التسامح الخاصة</h1>
-        <p>تغيير مفاهيم وإنارة عقول وفن وابتكار</p>
-        <div class="stage-badges">
-            <span class="stage-chip chip-primary">الابتدائي: بمبي × أسود</span>
-            <span class="stage-chip chip-middle">المتوسط: ليموني × أسود</span>
-        </div>
-    </div>
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
+    <h1>مدارس ورياض التسامح الخاصة</h1>
+    <p>تغيير مفاهيم وإنارة عقول وفن وابتكار</p>
 </header>
-
 <main>
     <section class="hero-card">
         <h2>مرحبًا بكم في المنصة الإلكترونية</h2>
-        <p>هوية بصرية مستوحاة من زي طلابنا: بمبي وأسود للابتدائي، وأخضر ليموني وأسود للمتوسط</p>
+        <p>الابتدائي: بمبي × أسود | المتوسط: ليموني × أسود | الواجهة العامة: مزيج متوازن</p>
         <div class="action-bar">
             <button type="button" class="btn btn-primary" onclick="openAccountModal('register')">✨ تسجيل حساب جديد</button>
             <a href="student-dashboard.html?stage=primary" class="btn btn-pink">🎀 بوابة الابتدائي</a>
@@ -281,9 +142,7 @@
             <button type="button" class="btn btn-primary" onclick="openAccountModal('reset')">🔑 استعادة كلمة المرور</button>
         </div>
     </section>
-
     <div class="section-title"><span>بوابات الدخول</span></div>
-
     <section class="login-container">
         <a href="admin-login.html" class="login-card card-admin">
             <div class="icon">👨‍💼</div>
@@ -298,7 +157,7 @@
         <a href="student-login.html" class="login-card card-primary">
             <div class="icon">👨‍🎓</div>
             <h3>الطالب</h3>
-            <p>تتغير الهوية تلقائيًا: بمبي للابتدائي وليموني للمتوسط</p>
+            <p>هوية الابتدائي بمبي والأسود والمتوسط ليموني والأسود</p>
         </a>
         <a href="parent-dashboard.html" class="login-card card-admin">
             <div class="icon">👨‍👩‍👧</div>
@@ -306,51 +165,36 @@
             <p>متابعة الأبناء والنتائج والمواظبة</p>
         </a>
     </section>
-
     <div class="section-title"><span>صلاحيات الزوار قبل تسجيل الدخول</span></div>
-
     <section class="visitor-grid">
         <div class="visitor-card">
-            <h3>📚 استعراض المناهج والصفوف</h3>
-            <p>معاينة عامة لهيكل المرحلتين الابتدائية والمتوسطة دون الوصول لبيانات الطلاب.</p>
-            <a href="classes.html" class="visitor-link">استعراض الصفوف ←</a>
+            <h3>📚 الصفوف والمواد</h3>
+            <p>إدارة الصفوف والمواد والاختبارات واعتماد النتائج.</p>
+            <a href="admin-classes-exams.html">فتح الإدارة الأكاديمية ←</a>
         </div>
         <div class="visitor-card">
-            <h3>📣 الإعلانات والأنشطة</h3>
-            <p>متابعة البرامج الإذاعية والمناسبات المدرسية والتنبيهات العامة.</p>
-            <a href="#announcements" class="visitor-link" onclick="toggleInfoPanel('announcements'); return false;">عرض الإعلانات ←</a>
+            <h3>🧮 نتائج المعلم</h3>
+            <p>حساب النتيجة والترتيب التلقائي والإرسال للمدير.</p>
+            <a href="teacher-results.html">فتح نافذة النتائج ←</a>
         </div>
         <div class="visitor-card">
-            <h3>🏛️ الهوية والرؤية المدرسية</h3>
-            <p>التعرف على رسالة المدرسة ونظام التقييم وقنوات التواصل الرسمية.</p>
-            <a href="#about" class="visitor-link" onclick="toggleInfoPanel('about'); return false;">عن المدرسة ←</a>
+            <h3>✅ اعتماد الحسابات</h3>
+            <p>مراجعة وقبول أو رفض طلبات المعلمين والطلاب.</p>
+            <a href="admin-approvals.html">فتح الاعتمادات ←</a>
         </div>
     </section>
-
-    <div id="panel-announcements" class="info-panel">
-        <strong>لوحة الإعلانات للزوار:</strong> متابعة مستجدات الفصل الدراسي والأنشطة الثقافية والطلابية.
-    </div>
-    <div id="panel-about" class="info-panel">
-        <strong>عن المدرسة:</strong> تلتزم مدارس ورياض التسامح الخاصة بتقديم تعليم منظم يجمع بين الانضباط الأكاديمي والأنشطة التربوية.
-    </div>
 </main>
-
-<footer>
-    © 2027 مدارس ورياض التسامح الخاصة — جميع الحقوق محفوظة
-</footer>
-
-<div id="accountModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box" id="modalBox">
+<footer>© 2027 مدارس ورياض التسامح الخاصة — جميع الحقوق محفوظة</footer>
+<div id="accountModal" class="modal-backdrop">
+    <div class="modal-box">
         <div class="modal-header">
-            <h3 id="modalTitle">إدارة الحساب</h3>
-            <button type="button" class="close-btn" onclick="closeAccountModal()" aria-label="إغلاق">✕</button>
+            <h3 id="modalTitle">تسجيل حساب جديد</h3>
+            <button type="button" class="close-btn" onclick="closeAccountModal()">✕</button>
         </div>
-
         <div class="tabs">
             <button type="button" id="tab-register" class="tab-btn active" onclick="switchTab('register')">تسجيل جديد</button>
             <button type="button" id="tab-reset" class="tab-btn" onclick="switchTab('reset')">استعادة كلمة المرور</button>
         </div>
-
         <form id="registerForm">
             <div class="form-group">
                 <label for="regRole">نوع الحساب</label>
@@ -361,7 +205,7 @@
                 </select>
             </div>
             <div class="form-group">
-                <label for="regStage">المرحلة الدراسية (للطالب)</label>
+                <label for="regStage">المرحلة الدراسية</label>
                 <select id="regStage">
                     <option value="primary">المرحلة الابتدائية (بمبي × أسود)</option>
                     <option value="middle">المرحلة المتوسطة (ليموني × أسود)</option>
@@ -369,50 +213,39 @@
             </div>
             <div class="form-group">
                 <label for="regName">الاسم الكامل</label>
-                <input type="text" id="regName" placeholder="مثال: أحمد محمد" required>
+                <input type="text" id="regName" required>
             </div>
             <div class="form-group">
                 <label for="regCode">الرقم الدراسي أو الوظيفي</label>
-                <input type="text" id="regCode" placeholder="مثال: S015 أو T008" required>
+                <input type="text" id="regCode" required>
             </div>
             <div class="form-group">
                 <label for="regEmail">البريد الإلكتروني</label>
-                <input type="email" id="regEmail" placeholder="name@example.com" required>
+                <input type="email" id="regEmail" required>
             </div>
             <div class="form-group">
                 <label for="regPassword">كلمة المرور</label>
-                <input type="password" id="regPassword" minlength="6" placeholder="6 أحرف على الأقل" required>
+                <input type="password" id="regPassword" minlength="6" required>
             </div>
             <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
         </form>
-
         <form id="resetForm" style="display:none;">
             <div class="form-group">
                 <label for="resetEmail">البريد الإلكتروني المسجل</label>
-                <input type="email" id="resetEmail" placeholder="name@example.com" required>
+                <input type="email" id="resetEmail" required>
             </div>
             <button type="submit" class="submit-btn">إرسال رابط الاستعادة</button>
         </form>
-
         <div id="modalStatus" class="status-msg"></div>
     </div>
 </div>
-
 <script type="module">
     import { createUserWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
     import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
 
     const modalStatus = document.getElementById("modalStatus");
-    const registerForm = document.getElementById("registerForm");
-    const resetForm = document.getElementById("resetForm");
-
-    function setStatus(text, isError = false) {
-        modalStatus.textContent = text;
-        modalStatus.className = "status-msg " + (isError ? "status-err" : "status-ok");
-    }
-
-    registerForm.addEventListener("submit", async (e) => {
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const role = document.getElementById("regRole").value;
         const stage = document.getElementById("regStage").value;
@@ -420,73 +253,42 @@
         const code = document.getElementById("regCode").value.trim();
         const email = document.getElementById("regEmail").value.trim();
         const password = document.getElementById("regPassword").value;
-
-        setStatus("⏳ جاري إنشاء الحساب وإرسال الطلب...");
+        modalStatus.textContent = "⏳ جاري الإرسال...";
         try {
             const cred = await createUserWithEmailAndPassword(auth, email, password);
             await addDoc(collection(db, "account_requests"), {
-                uid: cred.user.uid,
-                role,
-                stage,
-                fullName,
-                code,
-                email,
-                status: role === "student" ? "active_pending_profile" : "pending_approval",
-                createdAt: serverTimestamp()
+                uid: cred.user.uid, role, stage, fullName, code, email,
+                status: "pending_approval", createdAt: serverTimestamp()
             });
-            setStatus("✅ تم إنشاء الحساب بنجاح وحفظ طلبك في قاعدة البيانات.");
-            registerForm.reset();
+            modalStatus.textContent = "✅ تم إرسال الطلب بنجاح.";
+            e.target.reset();
         } catch (err) {
-            const requests = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
-            requests.push({ role, stage, fullName, code, email, savedAt: new Date().toISOString() });
-            localStorage.setItem("tasamuh_account_requests", JSON.stringify(requests));
-            setStatus("⚠️ تعذّر الإتمام السحابي المباشر، وتم حفظ الطلب محليًا للمراجعة.", true);
+            modalStatus.textContent = "❌ " + (err?.message || "تعذّر الإرسال");
         }
     });
-
-    resetForm.addEventListener("submit", async (e) => {
+    document.getElementById("resetForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const email = document.getElementById("resetEmail").value.trim();
-        setStatus("⏳ جاري إرسال رابط استعادة كلمة المرور...");
         try {
             await sendPasswordResetEmail(auth, email);
-            setStatus("✅ تم إرسال رابط الاستعادة إلى بريدك الإلكتروني.");
-            resetForm.reset();
+            modalStatus.textContent = "✅ تم إرسال رابط الاستعادة.";
+            e.target.reset();
         } catch (err) {
-            setStatus("❌ تعذّر إرسال الرابط؛ تأكد من صحة البريد الإلكتروني وتفعيل Auth.", true);
+            modalStatus.textContent = "❌ " + (err?.message || "تعذّر الإرسال");
         }
     });
 </script>
-
 <script>
-    requestAnimationFrame(() => document.body.classList.add("page-ready"));
-
-    document.querySelectorAll("a[href]").forEach((link) => {
-        const href = link.getAttribute("href");
-        if (!href || href.startsWith("#") || href.startsWith("http")) return;
-        link.addEventListener("click", (e) => {
-            e.preventDefault();
-            document.body.classList.add("page-leaving");
-            setTimeout(() => { window.location.href = href; }, 200);
-        });
-    });
-
     function openAccountModal(tab = "register") {
-        const modal = document.getElementById("accountModal");
-        const box = document.getElementById("modalBox");
-        modal.classList.add("open");
+        document.getElementById("accountModal").classList.add("open");
         document.body.classList.add("modal-open");
-        modal.scrollTop = 0;
-        if (box) box.scrollTop = 0;
         switchTab(tab);
     }
-
     function closeAccountModal() {
         document.getElementById("accountModal").classList.remove("open");
         document.body.classList.remove("modal-open");
         document.getElementById("modalStatus").textContent = "";
     }
-
     function switchTab(tab) {
         const isReg = tab === "register";
         document.getElementById("tab-register").classList.toggle("active", isReg);
@@ -494,24 +296,14 @@
         document.getElementById("registerForm").style.display = isReg ? "block" : "none";
         document.getElementById("resetForm").style.display = isReg ? "none" : "block";
         document.getElementById("modalTitle").textContent = isReg ? "تسجيل حساب جديد" : "استعادة كلمة المرور";
-        document.getElementById("modalStatus").textContent = "";
     }
-
-    function toggleInfoPanel(key) {
-        const target = document.getElementById("panel-" + key);
-        const wasActive = target.classList.contains("active");
-        document.querySelectorAll(".info-panel").forEach((panel) => panel.classList.remove("active"));
-        if (!wasActive) {
-            target.classList.add("active");
-            target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-    }
-
     document.getElementById("accountModal").addEventListener("click", (e) => {
         if (e.target.id === "accountModal") closeAccountModal();
     });
 </script>
 <script src="./school-branding.js"></script>
+<script src="./stage-theme.js"></script>
+<script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
  
