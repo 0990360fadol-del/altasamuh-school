@@ -47,13 +47,20 @@
             border: 2px solid #090d16;
         }
         header h1 { margin: 8px 0 6px; font-size: 22px; }
-        .top-bar {
+        .toolbar-stack {
+            max-width: 1080px;
+            margin: 12px auto 0;
+            display: grid;
+            gap: 10px;
+        }
+        .toolbar-row {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
-            margin-top: 12px;
+            gap: 9px;
         }
+        .toolbar-row.themes { order: 1; }
+        .toolbar-row.nav    { order: 2; }
         main { max-width: 1120px; margin: 18px auto 40px; padding: 0 12px; display: grid; gap: 16px; }
         .quick-grid {
             display: grid;
@@ -118,14 +125,22 @@
 <header>
     <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
     <h1>لوحة الإدارة — مدارس ورياض التسامح الخاصة</h1>
-    <div class="top-bar">
-        <button type="button" class="pill pill-dark" onclick="setStage('all')">🎨 عام (مزيج)</button>
-        <button type="button" class="pill pill-pink" onclick="setStage('primary')">🎀 ابتدائي (بمبي × أسود)</button>
-        <button type="button" class="pill pill-lime" onclick="setStage('middle')">🍋 متوسط (ليموني × أسود)</button>
-        <a href="admin-classes-exams.html" class="pill btn-academic">🏫 الإدارة الأكاديمية</a>
-        <a href="teacher-results.html" class="pill pill-lime">🧮 حساب النتائج</a>
-        <a href="admin-approvals.html" class="pill pill-pink">✅ الاعتمادات</a>
-        <a href="index.html" class="pill">⬅ الرئيسية</a>
+
+    <div class="toolbar-stack">
+        <div class="toolbar-row themes">
+            <button type="button" class="pill pill-dark" onclick="setStage('all')">🎨 عام (مزيج)</button>
+            <button type="button" class="pill pill-pink" onclick="setStage('primary')">🎀 ابتدائي (بمبي × أسود)</button>
+            <button type="button" class="pill pill-lime" onclick="setStage('middle')">🍋 متوسط (ليموني × أسود)</button>
+        </div>
+        <div class="toolbar-row nav">
+            <a href="#teachers-section" class="pill pill-pink">👨‍🏫 المعلمون الجدد</a>
+            <a href="#parents-section" class="pill pill-dark">👨‍👩‍👧 أولياء الأمور</a>
+            <a href="#results-section" class="pill pill-lime">📊 الاختبارات والدرجات</a>
+            <a href="admin-classes-exams.html" class="pill btn-academic">🏫 الإدارة الأكاديمية</a>
+            <a href="teacher-results.html" class="pill pill-lime">🧮 حساب النتائج</a>
+            <a href="admin-approvals.html" class="pill pill-pink">✅ الاعتمادات</a>
+            <a href="index.html" class="pill">⬅ الرئيسية</a>
+        </div>
     </div>
 </header>
 
@@ -220,6 +235,7 @@
     function setStage(stage) {
         document.body.dataset.stage = stage;
         localStorage.setItem("tasamuhTheme", stage);
+        if (window.setTasamuhStage) window.setTasamuhStage(stage);
     }
     const savedTheme = localStorage.getItem("tasamuhTheme");
     if (savedTheme) document.body.dataset.stage = savedTheme;
@@ -378,3 +394,4 @@
 <script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
+ 
