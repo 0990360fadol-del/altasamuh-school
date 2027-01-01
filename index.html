@@ -30,18 +30,19 @@
             color: var(--text);
             text-align: center;
             opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 0.45s ease, transform 0.45s ease;
+            transition: opacity 0.4s ease;
         }
 
         body.page-ready {
             opacity: 1;
-            transform: translateY(0);
         }
 
         body.page-leaving {
             opacity: 0;
-            transform: translateY(-8px);
+        }
+
+        body.modal-open {
+            overflow: hidden;
         }
 
         header {
@@ -70,7 +71,6 @@
         header h1 {
             margin: 0 0 6px;
             font-size: 26px;
-            letter-spacing: 0.2px;
         }
 
         header p {
@@ -129,7 +129,7 @@
             font-size: 14px;
             font-weight: bold;
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -157,9 +157,6 @@
             margin: 26px 4px 12px;
             font-size: 18px;
             color: var(--primary-dark);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
         }
 
         .login-container {
@@ -246,57 +243,58 @@
             text-align: right;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
             border-right: 4px solid var(--primary);
-            animation: fadeSlide 0.3s ease;
         }
 
         .info-panel.active {
             display: block;
         }
 
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        /* توسيط مضمون في منتصف الشاشة حتى على الهواتف الصغيرة */
         .modal-backdrop {
             position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.58);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            background: rgba(15, 23, 42, 0.65);
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
-            z-index: 999;
-            opacity: 0;
-            transition: opacity 0.25s ease;
+            padding: 14px;
+            z-index: 99999;
+            overflow-y: auto;
         }
 
         .modal-backdrop.open {
             display: flex;
-            opacity: 1;
         }
 
         .modal-box {
             width: 100%;
             max-width: 440px;
+            max-height: 90dvh;
+            overflow-y: auto;
+            margin: auto;
             background: #fff;
             border-radius: 20px;
-            padding: 24px 20px;
+            padding: 22px 18px;
             text-align: right;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
-            transform: scale(0.96);
-            transition: transform 0.25s ease;
-        }
-
-        .modal-backdrop.open .modal-box {
-            transform: scale(1);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
         }
 
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding-bottom: 8px;
+            z-index: 2;
         }
 
         .modal-header h3 {
@@ -338,13 +336,13 @@
         }
 
         .form-group {
-            margin-bottom: 12px;
+            margin-bottom: 11px;
         }
 
         .form-group label {
             display: block;
             font-size: 13px;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             font-weight: bold;
             color: #334155;
         }
@@ -352,7 +350,7 @@
         .form-group input,
         .form-group select {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border: 1px solid #cbd5e1;
             border-radius: 10px;
             font-size: 14px;
@@ -389,12 +387,8 @@
         }
 
         @media (max-width: 680px) {
-            .login-container {
-                grid-template-columns: 1fr;
-            }
-            .visitor-grid {
-                grid-template-columns: 1fr;
-            }
+            .login-container { grid-template-columns: 1fr; }
+            .visitor-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -424,9 +418,7 @@
         </div>
     </section>
 
-    <div class="section-title">
-        <span>بوابات الدخول</span>
-    </div>
+    <div class="section-title"><span>بوابات الدخول</span></div>
 
     <section class="login-container">
         <a href="admin-login.html" class="login-card">
@@ -444,16 +436,14 @@
             <h3>الطالب</h3>
             <p>متابعة المواد والدرجات والجدول الدراسي</p>
         </a>
-        <a href="parent-login.html" class="login-card">
+        <a href="parent-dashboard.html" class="login-card">
             <div class="icon">👨‍👩‍👧</div>
             <h3>ولي الأمر</h3>
             <p>متابعة الأبناء والنتائج والمواظبة</p>
         </a>
     </section>
 
-    <div class="section-title">
-        <span>صلاحيات الزوار قبل تسجيل الدخول</span>
-    </div>
+    <div class="section-title"><span>صلاحيات الزوار قبل تسجيل الدخول</span></div>
 
     <section class="visitor-grid">
         <div class="visitor-card">
@@ -486,7 +476,7 @@
 </footer>
 
 <div id="accountModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
+    <div class="modal-box" id="modalBox">
         <div class="modal-header">
             <h3 id="modalTitle">إدارة الحساب</h3>
             <button type="button" class="close-btn" onclick="closeAccountModal()" aria-label="إغلاق">✕</button>
@@ -551,7 +541,6 @@
     import { app, db } from "./firebase-config.js";
 
     const auth = getAuth(app);
-
     const modalStatus = document.getElementById("modalStatus");
     const registerForm = document.getElementById("registerForm");
     const resetForm = document.getElementById("resetForm");
@@ -626,12 +615,17 @@
 
     function openAccountModal(tab = "register") {
         const modal = document.getElementById("accountModal");
+        const box = document.getElementById("modalBox");
         modal.classList.add("open");
+        document.body.classList.add("modal-open");
+        modal.scrollTop = 0;
+        if (box) box.scrollTop = 0;
         switchTab(tab);
     }
 
     function closeAccountModal() {
         document.getElementById("accountModal").classList.remove("open");
+        document.body.classList.remove("modal-open");
         document.getElementById("modalStatus").textContent = "";
     }
 
@@ -659,6 +653,7 @@
         if (e.target.id === "accountModal") closeAccountModal();
     });
 </script>
+<script src="./school-branding.js"></script>
 </body>
 </html>
  
