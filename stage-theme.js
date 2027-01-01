@@ -58,18 +58,18 @@
 
     function getTimeGreeting() {
         const hour = new Date().getHours();
-        if (hour >= 4 && hour < 12) return "صباح الخير والنور والبركة";
-        if (hour >= 12 && hour < 17) return "طاب يومك بكل خير وسكينة";
+        if (hour >= 4 && hour < 12) return "صباح الخير والسكينة";
+        if (hour >= 12 && hour < 17) return "طاب يومك بالخير والبركة";
         if (hour >= 17 && hour < 21) return "مساء الخير والمودة";
         return "ليلة هادئة ومباركة";
     }
 
     function getWarmSubPhrase() {
         const hour = new Date().getHours();
-        if (hour >= 4 && hour < 12) return "جعل الله يومك بداية طيبة ومليئة بالإنجاز";
-        if (hour >= 12 && hour < 17) return "خطواتك اليوم تصنع أثراً جميلاً في مدرسة التسامح الخاصة";
-        if (hour >= 17 && hour < 21) return "شكراً لجهدك الصادق وروحك التي تنير المكان";
-        return "استرح قليلاً، فالأثر الجميل يبقى والغد أرحب";
+        if (hour >= 4 && hour < 12) return "بداية موفقة في مدرسة التسامح الخاصة";
+        if (hour >= 12 && hour < 17) return "حضورك يصنع أثراً طيباً لدى أبنائنا";
+        if (hour >= 17 && hour < 21) return "تقديرنا لجهدك الصادق وعطائك المستمر";
+        return "راحة هانئة، والغد أرحب بإذن الله";
     }
 
     function detectSignedUserName() {
@@ -130,9 +130,9 @@
         bar.id = "tasamuhThemeSwitcher";
         bar.className = "theme-switcher-bar";
         bar.innerHTML = `
-            <button type="button" class="theme-pill-btn" data-theme-choice="all">🎨 عام (مزيج)</button>
-            <button type="button" class="theme-pill-btn" data-theme-choice="primary">🎀 ابتدائي (بمبي × أسود)</button>
-            <button type="button" class="theme-pill-btn" data-theme-choice="middle">🍋 متوسط (ليموني × أسود)</button>
+            <button type="button" class="theme-pill-btn" data-theme-choice="all">الهوية العامة</button>
+            <button type="button" class="theme-pill-btn" data-theme-choice="primary">المرحلة الابتدائية</button>
+            <button type="button" class="theme-pill-btn" data-theme-choice="middle">المرحلة المتوسطة</button>
         `;
 
         bar.addEventListener("click", (e) => {
