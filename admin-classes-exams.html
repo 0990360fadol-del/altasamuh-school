@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الصفوف والاختبارات - بوابة الإدارة</title>
+    <link rel="stylesheet" href="stage-theme.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #0f172a; color: #0f172a; }
+        header { background: #090d16; color: #fff; padding: 20px 14px; text-align: center; border-bottom: 4px solid #1565c0; }
+        main { max-width: 1080px; margin: 18px auto 40px; padding: 0 12px; display: grid; gap: 14px; }
+        .card { background: #fff; border-radius: 16px; padding: 16px; border: 2px solid #090d16; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        input, select { width: 100%; padding: 9px 10px; border: 1.5px solid #090d16; border-radius: 10px; }
+        button { padding: 10px 14px; border: 2px solid #090d16; border-radius: 10px; font-weight: bold; cursor: pointer; background: #090d16; color: #fff; }
+        .btn-approve { background: #15803d; color: #fff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; }
+        th { background: #090d16; color: #fff; }
+        .nav-links { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
+        .nav-links a { color: #93c5fd; text-decoration: none; font-weight: bold; font-size: 13px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>إدارة الصفوف والمواد والاختبارات واعتماد النتائج</h1>
+    <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="admin-dashboard.html">لوحة الإدارة</a>
+        <a href="teacher-results.html">نافذة المعلم للنتائج</a>
+    </div>
+</header>
+
+<main>
+    <section class="card">
+        <h2>1) إضافة صف ومواد بنهاياتها العظمى</h2>
+        <div class="grid-2">
+            <select id="newStage">
+                <option value="primary">ابتدائي (بمبي × أسود)</option>
+                <option value="middle">متوسط (ليموني × أسود)</option>
+            </select>
+            <input type="text" id="newGradeName" placeholder="اسم الصف (مثال: الصف الثاني المتوسط)">
+            <input type="text" id="newSubjects" placeholder="المواد: عربي:40,رياضيات:40,علوم:30">
+            <button type="button" id="saveGradeBtn">حفظ الصف والمواد</button>
+        </div>
+        <div id="gradeMsg" style="margin-top:8px;font-weight:bold;"></div>
+    </section>
+
+    <section class="card">
+        <h2>2) الكشوف المرسلة من المعلمين للمعاينة والاعتماد</h2>
+        <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الاختبار</th>
+                        <th>الصف</th>
+                        <th>عدد الطلاب</th>
+                        <th>الأول على الكشف</th>
+                        <th>الحالة</th>
+                        <th>إجراء</th>
+                    </tr>
+                </thead>
+                <tbody id="submissionsBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script type="module">
+    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { db } from "./firebase-config.js";
+
+    const gradeMsg = document.getElementById("gradeMsg");
+    const submissionsBody = document.getElementById("submissionsBody");
+
+    document.getElementById("saveGradeBtn").addEventListener("click", async () => {
+        const stage = document.getElementById("newStage").value;
+        const name = document.getElementById("newGradeName").value.trim();
+        const rawSubjects = document.getElementById("newSubjects").value.trim();
+        if (!name || !rawSubjects) {
+            gradeMsg.textContent = "أدخل اسم الصف والمواد مع النهايات العظمى.";
+            return;
+        }
+
+        const subjects = rawSubjects.split(",").map((part, idx) => {
+            const [subName, maxVal] = part.split(":");
+            return {
+                id: `sub_${idx}_${Date.now()}`,
+                name: (subName || "").trim(),
+                max: Number((maxVal || 30).trim()) || 30
+            };
+        }).filter((s) => s.name);
+
+        const record = { id: "custom-" + Date.now(), stage, name, subjects };
+        const saved = JSON.parse(localStorage.getItem("tasamuh_custom_grades") || "[]");
+        saved.push(record);
+        localStorage.setItem("tasamuh_custom_grades", JSON.stringify(saved));
+
+        try {
+            await addDoc(collection(db, "schedules"), { ...record, createdAt: serverTimestamp() });
+        } catch (_) {}
+
+        gradeMsg.textContent = `✅ تم حفظ ${name} وإتاحته في نافذة المعلم.`;
+        document.getElementById("newGradeName").value = "";
+        document.getElementById("newSubjects").value = "";
+    });
+
+    function renderSubmissions() {
+        const list = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
+        if (!list.length) {
+            submissionsBody.innerHTML = `<tr><td colspan="6">لا توجد كشوف مرسلة بعد.</td></tr>`;
+            return;
+        }
+        submissionsBody.innerHTML = list.map((item, i) => {
+            const top = item.results?.[0];
+            return `
+                <tr>
+                    <td>${item.examTitle}</td>
+                    <td>${item.gradeName}</td>
+                    <td>${item.results?.length || 0}</td>
+                    <td>${top ? `${top.name} (${top.percentage}%)` : "-"}</td>
+                    <td>${item.status === "approved_by_principal" ? "معتمد ✅" : "بانتظار معاينة المدير"}</td>
+                    <td><button type="button" class="btn-approve" data-approve="${i}">اعتماد الكشف</button></td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    submissionsBody.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-approve]");
+        if (!btn) return;
+        const idx = Number(btn.dataset.approve);
+        const list = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
+        if (list[idx]) {
+            list[idx].status = "approved_by_principal";
+            localStorage.setItem("tasamuh_results_submissions", JSON.stringify(list));
+            renderSubmissions();
+        }
+    });
+
+    renderSubmissions();
+</script>
+<script src="./stage-theme.js"></script>
+</body>
+</html>
