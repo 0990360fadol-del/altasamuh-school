@@ -1,79 +1,138 @@
 :root {
-    --ink: #0f172a;
+    --ink: #090d16;
     --ink-soft: #334155;
     --surface: #ffffff;
-    --surface-alt: #f8fafc;
-
-    /* هوية الواجهة العامة (مزيج المؤسسة + الابتدائي + المتوسط) */
+    --bg-default: #f1f5f9;
     --brand-blue: #1565c0;
     --brand-blue-dark: #0d47a1;
-    --primary-pink: #db2777;
-    --primary-pink-soft: #fce7f3;
-    --middle-lime: #65a30d;
-    --middle-lime-bright: #a3e635;
-    --middle-lime-soft: #ecfccb;
+    --pink: #ec4899;
+    --pink-dark: #be185d;
+    --pink-soft: #fdf2f8;
+    --lime: #84cc16;
+    --lime-bright: #a3e635;
+    --lime-dark: #3f6212;
+    --lime-soft: #f7fee7;
 }
 
-/* هوية طلاب المرحلة الابتدائية: بمبي + أسود */
-body[data-stage="primary"],
-.stage-primary {
-    --stage-accent: #ec4899;
-    --stage-accent-dark: #be185d;
-    --stage-accent-soft: #fdf2f8;
-    --stage-dark: #111827;
-    --stage-border: #f472b6;
+/* المزيج الثلاثي للواجهات المشتركة (الإدارة، المعلم، ولي الأمر، الصفوف) */
+body[data-stage="all"],
+body:not([data-stage]) {
+    background:
+        radial-gradient(circle at 10% 8%, rgba(236, 72, 153, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(163, 230, 53, 0.18), transparent 38%),
+        var(--bg-default);
 }
 
-/* هوية طلاب المرحلة المتوسطة: أخضر فاتح (ليموني) + أسود */
-body[data-stage="middle"],
-.stage-middle {
-    --stage-accent: #84cc16;
-    --stage-accent-dark: #3f6212;
-    --stage-accent-soft: #f7fee7;
-    --stage-dark: #090d16;
-    --stage-border: #a3e635;
+/* هوية الابتدائي: بمبي + أسود */
+body[data-stage="primary"] {
+    --accent: #ec4899;
+    --accent-dark: #9d174d;
+    --accent-soft: #fdf2f8;
+    --dark: #090d16;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(236, 72, 153, 0.28), transparent 45%),
+        #090d16;
+    color: var(--ink);
 }
 
-body[data-stage="primary"],
+/* هوية المتوسط: ليموني (أخضر فاتح) + أسود */
 body[data-stage="middle"] {
-    background: var(--stage-dark);
-    color: var(--stage-dark);
+    --accent: #a3e635;
+    --accent-dark: #365314;
+    --accent-soft: #f7fee7;
+    --dark: #090d16;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(163, 230, 53, 0.26), transparent 45%),
+        #090d16;
+    color: var(--ink);
 }
 
+/* الترويسة في جميع الواجهات */
 body[data-stage="primary"] header,
 body[data-stage="middle"] header {
-    background: linear-gradient(135deg, var(--stage-dark) 0%, #1e293b 62%, var(--stage-accent-dark) 100%);
-    color: #ffffff;
-    border-bottom: 4px solid var(--stage-accent);
+    background: linear-gradient(130deg, #090d16 0%, #111827 58%, var(--accent-dark) 100%);
+    color: #fff;
+    border-bottom: 4px solid var(--accent);
 }
 
 body[data-stage="primary"] .card,
 body[data-stage="primary"] .box,
+body[data-stage="primary"] .panel,
+body[data-stage="primary"] table,
 body[data-stage="middle"] .card,
-body[data-stage="middle"] .box {
-    background: var(--surface);
-    border: 2px solid var(--stage-dark);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+body[data-stage="middle"] .box,
+body[data-stage="middle"] .panel,
+body[data-stage="middle"] table {
+    background: #fff;
+    border: 2px solid #090d16;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
 
-body[data-stage="primary"] .btn-stage,
-body[data-stage="primary"] button.primary,
-body[data-stage="middle"] .btn-stage,
+body[data-stage="primary"] th,
+body[data-stage="primary"] .btn-primary,
+body[data-stage="primary"] button.primary {
+    background: #090d16;
+    color: #fbcfe8;
+    border-color: #ec4899;
+}
+
+body[data-stage="middle"] th,
+body[data-stage="middle"] .btn-primary,
 body[data-stage="middle"] button.primary {
-    background: var(--stage-dark);
-    color: var(--stage-accent);
-    border: 2px solid var(--stage-accent);
+    background: #090d16;
+    color: #ecfccb;
+    border-color: #a3e635;
+}
+
+/* شريط تبديل الهوية المدمج في الواجهات */
+.theme-switcher-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 10px auto 0;
+    padding: 6px;
+    border-radius: 14px;
+    background: rgba(9, 13, 22, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-pill-btn {
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
     font-weight: bold;
+    cursor: pointer;
+    background: #1e293b;
+    color: #f8fafc;
 }
 
-body[data-stage="primary"] .stage-pill {
-    background: var(--stage-accent-soft);
-    color: var(--stage-accent-dark);
-    border: 1.5px solid var(--stage-accent);
+.theme-pill-btn[data-theme-choice="all"].active {
+    border-color: #60a5fa;
+    background: #0d47a1;
+    color: #fff;
 }
 
-body[data-stage="middle"] .stage-pill {
-    background: var(--stage-accent-soft);
-    color: var(--stage-accent-dark);
-    border: 1.5px solid var(--stage-accent);
+.theme-pill-btn[data-theme-choice="primary"].active {
+    border-color: #f472b6;
+    background: #9d174d;
+    color: #fdf2f8;
+}
+
+.theme-pill-btn[data-theme-choice="middle"].active {
+    border-color: #a3e635;
+    background: #365314;
+    color: #f7fee7;
+}
+
+/* تلوين الصفوف والعناصر حسب المرحلة داخل الجداول والبطاقات */
+[data-row-stage="primary"] {
+    border-right: 5px solid #ec4899;
+    background: #fdf2f8;
+}
+
+[data-row-stage="middle"] {
+    border-right: 5px solid #84cc16;
+    background: #f7fee7;
 }
