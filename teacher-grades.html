@@ -2,600 +2,297 @@
 <html lang="ar" dir="rtl">
 
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>درجات الطلاب - مدرسة التسامح</title>
-
-<style>
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
-}
-
-header {
-    background: #1565c0;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-main {
-    padding: 20px 15px;
-}
-
-.box {
-    background: white;
-    max-width: 700px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-}
-
-select,
-input {
-    width: 90%;
-    padding: 13px;
-    margin: 8px 0;
-    border: 1px solid #ddd;
-    border-radius: 9px;
-    font-size: 16px;
-}
-
-button {
-    width: 95%;
-    padding: 13px;
-    border: none;
-    border-radius: 9px;
-    background: #1565c0;
-    color: white;
-    font-size: 17px;
-    margin-top: 10px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 25px;
-}
-
-th,
-td {
-    padding: 10px 5px;
-    border-bottom: 1px solid #ddd;
-    text-align: center;
-}
-
-th {
-    background: #1565c0;
-    color: white;
-}
-
-.delete {
-    background: #d32f2f;
-    padding: 7px 10px;
-    font-size: 13px;
-}
-
-#message {
-    text-align: center;
-    font-weight: bold;
-    margin-top: 15px;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin: 25px;
-    color: #1565c0;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درجات الطلاب - مدارس ورياض التسامح الخاصة</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+        header {
+            background: #1565c0;
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+        }
+        header img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            background: white;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+        main {
+            padding: 20px 15px;
+        }
+        .box {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        select,
+        input {
+            width: 90%;
+            padding: 13px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 16px;
+        }
+        button {
+            width: 95%;
+            padding: 13px;
+            border: none;
+            border-radius: 9px;
+            background: #1565c0;
+            color: white;
+            font-size: 17px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 10px 5px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #1565c0;
+            color: white;
+        }
+        .delete {
+            background: #d32f2f;
+            padding: 7px 10px;
+            font-size: 13px;
+            width: auto;
+            margin-top: 0;
+        }
+        #message {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin: 25px;
+            color: #1565c0;
+            text-decoration: none;
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-
-<h1>🏫 مدرسة التسامح الخاصة</h1>
-
-<p>📊 إدخال درجات الطلاب</p>
-
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
+    <h1>مدارس ورياض التسامح الخاصة</h1>
+    <p>📊 إدخال درجات الطلاب</p>
 </header>
 
-
 <main>
+    <div class="box">
+        <h2>➕ إضافة درجة</h2>
 
-<div class="box">
+        <label>👨‍🎓 اختر الطالب</label>
+        <select id="studentSelect">
+            <option value="">جاري تحميل الطلاب...</option>
+        </select>
 
-<h2>➕ إضافة درجة</h2>
+        <label>📚 المادة</label>
+        <input type="text" id="subject" placeholder="مثال: الرياضيات">
 
-<label>👨‍🎓 اختر الطالب</label>
+        <label>📝 نوع الاختبار</label>
+        <input type="text" id="exam" placeholder="مثال: الاختبار الشهري">
 
-<select id="studentSelect">
+        <label>🔢 الدرجة</label>
+        <input type="number" id="score" placeholder="مثال: 35">
 
-<option value="">
-اختر الطالب
-</option>
+        <label>🎯 الدرجة الكاملة</label>
+        <input type="number" id="total" placeholder="مثال: 40">
 
-</select>
+        <button id="saveBtn">💾 حفظ الدرجة</button>
 
+        <p id="message"></p>
+    </div>
 
-<label>📚 المادة</label>
+    <div class="box" style="margin-top:20px;">
+        <h2>📋 درجات الطلاب</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>الطالب</th>
+                    <th>المادة</th>
+                    <th>الاختبار</th>
+                    <th>الدرجة</th>
+                    <th>النسبة</th>
+                    <th>حذف</th>
+                </tr>
+            </thead>
+            <tbody id="gradesList">
+                <tr><td colspan="6">جاري تحميل الدرجات...</td></tr>
+            </tbody>
+        </table>
+    </div>
 
-<input
-type="text"
-id="subject"
-placeholder="مثال: الرياضيات"
->
-
-
-<label>📝 نوع الاختبار</label>
-
-<input
-type="text"
-id="exam"
-placeholder="مثال: الاختبار الشهري"
->
-
-
-<label>🔢 الدرجة</label>
-
-<input
-type="number"
-id="score"
-placeholder="مثال: 35"
->
-
-
-<label>🎯 الدرجة الكاملة</label>
-
-<input
-type="number"
-id="total"
-placeholder="مثال: 40"
->
-
-
-<button onclick="saveGrade()">
-
-💾 حفظ الدرجة
-
-</button>
-
-
-<p id="message"></p>
-
-</div>
-
-
-<div class="box" style="margin-top:20px;">
-
-<h2>📋 درجات الطلاب</h2>
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>الطالب</th>
-
-<th>المادة</th>
-
-<th>الاختبار</th>
-
-<th>الدرجة</th>
-
-<th>النسبة</th>
-
-<th>حذف</th>
-
-</tr>
-
-</thead>
-
-<tbody id="gradesList">
-
-</tbody>
-
-</table>
-
-</div>
-
-
-<a href="teacher-dashboard.html"
-class="back">
-
-⬅ العودة إلى لوحة المعلم
-
-</a>
-
+    <a href="teacher-dashboard.html" class="back">⬅ العودة إلى لوحة المعلم</a>
 </main>
 
+<script type="module">
+import { db } from "./firebase-config.js";
+import {
+    collection,
+    addDoc,
+    deleteDoc,
+    doc,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
-<script>
-
-
-/* التأكد من دخول المعلم */
-
-let loggedIn =
-localStorage.getItem("teacherLoggedIn");
-
-
-if (loggedIn !== "true") {
-
-window.location.replace(
-"teacher-login.html"
-);
-
+if (localStorage.getItem("teacherLoggedIn") !== "true") {
+    window.location.replace("teacher-login.html");
 }
 
+const teacherId = localStorage.getItem("currentTeacherId");
+const teacherData = JSON.parse(localStorage.getItem("currentTeacherData") || "null");
 
-/* الحصول على المعلم الحالي */
+let teacherStudents = [];
 
-let teacherId =
-localStorage.getItem(
-"currentTeacherId"
-);
+async function loadStudents() {
+    const select = document.getElementById("studentSelect");
+    select.innerHTML = '<option value="">اختر الطالب</option>';
 
+    if (!teacherData) return;
 
-let teachers =
-JSON.parse(
-localStorage.getItem(
-"schoolTeachers"
-) || "[]"
-);
+    try {
+        const q = query(
+            collection(db, "students"),
+            where("stage", "==", teacherData.stage),
+            where("grade", "==", teacherData.grade)
+        );
+        const snapshot = await getDocs(q);
+        teacherStudents = snapshot.docs.map(d => d.data());
 
+        teacherStudents.forEach(student => {
+            const option = document.createElement("option");
+            option.value = student.id;
+            option.textContent = `${student.name} - ${student.id}`;
+            select.appendChild(option);
+        });
+    } catch (error) {
+        console.error(error);
+        select.innerHTML = '<option value="">تعذّر تحميل الطلاب</option>';
+    }
+}
 
-let students =
-JSON.parse(
-localStorage.getItem(
-"schoolStudents"
-) || "[]"
-);
+async function displayGrades() {
+    const list = document.getElementById("gradesList");
+    list.innerHTML = '<tr><td colspan="6">جاري التحميل...</td></tr>';
 
+    try {
+        const q = query(
+            collection(db, "grades"),
+            where("teacherId", "==", teacherId)
+        );
+        const snapshot = await getDocs(q);
 
-let grades =
-JSON.parse(
-localStorage.getItem(
-"schoolGrades"
-) || "[]"
-);
+        if (snapshot.empty) {
+            list.innerHTML = '<tr><td colspan="6">لا توجد درجات حتى الآن</td></tr>';
+            return;
+        }
 
+        list.innerHTML = "";
+        snapshot.docs.forEach(gradeDoc => {
+            const grade = gradeDoc.data();
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${grade.studentName}</td>
+                <td>${grade.subject}</td>
+                <td>${grade.exam}</td>
+                <td>${grade.score} / ${grade.total}</td>
+                <td>${grade.percentage}%</td>
+                <td><button class="delete" data-id="${gradeDoc.id}">حذف</button></td>
+            `;
+            list.appendChild(row);
+        });
 
-let teacher =
-teachers.find(function(item) {
+        document.querySelectorAll(".delete").forEach(btn => {
+            btn.addEventListener("click", async () => {
+                await deleteDoc(doc(db, "grades", btn.dataset.id));
+                displayGrades();
+            });
+        });
+    } catch (error) {
+        console.error(error);
+        list.innerHTML = '<tr><td colspan="6">❌ خطأ في تحميل الدرجات</td></tr>';
+    }
+}
 
-return item.id === teacherId;
+document.getElementById("saveBtn").addEventListener("click", async () => {
+    const messageEl = document.getElementById("message");
+    const studentId = document.getElementById("studentSelect").value;
+    const subject = document.getElementById("subject").value.trim();
+    const exam = document.getElementById("exam").value.trim();
+    const score = Number(document.getElementById("score").value);
+    const total = Number(document.getElementById("total").value);
 
+    if (!studentId || !subject || !exam || !score || !total) {
+        messageEl.innerText = "⚠️ أكمل جميع البيانات.";
+        return;
+    }
+
+    if (score > total) {
+        messageEl.innerText = "⚠️ الدرجة لا يمكن أن تكون أكبر من الدرجة الكاملة.";
+        return;
+    }
+
+    const student = teacherStudents.find(item => item.id === studentId);
+    const percentage = Math.round((score / total) * 100);
+
+    try {
+        await addDoc(collection(db, "grades"), {
+            studentId: student.id,
+            studentName: student.name,
+            subject,
+            exam,
+            score,
+            total,
+            percentage,
+            teacherId
+        });
+
+        messageEl.innerText = "✅ تم حفظ الدرجة في السحابة بنجاح.";
+        document.getElementById("subject").value = "";
+        document.getElementById("exam").value = "";
+        document.getElementById("score").value = "";
+        document.getElementById("total").value = "";
+        displayGrades();
+    } catch (error) {
+        console.error(error);
+        messageEl.innerText = "❌ تعذّر حفظ الدرجة.";
+    }
 });
-
-
-/* تحميل طلاب المعلم */
-
-function loadStudents() {
-
-let select =
-document.getElementById(
-"studentSelect"
-);
-
-
-select.innerHTML =
-'<option value="">اختر الطالب</option>';
-
-
-if (!teacher) return;
-
-
-let teacherStudents =
-students.filter(function(student) {
-
-return (
-student.stage === teacher.stage &&
-student.grade === teacher.grade
-);
-
-});
-
-
-teacherStudents.forEach(
-function(student) {
-
-let option =
-document.createElement("option");
-
-
-option.value =
-student.id;
-
-
-option.textContent =
-student.name +
-" - " +
-student.id;
-
-
-select.appendChild(option);
-
-});
-
-}
-
-
-/* حفظ الدرجة */
-
-function saveGrade() {
-
-let studentId =
-document.getElementById(
-"studentSelect"
-).value;
-
-
-let subject =
-document.getElementById(
-"subject"
-).value.trim();
-
-
-let exam =
-document.getElementById(
-"exam"
-).value.trim();
-
-
-let score =
-Number(
-document.getElementById(
-"score"
-).value
-);
-
-
-let total =
-Number(
-document.getElementById(
-"total"
-).value
-);
-
-
-if (
-!studentId ||
-!subject ||
-!exam ||
-!score ||
-!total
-) {
-
-document.getElementById(
-"message"
-).innerText =
-"⚠️ أكمل جميع البيانات.";
-
-return;
-
-}
-
-
-if (score > total) {
-
-document.getElementById(
-"message"
-).innerText =
-"⚠️ الدرجة لا يمكن أن تكون أكبر من الدرجة الكاملة.";
-
-return;
-
-}
-
-
-let student =
-students.find(function(item) {
-
-return item.id === studentId;
-
-});
-
-
-let percentage =
-Math.round(
-(score / total) * 100
-);
-
-
-grades.push({
-
-studentId: student.id,
-
-studentName: student.name,
-
-subject: subject,
-
-exam: exam,
-
-score: score,
-
-total: total,
-
-percentage: percentage,
-
-teacherId: teacherId
-
-});
-
-
-localStorage.setItem(
-"schoolGrades",
-JSON.stringify(grades)
-);
-
-
-document.getElementById(
-"message"
-).innerText =
-"✅ تم حفظ الدرجة بنجاح.";
-
-
-document.getElementById(
-"subject"
-).value = "";
-
-
-document.getElementById(
-"exam"
-).value = "";
-
-
-document.getElementById(
-"score"
-).value = "";
-
-
-document.getElementById(
-"total"
-).value = "";
-
-
-displayGrades();
-
-}
-
-
-/* عرض الدرجات */
-
-function displayGrades() {
-
-let list =
-document.getElementById(
-"gradesList"
-);
-
-
-list.innerHTML = "";
-
-
-let teacherGrades =
-grades.filter(function(grade) {
-
-return grade.teacherId === teacherId;
-
-});
-
-
-if (teacherGrades.length === 0) {
-
-list.innerHTML = `
-<tr>
-<td colspan="6">
-لا توجد درجات حتى الآن
-</td>
-</tr>
-`;
-
-return;
-
-}
-
-
-teacherGrades.forEach(
-function(grade, index) {
-
-let row =
-document.createElement("tr");
-
-
-row.innerHTML = `
-
-<td>${grade.studentName}</td>
-
-<td>${grade.subject}</td>
-
-<td>${grade.exam}</td>
-
-<td>
-${grade.score} / ${grade.total}
-</td>
-
-<td>
-${grade.percentage}%
-</td>
-
-<td>
-
-<button
-class="delete"
-onclick="deleteGrade(${index})">
-
-حذف
-
-</button>
-
-</td>
-
-`;
-
-
-list.appendChild(row);
-
-});
-
-}
-
-
-/* حذف الدرجة */
-
-function deleteGrade(index) {
-
-let teacherGrades =
-grades.filter(function(grade) {
-
-return grade.teacherId === teacherId;
-
-});
-
-
-let gradeToDelete =
-teacherGrades[index];
-
-
-let realIndex =
-grades.indexOf(gradeToDelete);
-
-
-if (realIndex !== -1) {
-
-grades.splice(realIndex, 1);
-
-}
-
-
-localStorage.setItem(
-"schoolGrades",
-JSON.stringify(grades)
-);
-
-
-displayGrades();
-
-}
-
 
 loadStudents();
-
 displayGrades();
-
 </script>
 
 </body>
-
 </html>
