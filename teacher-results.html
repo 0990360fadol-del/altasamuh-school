@@ -21,7 +21,7 @@
             border-bottom: 4px solid #a3e635;
         }
         header h1 { margin: 0 0 6px; font-size: 22px; }
-        main { max-width: 1120px; margin: 18px auto 40px; padding: 0 12px; }
+        main { max-width: 1180px; margin: 18px auto 40px; padding: 0 12px; }
         .card {
             background: #fff;
             border-radius: 16px;
@@ -59,6 +59,24 @@
         .btn-calc { background: #090d16; color: #a3e635; }
         .btn-send { background: #15803d; color: #fff; border-color: #052e16; }
         .btn-print { background: #0d47a1; color: #fff; }
+        .btn-subjects { background: #fdf2f8; color: #9d174d; border-color: #ec4899; }
+        .btn-danger { background: #fee2e2; color: #991b1b; border-color: #b91c1c; padding: 6px 10px; }
+        .subjects-panel {
+            margin-top: 12px;
+            padding: 14px;
+            border: 2px dashed #090d16;
+            border-radius: 14px;
+            background: #f8fafc;
+            display: none;
+        }
+        .subjects-panel.open { display: block; }
+        .subject-row {
+            display: grid;
+            grid-template-columns: 1fr 130px auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
         th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; }
@@ -70,6 +88,12 @@
         .status-box { margin-top: 10px; font-weight: bold; font-size: 14px; }
         .nav-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
         .nav-links a { color: #a3e635; text-decoration: none; font-size: 13px; font-weight: bold; }
+        @media (max-width: 600px) {
+            .subject-row { grid-template-columns: 1fr 90px auto; }
+        }
+        @media print {
+            .toolbar, .subjects-panel, .nav-links, .del-btn { display: none !important; }
+        }
     </style>
 </head>
 <body data-stage="middle">
@@ -79,6 +103,7 @@
     <div class="nav-links">
         <a href="index.html">الرئيسية</a>
         <a href="teacher-dashboard.html">لوحة المعلم</a>
+        <a href="admin-dashboard.html">لوحة الإدارة</a>
         <a href="admin-classes-exams.html">إدارة الصفوف والاختبارات</a>
     </div>
 </header>
@@ -108,11 +133,24 @@
         </div>
 
         <div class="toolbar">
+            <button type="button" id="toggleSubjectsBtn" class="btn-subjects">⚙️ تعديل المواد والدرجات الأصلية</button>
             <button type="button" id="addStudentBtn">+ إضافة طالب</button>
             <button type="button" id="calcBtn" class="btn-calc">🧮 حساب وترتيب تلقائي</button>
             <button type="button" id="sendToPrincipalBtn" class="btn-send">📤 إرسال للمدير للمعاينة</button>
             <button type="button" id="printBtn" class="btn-print">🖨️ طباعة الكشف</button>
         </div>
+
+        <!-- لوحة تعديل المواد والنهايات العظمى -->
+        <div id="subjectsPanel" class="subjects-panel">
+            <h3 style="margin:0 0 10px;font-size:16px;">تعديل أسماء المواد والدرجات الأصلية (النهاية العظمى)</h3>
+            <div id="subjectsEditorList"></div>
+            <div class="toolbar" style="margin-top:10px;">
+                <button type="button" id="addSubjectBtn">+ إضافة مادة جديدة</button>
+                <button type="button" id="applySubjectsBtn" class="btn-calc">✅ حفظ وتطبيق على النتيجة</button>
+                <button type="button" id="resetSubjectsBtn">↩️ استعادة مواد الصف الافتراضية</button>
+            </div>
+        </div>
+
         <div id="statusMsg" class="status-box"></div>
     </section>
 
@@ -134,6 +172,8 @@
     const resultsHead = document.getElementById("resultsHead");
     const resultsBody = document.getElementById("resultsBody");
     const statusMsg = document.getElementById("statusMsg");
+    const subjectsPanel = document.getElementById("subjectsPanel");
+    const subjectsEditorList = document.getElementById("subjectsEditorList");
 
     let students = [
         { id: "st-1", name: "طالب 1", gender: "بنين", scores: {} },
@@ -141,19 +181,67 @@
         { id: "st-3", name: "طالبة 1", gender: "بنات", scores: {} }
     ];
 
+    let activeSubjects = [];
+
     function getCustomGrades() {
         return JSON.parse(localStorage.getItem("tasamuh_custom_grades") || "[]");
     }
 
-    function getCurrentSubjects() {
-        const stage = stageSelect.value;
-        const gradeId = gradeSelect.value;
+    function getSavedSubjectOverrides() {
+        return JSON.parse(localStorage.getItem("tasamuh_subject_overrides") || "{}");
+    }
+
+    function saveSubjectOverrides(gradeId, subjects) {
+        const all = getSavedSubjectOverrides();
+        all[gradeId] = subjects;
+        localStorage.setItem("tasamuh_subject_overrides", JSON.stringify(all));
+    }
+
+    function getDefaultSubjectsForGrade(stage, gradeId) {
         const custom = getCustomGrades().find((g) => g.id === gradeId);
         if (custom && Array.isArray(custom.subjects) && custom.subjects.length) {
-            return custom.subjects;
+            return JSON.parse(JSON.stringify(custom.subjects));
         }
         const grade = ACADEMIC_CATALOG[stage]?.grades.find((g) => g.id === gradeId);
-        return grade ? grade.subjects : [];
+        return grade ? JSON.parse(JSON.stringify(grade.subjects)) : [];
+    }
+
+    function loadActiveSubjects() {
+        const stage = stageSelect.value;
+        const gradeId = gradeSelect.value;
+        const overrides = getSavedSubjectOverrides();
+        if (overrides[gradeId] && Array.isArray(overrides[gradeId]) && overrides[gradeId].length) {
+            activeSubjects = JSON.parse(JSON.stringify(overrides[gradeId]));
+        } else {
+            activeSubjects = getDefaultSubjectsForGrade(stage, gradeId);
+        }
+    }
+
+    function renderSubjectsEditor() {
+        subjectsEditorList.innerHTML = activeSubjects
+            .map((sub, idx) => `
+                <div class="subject-row" data-sub-idx="${idx}" data-sub-id="${sub.id}">
+                    <input type="text" class="sub-edit-name" value="${sub.name}" placeholder="اسم المادة">
+                    <input type="number" class="sub-edit-max" value="${sub.max}" min="1" max="500" step="0.5" placeholder="النهاية العظمى">
+                    <button type="button" class="btn-danger" data-remove-sub="${idx}">حذف</button>
+                </div>
+            `)
+            .join("");
+    }
+
+    function syncSubjectsFromEditor() {
+        const rows = [...subjectsEditorList.querySelectorAll(".subject-row")];
+        activeSubjects = rows
+            .map((row, idx) => {
+                const id = row.dataset.subId || `sub_${idx}_${Date.now()}`;
+                const name = row.querySelector(".sub-edit-name").value.trim();
+                const max = Number(row.querySelector(".sub-edit-max").value);
+                return {
+                    id,
+                    name: name || `مادة ${idx + 1}`,
+                    max: max > 0 ? max : 30
+                };
+            });
     }
 
     function populateGrades() {
@@ -166,25 +254,26 @@
         gradeSelect.innerHTML = allGrades
             .map((g) => `<option value="${g.id}">${g.name}</option>`)
             .join("");
+        loadActiveSubjects();
+        renderSubjectsEditor();
         renderTable();
     }
 
     function renderTable() {
-        const subjects = getCurrentSubjects();
         const passPercent = Number(document.getElementById("passPercent").value || 50);
-        const ranked = computeRankedResults(students, subjects, passPercent);
+        const ranked = computeRankedResults(students, activeSubjects, passPercent);
 
         resultsHead.innerHTML = `
             <tr>
                 <th>الترتيب</th>
                 <th>اسم الطالب</th>
                 <th>النوع</th>
-                ${subjects.map((s) => `<th>${s.name}<br><small>(${s.max})</small></th>`).join("")}
+                ${activeSubjects.map((s) => `<th>${s.name}<br><small>(${s.max})</small></th>`).join("")}
                 <th>المجموع</th>
                 <th>النسبة</th>
                 <th>التقدير</th>
                 <th>الحالة</th>
-                <th>حذف</th>
+                <th class="del-btn">حذف</th>
             </tr>
         `;
 
@@ -199,7 +288,7 @@
                             <option value="بنات" ${st.gender === "بنات" ? "selected" : ""}>بنات</option>
                         </select>
                     </td>
-                    ${subjects.map((s) => `
+                    ${activeSubjects.map((s) => `
                         <td>
                             <input type="number" class="score-input" data-sub="${s.id}"
                                 min="0" max="${s.max}" step="0.5"
@@ -214,30 +303,89 @@
                             ${st.passed ? "ناجح" : "يحتاج متابعة"}
                         </span>
                     </td>
-                    <td><button type="button" class="del-btn" data-del="${st.id}">🗑️</button></td>
+                    <td class="del-btn"><button type="button" class="del-btn" data-del="${st.id}">🗑️</button></td>
                 </tr>
             `)
             .join("");
     }
 
     function syncInputsToState() {
-        const subjects = getCurrentSubjects();
         const rows = [...resultsBody.querySelectorAll("tr")];
         students = rows.map((tr) => {
             const id = tr.dataset.id;
+            const prev = students.find((s) => s.id === id) || { scores: {} };
             const name = tr.querySelector('[data-field="name"]').value.trim() || "طالب";
             const gender = tr.querySelector('[data-field="gender"]').value;
-            const scores = {};
-            subjects.forEach((s) => {
+            const scores = { ...(prev.scores || {}) };
+            activeSubjects.forEach((s) => {
                 const inp = tr.querySelector(`[data-sub="${s.id}"]`);
-                scores[s.id] = inp && inp.value !== "" ? Number(inp.value) : null;
+                if (inp) {
+                    scores[s.id] = inp.value !== "" ? Number(inp.value) : null;
+                }
             });
             return { id, name, gender, scores };
         });
     }
 
+    // أحداث لوحة تعديل المواد
+    document.getElementById("toggleSubjectsBtn").addEventListener("click", () => {
+        subjectsPanel.classList.toggle("open");
+        renderSubjectsEditor();
+    });
+
+    document.getElementById("addSubjectBtn").addEventListener("click", () => {
+        syncSubjectsFromEditor();
+        activeSubjects.push({
+            id: "sub_" + Date.now(),
+            name: "مادة جديدة",
+            max: 30
+        });
+        renderSubjectsEditor();
+    });
+
+    subjectsEditorList.addEventListener("click", (e) => {
+        const rmBtn = e.target.closest("[data-remove-sub]");
+        if (!rmBtn) return;
+        syncSubjectsFromEditor();
+        if (activeSubjects.length <= 1) {
+            statusMsg.style.color = "#b91c1c";
+            statusMsg.textContent = "⚠️ يجب بقاء مادة واحدة على الأقل في النتيجة.";
+            return;
+        }
+        const idx = Number(rmBtn.dataset.removeSub);
+        activeSubjects.splice(idx, 1);
+        renderSubjectsEditor();
+    });
+
+    document.getElementById("applySubjectsBtn").addEventListener("click", () => {
+        syncInputsToState();
+        syncSubjectsFromEditor();
+        saveSubjectOverrides(gradeSelect.value, activeSubjects);
+        renderTable();
+        statusMsg.style.color = "#15803d";
+        statusMsg.textContent = "✅ تم تحديث المواد والدرجات الأصلية وإعادة حساب النتيجة تلقائياً.";
+    });
+
+    document.getElementById("resetSubjectsBtn").addEventListener("click", () => {
+        syncInputsToState();
+        const all = getSavedSubjectOverrides();
+        delete all[gradeSelect.value];
+        localStorage.setItem("tasamuh_subject_overrides", JSON.stringify(all));
+        activeSubjects = getDefaultSubjectsForGrade(stageSelect.value, gradeSelect.value);
+        renderSubjectsEditor();
+        renderTable();
+        statusMsg.style.color = "#0d47a1";
+        statusMsg.textContent = "↩️ تمت استعادة المواد والدرجات الأصلية الافتراضية لهذا الصف.";
+    });
+
+    // أحداث الجدول والصفوف
     stageSelect.addEventListener("change", populateGrades);
-    gradeSelect.addEventListener("change", renderTable);
+    gradeSelect.addEventListener("change", () => {
+        syncInputsToState();
+        loadActiveSubjects();
+        renderSubjectsEditor();
+        renderTable();
+    });
     document.getElementById("passPercent").addEventListener("change", () => {
         syncInputsToState();
         renderTable();
@@ -273,9 +421,8 @@
         syncInputsToState();
         renderTable();
 
-        const subjects = getCurrentSubjects();
         const passPercent = Number(document.getElementById("passPercent").value || 50);
-        const ranked = computeRankedResults(students, subjects, passPercent);
+        const ranked = computeRankedResults(students, activeSubjects, passPercent);
         const examTitle = document.getElementById("examTitle").value.trim() || "كشف نتيجة";
 
         const payload = {
@@ -284,7 +431,7 @@
             gradeName: gradeSelect.options[gradeSelect.selectedIndex]?.text || "",
             examTitle,
             passPercent,
-            subjects,
+            subjects: activeSubjects,
             results: ranked,
             status: "pending_principal_review",
             teacherUid: auth.currentUser?.uid || null,
@@ -292,7 +439,6 @@
             submittedAt: new Date().toISOString()
         };
 
-        // حفظ محلي فوري للمعاينة والنسخ الاحتياطي
         const localSubmissions = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
         const localId = "sub-" + Date.now();
         localSubmissions.unshift({ id: localId, ...payload });
@@ -316,5 +462,6 @@
     populateGrades();
 </script>
 <script src="./stage-theme.js"></script>
+<script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
