@@ -3,105 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اعتماد المعلمين والطلبات - الإدارة</title>
+    <title>اعتماد الحسابات - مدارس ورياض التسامح الخاصة</title>
     <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
     <style>
-        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
-        header { padding: 20px 14px; text-align: center; color: #fff; }
-        main { max-width: 980px; margin: 18px auto 40px; padding: 0 12px; }
-        .card { background: #fff; border-radius: 16px; padding: 16px; border: 2px solid #090d16; }
-        table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        th, td { border: 1px solid #cbd5e1; padding: 9px; text-align: center; }
-        th { background: #090d16; color: #fff; }
-        button { padding: 7px 12px; border-radius: 8px; border: none; font-weight: bold; cursor: pointer; margin: 0 3px; }
-        .ok { background: #15803d; color: #fff; }
-        .no { background: #b91c1c; color: #fff; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1e293b; }
+        header { padding: 22px 12px; text-align: center; color: #fff; }
+        header img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 14px; padding: 4px; border: 1.5px solid #cbd5e1; }
+        header h1 { margin: 8px 0 6px; font-size: clamp(18px, 3.4vw, 22px); }
+        main { width: 100%; max-width: 1080px; margin: 16px auto 36px; padding: 0 12px; display: grid; gap: 14px; }
+        .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 14px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
+        table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 6px; text-align: center; }
+        th { background: #1e293b; color: #f8fafc; white-space: nowrap; }
+        .action-cell { display: inline-flex; gap: 6px; white-space: nowrap; }
+        .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .badge-ok { background: #dcfce7; color: #166534; }
+        .badge-no { background: #fee2e2; color: #991b1b; }
+        .badge-wait { background: #fef3c7; color: #92400e; }
+        footer { background: #1e293b; color: #e2e8f0; text-align: center; padding: 16px; font-size: 13px; border-top: 3px solid #7c9a5e; }
     </style>
 </head>
 <body data-stage="all">
 <header>
-    <h1>اعتماد المعلمين وطلبات الحسابات</h1>
-    <div style="margin-top:8px;">
-        <a href="admin-dashboard.html" style="color:#93c5fd;margin:0 8px;">لوحة الإدارة</a>
-        <a href="admin-classes-exams.html" style="color:#a3e635;margin:0 8px;">الصفوف والاختبارات</a>
-        <a href="teacher-results.html" style="color:#fbcfe8;margin:0 8px;">نافذة النتائج</a>
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
+    <h1>اعتماد الحسابات والطلبات — مدارس ورياض التسامح الخاصة</h1>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+        <a href="admin-dashboard.html" class="pill pill-dark">لوحة الإدارة</a>
+        <a href="index.html" class="pill">الرئيسية</a>
     </div>
 </header>
+
 <main>
+    <div id="approvalsIdentityStrip" class="tasamuh-identity-strip"></div>
+
     <section class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h2 style="margin:0;">قائمة الطلبات (Firestore: account_requests)</h2>
-            <button type="button" id="refreshBtn" style="background:#0d47a1;color:#fff;">🔄 تحديث القائمة</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <h2 style="margin:0;font-size:17px;">قائمة طلبات المعلمين وأولياء الأمور والطلاب</h2>
+            <button type="button" class="act btn-ref" id="reloadApprovalsBtn">تحديث القائمة</button>
         </div>
-        <div style="overflow-x:auto;">
+        <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
                         <th>الاسم</th>
-                        <th>البريد</th>
                         <th>الصفة</th>
+                        <th>المرحلة</th>
+                        <th>البريد / الرقم</th>
+                        <th>المصدر</th>
                         <th>الحالة</th>
-                        <th>الإجراء</th>
+                        <th>إجراء</th>
                     </tr>
                 </thead>
-                <tbody id="reqBody"></tbody>
+                <tbody id="approvalsBody"></tbody>
             </table>
         </div>
-        <div id="statusNote" style="margin-top:10px;font-weight:bold;"></div>
+        <div id="approvalsNote" style="margin-top:10px;font-weight:700;font-size:13px;"></div>
     </section>
 </main>
+
+<footer>© 2027 مدارس ورياض التسامح الخاصة — اعتماد الأستاذ إبراهيم</footer>
+
+<script src="./session-status.js"></script>
 <script type="module">
     import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { db } from "./firebase-config.js";
 
-    const reqBody = document.getElementById("reqBody");
-    const statusNote = document.getElementById("statusNote");
+    const bodyEl = document.getElementById("approvalsBody");
+    const noteEl = document.getElementById("approvalsNote");
 
-    async function loadRequests() {
-        reqBody.innerHTML = `<tr><td colspan="5">⏳ جاري التحميل...</td></tr>`;
-        try {
-            const snap = await getDocs(collection(db, "account_requests"));
-            const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-            if (!rows.length) {
-                reqBody.innerHTML = `<tr><td colspan="5">لا توجد طلبات مسجلة حالياً.</td></tr>`;
-                return;
-            }
-            reqBody.innerHTML = rows.map((r) => `
-                <tr>
-                    <td>${r.fullName || "-"}</td>
-                    <td>${r.email || "-"}</td>
-                    <td>${r.role === "teacher" ? "معلم" : (r.role || "-")}</td>
-                    <td><strong>${r.status || "pending_approval"}</strong></td>
-                    <td>
-                        <button class="ok" data-id="${r.id}" data-status="approved">اعتماد</button>
-                        <button class="no" data-id="${r.id}" data-status="rejected">رفض</button>
-                    </td>
-                </tr>
-            `).join("");
-        } catch (err) {
-            reqBody.innerHTML = `<tr><td colspan="5">تعذّر القراءة من Firestore: ${err.message}</td></tr>`;
-        }
+    window.TasamuhSession?.renderIdentityStrip("approvalsIdentityStrip", "admin");
+
+    function roleLabel(role) {
+        if (role === "teacher") return "معلم";
+        if (role === "parent") return "ولي أمر";
+        return "طالب";
     }
 
-    reqBody.addEventListener("click", async (e) => {
+    function statusBadge(status) {
+        if (status === "approved" || status === "active") return `<span class="badge badge-ok">نشط / معتمد</span>`;
+        if (status === "rejected") return `<span class="badge badge-no">مرفوض</span>`;
+        return `<span class="badge badge-wait">غير نشط / بانتظار المراجعة</span>`;
+    }
+
+    async function loadRequests() {
+        let rows = [];
+        try {
+            const snap = await getDocs(collection(db, "account_requests"));
+            rows = snap.docs.map((d) => ({ id: d.id, source: "cloud", ...d.data() }));
+            noteEl.style.color = "#166534";
+            noteEl.textContent = "متصل بقاعدة بيانات Firestore.";
+        } catch (err) {
+            const local = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
+            rows = local.map((item, i) => ({ id: "local-" + i, source: "local", ...item }));
+            noteEl.style.color = "#92400e";
+            noteEl.textContent = "عرض من النسخة المحلية مؤقتاً: " + err.message;
+        }
+
+        bodyEl.innerHTML = rows.length
+            ? rows.map((r) => `
+                <tr>
+                    <td>${r.fullName || "-"}</td>
+                    <td>${roleLabel(r.role)}</td>
+                    <td>${r.stage === "primary" ? "ابتدائي" : (r.stage === "middle" ? "متوسط" : "-")}</td>
+                    <td>${r.email || r.code || "-"}</td>
+                    <td>${r.source === "cloud" ? `<span class="badge badge-ok">سحابي</span>` : `<span class="badge badge-wait">محلي</span>`}</td>
+                    <td>${statusBadge(r.status)}</td>
+                    <td>
+                        <div class="action-cell">
+                            <button class="act btn-ok" data-id="${r.id}" data-source="${r.source}" data-status="approved">اعتماد</button>
+                            <button class="act btn-no" data-id="${r.id}" data-source="${r.source}" data-status="rejected">رفض</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join("")
+            : `<tr><td colspan="7">لا توجد طلبات معلقة حالياً.</td></tr>`;
+    }
+
+    bodyEl.addEventListener("click", async (e) => {
         const btn = e.target.closest("button[data-id]");
         if (!btn) return;
-        const id = btn.dataset.id;
-        const nextStatus = btn.dataset.status;
-        try {
-            await updateDoc(doc(db, "account_requests", id), { status: nextStatus });
-            statusNote.style.color = "#15803d";
-            statusNote.textContent = `✅ تم تحديث حالة الطلب إلى: ${nextStatus}`;
+        const { id, source, status } = btn.dataset;
+        if (source === "cloud") {
+            try {
+                await updateDoc(doc(db, "account_requests", id), { status });
+                noteEl.style.color = "#166534";
+                noteEl.textContent = "تم تحديث حالة الحساب سحابياً.";
+                loadRequests();
+            } catch (err) {
+                noteEl.style.color = "#991b1b";
+                noteEl.textContent = "تعذّر تحديث الطلب: " + err.message;
+            }
+        } else {
+            const idx = Number(String(id).replace("local-", ""));
+            const local = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
+            if (local[idx]) local[idx].status = status;
+            localStorage.setItem("tasamuh_account_requests", JSON.stringify(local));
             loadRequests();
-        } catch (err) {
-            statusNote.style.color = "#b91c1c";
-            statusNote.textContent = `❌ فشل التحديث: ${err.message}`;
         }
     });
 
-    document.getElementById("refreshBtn").addEventListener("click", loadRequests);
+    document.getElementById("reloadApprovalsBtn").addEventListener("click", loadRequests);
     loadRequests();
 </script>
+<script src="./school-branding.js"></script>
 <script src="./stage-theme.js"></script>
 <script src="./tasamuh-bridge.js"></script>
 </body>
