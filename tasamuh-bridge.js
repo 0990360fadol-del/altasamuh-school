@@ -64,26 +64,51 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
-            margin: 10px auto 0;
+            gap: 10px;
+            margin: 12px auto 0;
         }
         .tasamuh-bridge-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 7px 13px;
-            border-radius: 10px;
-            font-size: 12.5px;
-            font-weight: bold;
+            gap: 7px;
+            padding: 8px 15px;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 800;
             text-decoration: none;
             cursor: pointer;
-            border: 1.5px solid #090d16;
-            background: #fff;
+            border: 2px solid #090d16;
+            background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 100%);
             color: #090d16;
+            box-shadow: 0 4px 0 #090d16, 0 8px 16px rgba(0, 0, 0, 0.25);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .tasamuh-bridge-btn.pink { background: #fdf2f8; color: #9d174d; border-color: #ec4899; }
-        .tasamuh-bridge-btn.lime { background: #f7fee7; color: #365314; border-color: #a3e635; }
-        .tasamuh-bridge-btn.dark { background: #090d16; color: #fff; border-color: #60a5fa; }
+        .tasamuh-bridge-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #090d16, 0 12px 20px rgba(0, 0, 0, 0.32);
+        }
+        .tasamuh-bridge-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #090d16;
+        }
+        .tasamuh-bridge-btn.pink {
+            background: linear-gradient(145deg, #fdf2f8 0%, #fbcfe8 100%);
+            color: #831843;
+            border-color: #090d16;
+            box-shadow: 0 4px 0 #831843;
+        }
+        .tasamuh-bridge-btn.lime {
+            background: linear-gradient(145deg, #f7fee7 0%, #d9f99d 100%);
+            color: #1a2e05;
+            border-color: #090d16;
+            box-shadow: 0 4px 0 #365314;
+        }
+        .tasamuh-bridge-btn.dark {
+            background: linear-gradient(145deg, #0f172a 0%, #0d47a1 100%);
+            color: #fff;
+            border-color: #090d16;
+            box-shadow: 0 4px 0 #090d16;
+        }
     `;
     document.head.appendChild(styleTag);
 
@@ -123,7 +148,7 @@
                 const a1 = document.createElement("a");
                 a1.href = "admin-classes-exams.html";
                 a1.className = "tasamuh-bridge-btn dark";
-                a1.textContent = "🏫 الصفوف والاختبارات";
+                a1.textContent = "🏫 الإدارة الأكاديمية";
                 bar.appendChild(a1);
             }
             if (!path.includes("admin-approvals")) {
