@@ -1,359 +1,121 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>الحضور والغياب - مدرسة التسامح</title>
-
-<style>
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6f8;
-}
-
-header {
-    background: #1565c0;
-    color: white;
-    text-align: center;
-    padding: 25px 15px;
-}
-
-main {
-    padding: 20px 15px;
-}
-
-.box {
-    background: white;
-    max-width: 800px;
-    margin: auto;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-}
-
-select,
-input {
-    width: 90%;
-    padding: 12px;
-    margin: 7px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-button {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 8px;
-    background: #1565c0;
-    color: white;
-    font-size: 15px;
-}
-
-table {
-    width: 100%;
-    margin-top: 20px;
-    border-collapse: collapse;
-}
-
-th,
-td {
-    padding: 10px 5px;
-    border-bottom: 1px solid #ddd;
-    text-align: center;
-}
-
-th {
-    background: #1565c0;
-    color: white;
-}
-
-.present {
-    background: #2e7d32;
-}
-
-.absent {
-    background: #d32f2f;
-}
-
-.late {
-    background: #ef6c00;
-}
-
-.message {
-    text-align: center;
-    font-weight: bold;
-    margin-top: 15px;
-}
-
-.back {
-    display: block;
-    text-align: center;
-    margin: 25px;
-    color: #1565c0;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حضور الطلاب - مدارس ورياض التسامح الخاصة</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f8; text-align: center; opacity: 0; transition: opacity 0.35s ease; }
+        body.page-ready { opacity: 1; }
+        header { background: #1565c0; color: #fff; padding: 20px 15px; }
+        header h1 { margin: 0; font-size: 22px; }
+        main { padding: 20px 15px; }
+        .box { background: #fff; max-width: 720px; margin: 0 auto 20px; padding: 20px; border-radius: 15px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        select, input { width: 92%; padding: 12px; margin: 7px 0; border: 1px solid #ddd; border-radius: 9px; font-size: 15px; }
+        button { width: 96%; padding: 12px; margin-top: 10px; border: none; border-radius: 9px; background: #1565c0; color: #fff; font-size: 16px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+        th, td { padding: 9px 5px; border-bottom: 1px solid #ddd; font-size: 14px; }
+        th { background: #1565c0; color: #fff; }
+        .back { display: inline-block; margin: 18px; color: #1565c0; text-decoration: none; }
+    </style>
 </head>
-
 <body>
-
 <header>
-
-<h1>🏫 مدرسة التسامح الخاصة</h1>
-
-<p>📅 الحضور والغياب</p>
-
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" class="tasamuh-logo">
+    <h1>مدارس ورياض التسامح الخاصة</h1>
+    <p>✅ متابعة الحضور والغياب</p>
 </header>
-
-
 <main>
-
-<div class="box">
-
-<h2>📋 تسجيل حضور الطلاب</h2>
-
-<label>اختر التاريخ:</label>
-
-<input
-type="date"
-id="attendanceDate"
->
-
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>الطالب</th>
-
-<th>الرقم</th>
-
-<th>الحالة</th>
-
-</tr>
-
-</thead>
-
-<tbody id="studentsList"></tbody>
-
-</table>
-
-<button
-onclick="saveAttendance()"
-style="margin-top:20px;">
-
-💾 حفظ الحضور
-
-</button>
-
-<p
-id="message"
-class="message">
-</p>
-
-</div>
-
-
-<a
-href="teacher-dashboard.html"
-class="back">
-
-⬅ العودة إلى لوحة المعلم
-
-</a>
-
+    <div class="box">
+        <h2>تسجيل حضور طالب</h2>
+        <select id="studentSelect"><option value="">جاري التحميل...</option></select>
+        <input type="date" id="attDate">
+        <select id="attStatus">
+            <option value="حاضر">حاضر</option>
+            <option value="غائب">غائب</option>
+            <option value="متأخر">متأخر</option>
+        </select>
+        <button id="saveAttBtn">💾 حفظ السجل</button>
+        <p id="msg"></p>
+    </div>
+    <div class="box">
+        <h2>سجل الحضور</h2>
+        <table>
+            <thead><tr><th>الطالب</th><th>التاريخ</th><th>الحالة</th></tr></thead>
+            <tbody id="attList"><tr><td colspan="3">جاري التحميل...</td></tr></tbody>
+        </table>
+    </div>
+    <a href="teacher-dashboard.html" class="back">⬅ العودة إلى لوحة المعلم</a>
 </main>
-
-
-<script>
-
-/* تاريخ اليوم */
-
-document.getElementById(
-"attendanceDate"
-).value =
-new Date().toISOString().split("T")[0];
-
-
-/* الحصول على الطلاب */
-
-function getStudents() {
-
-return JSON.parse(
-localStorage.getItem(
-"schoolStudents"
-) || "[]"
-);
-
-}
-
-
-/* عرض الطلاب */
-
-function displayStudents() {
-
-let students = getStudents();
-
-let list =
-document.getElementById(
-"studentsList"
-);
-
-list.innerHTML = "";
-
-
-if (students.length === 0) {
-
-list.innerHTML = `
-<tr>
-<td colspan="3">
-📭 لا يوجد طلاب حتى الآن.
-</td>
-</tr>
-`;
-
-return;
-
-}
-
-
-students.forEach(function(student) {
-
-let row =
-document.createElement("tr");
-
-row.innerHTML = `
-
-<td>${student.name}</td>
-
-<td>${student.id}</td>
-
-<td>
-
-<select
-id="status-${student.id}">
-
-<option value="حاضر">
-✅ حاضر
-</option>
-
-<option value="غائب">
-❌ غائب
-</option>
-
-<option value="متأخر">
-⏰ متأخر
-</option>
-
-</select>
-
-</td>
-
-`;
-
-list.appendChild(row);
-
-});
-
-}
-
-
-/* حفظ الحضور */
-
-function saveAttendance() {
-
-let date =
-document.getElementById(
-"attendanceDate"
-).value;
-
-if (!date) {
-
-document.getElementById(
-"message"
-).innerText =
-"⚠️ اختر التاريخ أولًا.";
-
-return;
-
-}
-
-
-let students = getStudents();
-
-
-let attendance =
-JSON.parse(
-localStorage.getItem(
-"schoolAttendance"
-) || "[]"
-);
-
-
-students.forEach(function(student) {
-
-let status =
-document.getElementById(
-"status-" + student.id
-).value;
-
-
-/* حذف التسجيل القديم لنفس الطالب والتاريخ */
-
-attendance =
-attendance.filter(function(item) {
-
-return !(
-item.studentId === student.id &&
-item.date === date
-);
-
-});
-
-
-/* إضافة التسجيل الجديد */
-
-attendance.push({
-
-studentId: student.id,
-
-studentName: student.name,
-
-date: date,
-
-status: status
-
-});
-
-});
-
-
-localStorage.setItem(
-"schoolAttendance",
-JSON.stringify(attendance)
-);
-
-
-document.getElementById(
-"message"
-).innerText =
-"✅ تم حفظ الحضور والغياب بنجاح.";
-
-}
-
-
-displayStudents();
-
+<script type="module">
+    import { db } from "./firebase-config.js";
+    import { collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    if (localStorage.getItem("teacherLoggedIn") !== "true") {
+        window.location.replace("teacher-login.html");
+    }
+
+    const teacherId = localStorage.getItem("currentTeacherId");
+    const teacherData = JSON.parse(localStorage.getItem("currentTeacherData") || "null");
+    let studentsCache = [];
+
+    document.getElementById("attDate").valueAsDate = new Date();
+
+    async function loadStudents() {
+        const sel = document.getElementById("studentSelect");
+        sel.innerHTML = '<option value="">اختر الطالب</option>';
+        const snap = teacherData
+            ? await getDocs(query(collection(db, "students"), where("stage", "==", teacherData.stage), where("grade", "==", teacherData.grade)))
+            : await getDocs(collection(db, "students"));
+        studentsCache = snap.docs.map(d => d.data());
+        studentsCache.forEach(s => {
+            const opt = document.createElement("option");
+            opt.value = s.id;
+            opt.textContent = `${s.name} - ${s.id}`;
+            sel.appendChild(opt);
+        });
+    }
+
+    async function loadAttendance() {
+        const list = document.getElementById("attList");
+        const snap = await getDocs(query(collection(db, "attendance"), where("teacherId", "==", teacherId)));
+        if (snap.empty) {
+            list.innerHTML = '<tr><td colspan="3">لا توجد سجلات بعد</td></tr>';
+            return;
+        }
+        list.innerHTML = "";
+        snap.docs.forEach(d => {
+            const a = d.data();
+            const tr = document.createElement("tr");
+            tr.innerHTML = `<td>${a.studentName}</td><td>${a.date}</td><td>${a.status}</td>`;
+            list.appendChild(tr);
+        });
+    }
+
+    document.getElementById("saveAttBtn").addEventListener("click", async () => {
+        const studentId = document.getElementById("studentSelect").value;
+        const date = document.getElementById("attDate").value;
+        const status = document.getElementById("attStatus").value;
+        const msg = document.getElementById("msg");
+        if (!studentId || !date) {
+            msg.innerText = "⚠️ اختر الطالب والتاريخ.";
+            return;
+        }
+        const student = studentsCache.find(s => s.id === studentId);
+        await addDoc(collection(db, "attendance"), {
+            studentId,
+            studentName: student ? student.name : studentId,
+            date,
+            status,
+            teacherId
+        });
+        msg.innerText = "✅ تم حفظ الحضور في السحابة.";
+        loadAttendance();
+    });
+
+    loadStudents();
+    loadAttendance();
 </script>
-
+<script src="./school-branding.js"></script>
 </body>
-
 </html>
