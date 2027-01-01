@@ -10,7 +10,7 @@ const firebaseConfig = {
   projectId: "altasamuh-school",
   storageBucket: "altasamuh-school.firebasestorage.app",
   messagingSenderId: "432483957145",
-  appId: "1:432483957145:web:1d76cb1dd06d24c25dfb08"
+  appId: "1:432483957145:web:5cdf5c7d33f85d9a5dfb08"
 };
 
 // Initialize Firebase
