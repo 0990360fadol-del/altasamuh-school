@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>لوحة الإدارة - مدرسة التسامح</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            text-align: center;
+        }
+
+        header {
+            background: #1565c0;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            padding: 25px 15px;
+        }
+
+        .welcome {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 700px;
+            margin: 25px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px 10px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #222;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .card span {
+            font-size: 38px;
+        }
+
+        .card h3 {
+            color: #1565c0;
+        }
+
+        .logout {
+            margin-top: 20px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 10px;
+            background: #d32f2f;
+            color: white;
+            font-size: 16px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header>
+
+    <h1>🏫 مدرسة التسامح الخاصة</h1>
+
+    <p>لوحة إدارة المدرسة</p>
+
+</header>
+
+
+<main>
+
+    <div class="welcome">
+
+        <h2>👨‍💼 لوحة الإدارة</h2>
+
+        <p>إدارة الطلاب والمعلمين والمواد والدرجات</p>
+
+    </div>
+
+
+    <div class="dashboard">
+
+        <a href="admin-students.html" class="card">
+
+            <span>👨‍🎓</span>
+
+            <h3>الطلاب</h3>
+
+            <p>إدارة الطلاب</p>
+
+        </a>
+
+
+        <a href="admin-teachers.html" class="card">
+
+    <span>👨‍🏫</span>
+
+    <h3>المعلمون</h3>
+
+    <p>إدارة المعلمين</p>
+
+</a>
+
+
+        <a href="#" class="card">
+
+            <span>🏫</span>
+
+            <h3>الصفوف</h3>
+
+            <p>إدارة الصفوف</p>
+
+        </a>
+
+
+        <a href="#" class="card">
+
+            <span>📚</span>
+
+            <h3>المواد</h3>
+
+            <p>إدارة المواد</p>
+
+        </a>
+
+
+        <a href="#" class="card">
+
+            <span>📊</span>
+
+            <h3>الدرجات</h3>
+
+            <p>إدارة الدرجات</p>
+
+        </a>
+
+
+        <a href="#" class="card">
+
+            <span>📝</span>
+
+            <h3>الاختبارات</h3>
+
+            <p>إدارة الاختبارات</p>
+
+        </a>
+
+    </div>
+
+
+    <button class="logout" onclick="logoutAdmin()">
+
+        🚪 تسجيل الخروج
+
+    </button>
+
+</main>
+
+
+<script>
+
+/* التحقق من تسجيل الدخول */
+
+let adminLoggedIn =
+    localStorage.getItem("adminLoggedIn");
+
+
+if (adminLoggedIn !== "true") {
+
+    window.location.replace(
+        "admin-login.html"
+    );
+
+}
+
+
+/* تسجيل الخروج */
+
+function logoutAdmin() {
+
+    localStorage.removeItem(
+        "adminLoggedIn"
+    );
+
+    window.location.replace(
+        "admin-login.html"
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

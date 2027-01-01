@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>الجدول الدراسي - مدرسة التسامح</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+header {
+    background: #1565c0;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+main {
+    padding: 20px 15px;
+}
+
+.box {
+    background: white;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.info {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 12px 5px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #1565c0;
+    color: white;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin: 25px;
+    color: #1565c0;
+    text-decoration: none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🏫 مدرسة التسامح الخاصة</h1>
+
+<p>📚 الجدول الدراسي</p>
+
+</header>
+
+<main>
+
+<div class="box">
+
+<div class="info">
+
+<h2 id="studentName">
+الطالب
+</h2>
+
+<p>
+🏫 المرحلة:
+<strong id="stage">...</strong>
+</p>
+
+<p>
+📖 الصف:
+<strong id="grade">...</strong>
+</p>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>اليوم</th>
+<th>الحصة</th>
+<th>المادة</th>
+<th>المعلم</th>
+
+</tr>
+
+</thead>
+
+<tbody id="scheduleList"></tbody>
+
+</table>
+
+</div>
+
+<a
+href="student-dashboard.html"
+class="back">
+
+⬅ العودة إلى لوحة الطالب
+
+</a>
+
+</main>
+
+<script>
+
+/* التأكد من دخول الطالب */
+
+let studentId =
+localStorage.getItem("studentId");
+
+if (!studentId) {
+
+window.location.replace("student-login.html");
+
+}
+
+
+/* الحصول على بيانات الطلاب */
+
+let students =
+JSON.parse(
+localStorage.getItem("schoolStudents") || "[]"
+);
+
+
+/* البحث عن الطالب */
+
+let student =
+students.find(function(item) {
+
+return item.id === studentId;
+
+});
+
+
+if (!student) {
+
+document.getElementById("studentName").innerText =
+"❌ لم يتم العثور على الطالب";
+
+} else {
+
+document.getElementById("studentName").innerText =
+"👨‍🎓 " + student.name;
+
+document.getElementById("stage").innerText =
+student.stage;
+
+document.getElementById("grade").innerText =
+student.grade;
+
+}
+
+
+/* الحصول على الجدول */
+
+let schedule =
+JSON.parse(
+localStorage.getItem("schoolSchedule") || "[]"
+);
+
+
+/* جدول صف الطالب فقط */
+
+let studentSchedule =
+schedule.filter(function(item) {
+
+return item.stage === student.stage &&
+       item.grade === student.grade;
+
+});
+
+
+let list =
+document.getElementById("scheduleList");
+
+
+if (studentSchedule.length === 0) {
+
+list.innerHTML = `
+
+<tr>
+
+<td colspan="4"
+class="empty">
+
+📭 لا يوجد جدول دراسي لهذا الصف حتى الآن.
+
+</td>
+
+</tr>
+
+`;
+
+} else {
+
+studentSchedule.forEach(function(item) {
+
+let row =
+document.createElement("tr");
+
+row.innerHTML = `
+
+<td>${item.day}</td>
+
+<td>${item.period}</td>
+
+<td>${item.subject}</td>
+
+<td>${item.teacher}</td>
+
+`;
+
+list.appendChild(row);
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

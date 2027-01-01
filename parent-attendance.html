@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>حضور الطالب - مدرسة التسامح</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+header {
+    background: #1565c0;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+main {
+    padding: 20px 15px;
+}
+
+.box {
+    background: white;
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.info {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.stat {
+    background: #f4f6f8;
+    padding: 15px 5px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 11px 5px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #1565c0;
+    color: white;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin: 25px;
+    color: #1565c0;
+    text-decoration: none;
+}
+
+.empty {
+    text-align: center;
+    padding: 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🏫 مدرسة التسامح الخاصة</h1>
+
+<p>📅 حضور وغياب الطالب</p>
+
+</header>
+
+
+<main>
+
+<div class="box">
+
+<div class="info">
+
+<h2 id="studentName">
+جاري تحميل بيانات الطالب...
+</h2>
+
+<p>
+🆔 الرقم الدراسي:
+<strong id="studentId">...</strong>
+</p>
+
+</div>
+
+
+<div class="stats">
+
+<div class="stat">
+
+<strong id="present">0</strong>
+
+<span>✅ حاضر</span>
+
+</div>
+
+
+<div class="stat">
+
+<strong id="absent">0</strong>
+
+<span>❌ غائب</span>
+
+</div>
+
+
+<div class="stat">
+
+<strong id="late">0</strong>
+
+<span>⏰ متأخر</span>
+
+</div>
+
+</div>
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>التاريخ</th>
+
+<th>الحالة</th>
+
+</tr>
+
+</thead>
+
+<tbody id="attendanceList">
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<a
+href="parent-dashboard.html"
+class="back">
+
+⬅ العودة إلى لوحة ولي الأمر
+
+</a>
+
+</main>
+
+
+<script>
+
+/* التأكد من تسجيل دخول ولي الأمر */
+
+let loggedIn =
+localStorage.getItem(
+"parentLoggedIn"
+);
+
+
+if (loggedIn !== "true") {
+
+window.location.replace(
+"parent-login.html"
+);
+
+}
+
+
+/* الحصول على رقم الطالب */
+
+let studentId =
+localStorage.getItem(
+"parentStudentId"
+);
+
+
+/* الحصول على بيانات الطلاب */
+
+let students =
+JSON.parse(
+localStorage.getItem(
+"schoolStudents"
+) || "[]"
+);
+
+
+let student =
+students.find(function(item) {
+
+return item.id === studentId;
+
+});
+
+
+if (!student) {
+
+document.getElementById(
+"studentName"
+).innerText =
+"❌ لم يتم العثور على الطالب";
+
+} else {
+
+document.getElementById(
+"studentName"
+).innerText =
+"👨‍🎓 " + student.name;
+
+document.getElementById(
+"studentId"
+).innerText =
+student.id;
+
+}
+
+
+/* الحصول على الحضور */
+
+let attendance =
+JSON.parse(
+localStorage.getItem(
+"schoolAttendance"
+) || "[]"
+);
+
+
+/* حضور الطالب فقط */
+
+let studentAttendance =
+attendance.filter(function(item) {
+
+return item.studentId === studentId;
+
+});
+
+
+let present = 0;
+let absent = 0;
+let late = 0;
+
+
+/* حساب الإحصائيات */
+
+studentAttendance.forEach(function(item) {
+
+if (item.status === "حاضر") {
+
+present++;
+
+}
+
+if (item.status === "غائب") {
+
+absent++;
+
+}
+
+if (item.status === "متأخر") {
+
+late++;
+
+}
+
+});
+
+
+document.getElementById(
+"present"
+).innerText = present;
+
+document.getElementById(
+"absent"
+).innerText = absent;
+
+document.getElementById(
+"late"
+).innerText = late;
+
+
+/* عرض السجل */
+
+let list =
+document.getElementById(
+"attendanceList"
+);
+
+
+if (studentAttendance.length === 0) {
+
+list.innerHTML = `
+
+<tr>
+
+<td colspan="2"
+class="empty">
+
+📭 لا توجد سجلات حضور حتى الآن.
+
+</td>
+
+</tr>
+
+`;
+
+} else {
+
+
+studentAttendance
+.sort(function(a,b) {
+
+return b.date.localeCompare(a.date);
+
+});
+
+
+studentAttendance.forEach(function(item) {
+
+let row =
+document.createElement("tr");
+
+
+let statusText = "";
+
+
+if (item.status === "حاضر") {
+
+statusText = "✅ حاضر";
+
+}
+
+else if (item.status === "غائب") {
+
+statusText = "❌ غائب";
+
+}
+
+else if (item.status === "متأخر") {
+
+statusText = "⏰ متأخر";
+
+}
+
+
+row.innerHTML = `
+
+<td>${item.date}</td>
+
+<td>${statusText}</td>
+
+`;
+
+
+list.appendChild(row);
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

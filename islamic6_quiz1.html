@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>اختبار التربية الإسلامية</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            line-height: 1.8;
+        }
+
+        header {
+            background: #1565c0;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        main {
+            padding: 20px 15px;
+        }
+
+        .quiz {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .question {
+            background: white;
+            margin-bottom: 18px;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        label {
+            display: block;
+            background: #f1f3f4;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #1565c0;
+            color: white;
+            font-size: 18px;
+        }
+
+        #result {
+            display: none;
+            background: white;
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin: 25px;
+            color: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏫 مدرسة التسامح الخاصة</h1>
+    <p>الصف السادس | التربية الإسلامية</p>
+</header>
+
+<main>
+
+<div class="quiz">
+
+    <h2>📝 اختبار التربية الإسلامية</h2>
+
+    <p>اختر الإجابة الصحيحة:</p>
+
+    <div class="question">
+
+        <h3>السؤال الأول</h3>
+
+        <p>كم عدد الصلوات المفروضة؟</p>
+
+        <label>
+            <input type="radio" name="q1" value="0">
+            ثلاث صلوات
+        </label>
+
+        <label>
+            <input type="radio" name="q1" value="1">
+            خمس صلوات
+        </label>
+
+        <label>
+            <input type="radio" name="q1" value="0">
+            سبع صلوات
+        </label>
+
+    </div>
+
+
+    <div class="question">
+
+        <h3>السؤال الثاني</h3>
+
+        <p>كم عدد أركان الإسلام؟</p>
+
+        <label>
+            <input type="radio" name="q2" value="0">
+            ثلاثة
+        </label>
+
+        <label>
+            <input type="radio" name="q2" value="1">
+            خمسة
+        </label>
+
+        <label>
+            <input type="radio" name="q2" value="0">
+            سبعة
+        </label>
+
+    </div>
+
+
+    <div class="question">
+
+        <h3>السؤال الثالث</h3>
+
+        <p>ما أول أركان الإسلام؟</p>
+
+        <label>
+            <input type="radio" name="q3" value="1">
+            الشهادتان
+        </label>
+
+        <label>
+            <input type="radio" name="q3" value="0">
+            الصلاة
+        </label>
+
+        <label>
+            <input type="radio" name="q3" value="0">
+            الزكاة
+        </label>
+
+    </div>
+
+
+    <button type="button" onclick="checkQuiz()">
+        ✅ تصحيح الاختبار
+    </button>
+
+
+    <div id="result">
+
+        <h2>📊 نتيجتك</h2>
+
+        <p id="score"></p>
+
+        <p id="percentage"></p>
+
+        <p id="message"></p>
+
+    </div>
+
+</div>
+
+
+<a href="islamic6.html" class="back">
+    ⬅ العودة إلى التربية الإسلامية
+</a>
+
+</main>
+
+
+<script>
+
+function checkQuiz() {
+
+    let score = 0;
+    let total = 3;
+
+    for (let i = 1; i <= total; i++) {
+
+        let answer = document.querySelector(
+            'input[name="q' + i + '"]:checked'
+        );
+
+        if (answer && answer.value === "1") {
+            score++;
+        }
+    }
+
+    let percentage = Math.round((score / total) * 100);
+
+    let studentName = localStorage.getItem("studentName");
+
+    if (!studentName) {
+        studentName = "طالب";
+    }
+
+    let result = {
+        student: studentName,
+        subject: "التربية الإسلامية",
+        quiz: "اختبار الدرس الأول",
+        score: score,
+        total: total,
+        percentage: percentage
+    };
+
+    localStorage.setItem(
+        "islamic6_quiz1_result",
+        JSON.stringify(result)
+    );
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").innerHTML =
+        "درجتك: <strong>" + score + " / " + total + "</strong>";
+
+    document.getElementById("percentage").innerHTML =
+        "النسبة: <strong>" + percentage + "%</strong>";
+
+
+    if (percentage >= 80) {
+
+        document.getElementById("message").innerHTML =
+            "🎉 ممتاز! أحسنت.";
+
+    } else if (percentage >= 50) {
+
+        document.getElementById("message").innerHTML =
+            "👍 جيد، واصل المراجعة.";
+
+    } else {
+
+        document.getElementById("message").innerHTML =
+            "📚 تحتاج إلى مزيد من المراجعة.";
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
