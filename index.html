@@ -10,29 +10,134 @@
     <title>مدرسة التسامح الخاصة | المنصة الإلكترونية</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
-        html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1e293b; text-align: center; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            color: #1e293b;
+            text-align: center;
+        }
         body.modal-open { overflow: hidden; }
-        header { width: 100%; color: #fff; padding: 26px 16px 38px; }
-        header img { width: 82px; height: 82px; object-fit: contain; background: #fff; border-radius: 18px; padding: 6px; margin-bottom: 10px; border: 1.5px solid #cbd5e1; }
-        header h1 { margin: 0 0 6px; font-size: clamp(20px, 3.8vw, 26px); }
-        header p { margin: 0; font-size: 14.5px; opacity: 0.92; }
-        main { width: 100%; max-width: 940px; margin: -20px auto 0; padding: 0 14px 38px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-        .active-session-box { display: none; background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 12px 14px; text-align: right; }
+        header {
+            width: 100%;
+            color: #fff;
+            padding: 28px 16px 40px;
+        }
+        header img {
+            width: 84px;
+            height: 84px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 18px;
+            padding: 6px;
+            margin-bottom: 10px;
+            border: 1.5px solid #cbd5e1;
+        }
+        header h1 { margin: 0 0 6px; font-size: clamp(20px, 3.8vw, 27px); }
+        header p { margin: 0; font-size: 14.5px; opacity: 0.93; }
+        main {
+            width: 100%;
+            max-width: 980px;
+            margin: -22px auto 0;
+            padding: 0 14px 40px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+        }
+        .active-session-box {
+            display: none;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px 14px;
+            text-align: right;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
         .active-session-box.show { display: grid; gap: 10px; }
         .active-session-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
-        .hero-card { background: #fff; border-radius: 18px; padding: 22px 18px; border: 1px solid #cbd5e1; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
-        .hero-card h2 { margin: 0 0 6px; font-size: 20px; }
-        .hero-card p { margin: 0 0 14px; color: #475569; font-size: 14px; }
+        .hero-card, .info-panel {
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px 18px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07);
+            text-align: right;
+        }
+        .hero-card { text-align: center; }
+        .hero-card h2 { margin: 0 0 8px; font-size: clamp(18px, 3vw, 22px); }
+        .hero-card p { margin: 0 auto 14px; max-width: 720px; color: #475569; font-size: 14.5px; line-height: 1.65; }
         .action-bar, .guest-auth-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-        .section-title { text-align: right; margin: 8px 4px 0; font-size: 17px; font-weight: 800; }
+        .section-title { text-align: right; margin: 6px 4px 0; font-size: 17.5px; font-weight: 800; color: #1e293b; }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .pillar-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px 16px;
+            border: 1px solid #cbd5e1;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .pillar-card:nth-child(1) { border-top: 4px solid #1e3a5f; }
+        .pillar-card:nth-child(2) { border-top: 4px solid #7c9a5e; }
+        .pillar-card:nth-child(3) { border-top: 4px solid #b56584; }
+        .pillar-card h3 { margin: 0 0 6px; font-size: 16px; }
+        .pillar-card p { margin: 0; font-size: 13.5px; color: #475569; line-height: 1.6; }
         .login-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-        .login-card { background: #fff; padding: 20px 14px; border-radius: 16px; text-decoration: none; color: #1e293b; border: 1px solid #cbd5e1; }
+        .login-card {
+            background: #fff;
+            padding: 20px 14px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
         .card-primary { border-top: 4px solid #b56584; }
         .card-middle { border-top: 4px solid #7c9a5e; }
         .card-admin { border-top: 4px solid #1e3a5f; }
-        .icon { font-size: 34px; line-height: 1.25; }
-        .visitor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-        .visitor-card { background: #fff; border-radius: 16px; padding: 18px 14px; text-align: right; border: 1px solid #cbd5e1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        .icon { font-size: 32px; line-height: 1.25; }
+        .info-panel { display: none; }
+        .info-panel.open { display: block; }
+        .info-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .info-panel-head h3 { margin: 0; font-size: 17px; }
+        .conduct-list {
+            margin: 0;
+            padding-right: 20px;
+            display: grid;
+            gap: 8px;
+            font-size: 14px;
+            line-height: 1.65;
+            color: #334155;
+        }
+        .conduct-list strong { color: #1e293b; }
+        .draft-note {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            font-size: 13px;
+            color: #475569;
+        }
         .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 99999; }
         .modal-backdrop.open { display: flex; }
         .modal-box { width: 100%; max-width: 450px; max-height: 92dvh; overflow-y: auto; background: #fff; border-radius: 18px; padding: 20px 18px; text-align: right; border: 1px solid #cbd5e1; }
@@ -47,14 +152,14 @@
         .submit-btn { width: 100%; padding: 12px; border: 1px solid #1e3a5f; border-radius: 11px; background: #1e3a5f; color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
         .status-msg { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; }
         footer { background: #1e293b; color: #e2e8f0; padding: 18px 14px; font-size: 13px; border-top: 3px solid #7c9a5e; }
-        @media (max-width: 720px) { .login-container, .visitor-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 760px) { .pillars-grid, .login-container { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body data-stage="all">
 <header>
     <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
     <h1>مدارس ورياض التسامح الخاصة</h1>
-    <p>تغيير مفاهيم وإنارة عقول وفن وابتكار</p>
+    <p>وزارة التعليم والتربية الوطنية — محلية شرق النيل | تغيير مفاهيم وإنارة عقول وفن وابتكار</p>
 </header>
 
 <main>
@@ -67,36 +172,79 @@
     </section>
 
     <section class="hero-card">
-        <h2>مرحبًا بكم في المنصة الإلكترونية</h2>
-        <p>هوية موحدة للابتدائي والمتوسط مع عرض هادئ ومناسب للطباعة</p>
+        <h2>رسالتنا التعليمية</h2>
+        <p>
+            تُعنى مدارس ورياض التسامح الخاصة (بنين &amp; بنات) بتقديم تعليم نوعي متوازن يجمع بين التأسيس الأكاديمي المتين،
+            والتربية القيمية، والانضباط السلوكي، في بيئة آمنة ومحفزة للإبداع والتفكير المسؤول.
+        </p>
         <div class="action-bar">
             <div id="guestAuthActions" class="guest-auth-actions">
                 <button type="button" class="btn btn-primary" onclick="openAccountModal('login')">تسجيل الدخول</button>
                 <button type="button" class="btn btn-ok" onclick="openAccountModal('register')">حساب جديد</button>
                 <button type="button" class="btn" onclick="openAccountModal('reset')">استعادة كلمة المرور</button>
             </div>
-            <a href="student-dashboard.html?stage=primary" class="btn btn-pink">بوابة المرحلة الابتدائية</a>
-            <a href="student-dashboard.html?stage=middle" class="btn btn-lime">بوابة المرحلة المتوسطة</a>
         </div>
     </section>
 
-    <div class="section-title">بوابات الدخول</div>
-    <section class="login-container">
-        <a href="admin-login.html" class="login-card card-admin"><div class="icon">👨‍💼</div><h3>الإدارة</h3><p>إدارة الطلاب والمعلمين والجداول والنتائج</p></a>
-        <a href="teacher-login.html" class="login-card card-middle"><div class="icon">👨‍🏫</div><h3>المعلم</h3><p>رصد الدرجات والحضور والاختبارات</p></a>
-        <a href="student-login.html" class="login-card card-primary"><div class="icon">👨‍🎓</div><h3>الطالب</h3><p>متابعة النتائج والبيانات المعتمدة حسب المرحلة</p></a>
-        <a href="parent-dashboard.html" class="login-card card-admin"><div class="icon">👨‍👩‍👧</div><h3>ولي الأمر</h3><p>متابعة الأبناء والنتائج والمواظبة</p></a>
+    <div class="section-title">التعريف بالمدرسة وضوابطها</div>
+    <section class="pillars-grid">
+        <div class="pillar-card">
+            <div>
+                <h3>ضوابط القبول والتسجيل</h3>
+                <p>إجراءات واضحة للالتحاق بالرياض والمرحلتين الابتدائية والمتوسطة وفق الطاقة الاستيعابية.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="openInfoPanel('admission')">عرض ضوابط القبول</button>
+        </div>
+        <div class="pillar-card">
+            <div>
+                <h3>مميزات مدرسة التسامح</h3>
+                <p>متابعة تربوية فردية، كادر تعليمي مؤهل، وتكامل بين الأسرة والمدرسة.</p>
+            </div>
+            <button type="button" class="btn btn-lime" onclick="openInfoPanel('features')">عرض المميزات</button>
+        </div>
+        <div class="pillar-card">
+            <div>
+                <h3>الضوابط التربوية والسلوكية</h3>
+                <p>منظومة قيم وسلوك تعزز الانضباط والاحترام والمواظبة والسلوك الرقمي المسؤول.</p>
+            </div>
+            <button type="button" class="btn btn-pink" onclick="openInfoPanel('conduct')">عرض الضوابط التربوية</button>
+        </div>
     </section>
 
-    <div class="section-title">الخدمات الأكاديمية والاعتمادات</div>
-    <section class="visitor-grid">
-        <div class="visitor-card"><div><h3>الصفوف والمواد</h3><p>إدارة الصفوف والمواد والاختبارات واعتماد النتائج.</p></div><a href="admin-classes-exams.html" class="btn btn-academic">الإدارة الأكاديمية ←</a></div>
-        <div class="visitor-card"><div><h3>نتائج المعلم</h3><p>حساب النتيجة والترتيب التلقائي والإرسال للمدير.</p></div><a href="teacher-results.html" class="btn btn-lime">نافذة النتائج ←</a></div>
-        <div class="visitor-card"><div><h3>اعتماد الحسابات</h3><p>مراجعة وقبول أو رفض طلبات المعلمين والطلاب.</p></div><a href="admin-approvals.html" class="btn btn-pink">الاعتمادات ←</a></div>
+    <section id="infoPanel" class="info-panel" aria-live="polite">
+        <div class="info-panel-head">
+            <h3 id="infoPanelTitle">الضوابط التربوية والسلوكية</h3>
+            <button type="button" class="close-btn" onclick="closeInfoPanel()">✕</button>
+        </div>
+        <div id="infoPanelBody"></div>
+    </section>
+
+    <div class="section-title">بوابات الدخول إلى النظام</div>
+    <section class="login-container">
+        <a href="admin-login.html" class="login-card card-admin">
+            <div class="icon">👨‍💼</div>
+            <h3>بوابة الإدارة</h3>
+            <p>دخول الكادر الإداري المعتمد</p>
+        </a>
+        <a href="teacher-login.html" class="login-card card-middle">
+            <div class="icon">👨‍🏫</div>
+            <h3>بوابة المعلم</h3>
+            <p>دخول الهيئة التعليمية المعتمدة</p>
+        </a>
+        <a href="student-login.html" class="login-card card-primary">
+            <div class="icon">👨‍🎓</div>
+            <h3>بوابة الطالب</h3>
+            <p>دخول الطلاب لمتابعة بياناتهم المعتمدة</p>
+        </a>
+        <a href="parent-dashboard.html" class="login-card card-admin">
+            <div class="icon">👨‍👩‍👧</div>
+            <h3>بوابة ولي الأمر</h3>
+            <p>متابعة شؤون الأبناء والتواصل مع المدرسة</p>
+        </a>
     </section>
 </main>
 
-<footer>© 2027 مدارس ورياض التسامح الخاصة — جميع الحقوق محفوظة</footer>
+<footer>© 2027 مدارس ورياض التسامح الخاصة — اعتماد الأستاذ إبراهيم</footer>
 
 <div id="accountModal" class="modal-backdrop">
     <div class="modal-box">
@@ -128,6 +276,63 @@
     </div>
 </div>
 
+<script>
+    const INFO_SECTIONS = {
+        admission: {
+            title: "ضوابط القبول والتسجيل",
+            html: `
+                <ol class="conduct-list">
+                    <li><strong>تقديم الطلب:</strong> استيفاء استمارة التسجيل وتحديد المرحلة الدراسية المطلوبة.</li>
+                    <li><strong>المستندات والبيانات:</strong> إرفاق البيانات الأساسية للطالب وولي الأمر ومطابقتها مع إدارة المدرسة.</li>
+                    <li><strong>المقابلة والتقييم:</strong> مراعاة المستوى التمهيدي والسن المعتمد لكل صف دراسي.</li>
+                    <li><strong>الاعتماد النهائي:</strong> يُعد القبول نهائياً بعد مراجعة الإدارة واستكمال الإجراءات المعتمدة.</li>
+                </ol>
+                <div class="draft-note">قسم قابل للتوسع: يمكن للإدارة تحديث الشروط أو المواعيد السنوية لاحقاً دون تعديل هيكل الصفحة.</div>
+            `
+        },
+        features: {
+            title: "مميزات مدرسة التسامح الخاصة",
+            html: `
+                <ul class="conduct-list">
+                    <li><strong>بيئة تعليمية متوازنة:</strong> عناية أكاديمية وتربوية تناسب مرحلتي التعليم الأساسي والمتوسط.</li>
+                    <li><strong>إشراف ومتابعة دقيقة:</strong> متابعة مستمرة لمستوى التحصيل والانضباط بإشراف الإدارة.</li>
+                    <li><strong>تواصل مؤسسي واضح:</strong> قنوات منظمة لمتابعة أولياء الأمور واعتماد التقارير الرسمية.</li>
+                    <li><strong>أنشطة وبناء شخصية:</strong> تشجيع القراءة والخطابة والإبداع الطلابي المنضبط.</li>
+                </ul>
+                <div class="draft-note">قسم قابل للتوسع: جاهز لإضافة البرامج النوعية والإنجازات المدرسية لاحقاً.</div>
+            `
+        },
+        conduct: {
+            title: "الضوابط التربوية والسلوكية",
+            html: `
+                <ul class="conduct-list">
+                    <li><strong>الانضباط المدرسي:</strong> الالتزام بالتعليمات والأنظمة المدرسية داخل الفصول والساحات.</li>
+                    <li><strong>احترام المعلمين والزملاء:</strong> إظهار التقدير واللباقة في الحديث والتعامل اليومي.</li>
+                    <li><strong>المحافظة على الممتلكات المدرسية:</strong> صون الأثاث والكتب والأجهزة والمرافق المشتركة.</li>
+                    <li><strong>الالتزام بالزي المدرسي:</strong> ارتداء الزي المعتمد بمظهر لائق ونظيف يومياً.</li>
+                    <li><strong>المواظبة والحضور:</strong> الالتزام بالحضور المبكر وتقديم الأعذار الرسمية عند الغياب.</li>
+                    <li><strong>السلوك الرقمي المسؤول:</strong> الاستخدام الآمن والأخلاقي للمنصات والوسائط الرقمية وصون الخصوصية.</li>
+                    <li><strong>تعزيز القيم الإسلامية والأخلاقية:</strong> ترسيخ الصدق والأمانة والتعاون والتسامح.</li>
+                </ul>
+            `
+        }
+    };
+
+    function openInfoPanel(key) {
+        const item = INFO_SECTIONS[key];
+        if (!item) return;
+        const panel = document.getElementById("infoPanel");
+        document.getElementById("infoPanelTitle").textContent = item.title;
+        document.getElementById("infoPanelBody").innerHTML = item.html;
+        panel.classList.add("open");
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeInfoPanel() {
+        document.getElementById("infoPanel")?.classList.remove("open");
+    }
+</script>
+
 <script src="./session-status.js"></script>
 <script src="./home-modal.js"></script>
 <script type="module" src="./auth-portal.js"></script>
@@ -136,3 +341,4 @@
 <script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
+ 
