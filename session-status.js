@@ -1,5 +1,12 @@
 (function () {
-    const SESSION_KEYS = ["adminSession", "teacherSession", "studentInfo", "parentSession", "tasamuhUser"];
+    const ACTIVE_KEY = "tasamuhActiveSession";
+    const ROLE_KEY_MAP = {
+        admin: "adminSession",
+        teacher: "teacherSession",
+        parent: "parentSession",
+        student: "studentInfo"
+    };
+    const FALLBACK_KEYS = ["tasamuhActiveSession", "adminSession", "teacherSession", "parentSession", "studentInfo", "tasamuhUser"];
 
     function getTimeGreeting() {
         const hour = new Date().getHours();
@@ -7,6 +14,14 @@
         if (hour >= 12 && hour < 17) return "طاب يومك";
         if (hour >= 17 && hour < 21) return "مساء الخير";
         return "ليلة هادئة";
+    }
+
+    function roleLabel(role) {
+        if (role === "admin") return "الإدارة";
+        if (role === "teacher") return "معلم";
+        if (role === "parent") return "ولي أمر";
+        if (role === "student") return "طالب";
+        return "مستخدم";
     }
 
     function normalizeAccountState(rawStatus, emailVerified) {
@@ -23,29 +38,53 @@
         return { key: "inactive", label: "غير نشط (بانتظار الاعتماد)", className: "is-inactive" };
     }
 
-    function readActiveSession(preferredRole) {
-        const order = preferredRole
-            ? [`${preferredRole}Session`, ...(preferredRole === "student" ? ["studentInfo"] : []), ...SESSION_KEYS]
-            : SESSION_KEYS;
+    function parseSession(raw, fallbackRole) {
+        if (!raw) return null;
+        try {
+            const data = typeof raw === "string" ? JSON.parse(raw) : raw;
+            if (!data || typeof data !== "object") return null;
+            const name = data.fullName || data.name || data.displayName || (data.email ? String(data.email).split("@")[0] : "");
+            if (!name && !data.email && !data.uid) return null;
+            const role = data.role || fallbackRole || "student";
+            return {
+                uid: data.uid || "",
+                email: data.email || "",
+                role,
+                stage: data.stage || "all",
+                fullName: String(name || "مستخدم").trim(),
+                status: data.status || (role === "admin" ? "active" : "pending_approval"),
+                emailVerified: Boolean(data.emailVerified),
+                loggedInAt: data.loggedInAt || ""
+            };
+        } catch (_) {
+            return null;
+        }
+    }
 
-        for (const key of order) {
-            try {
-                const raw = localStorage.getItem(key);
-                if (!raw) continue;
-                const data = JSON.parse(raw);
-                if (!data || typeof data !== "object") continue;
-                const name = data.fullName || data.name || data.displayName || (data.email ? String(data.email).split("@")[0] : "");
-                if (name || data.email || data.uid) {
-                    return {
-                        uid: data.uid || "",
-                        email: data.email || "",
-                        fullName: String(name || "مستخدم").trim(),
-                        status: data.status || (key === "adminSession" ? "active" : "pending_approval"),
-                        emailVerified: Boolean(data.emailVerified),
-                        loggedInAt: data.loggedInAt || ""
-                    };
-                }
-            } catch (_) {}
+    function setActiveSession(sessionData) {
+        const parsed = parseSession(sessionData, sessionData?.role);
+        if (!parsed) return;
+        localStorage.setItem(ACTIVE_KEY, JSON.stringify(parsed));
+        const roleKey = ROLE_KEY_MAP[parsed.role];
+        if (roleKey) {
+            localStorage.setItem(roleKey, JSON.stringify(parsed));
+        }
+    }
+
+    function clearAllSessions() {
+        [ACTIVE_KEY, "adminSession", "teacherSession", "parentSession", "studentInfo", "tasamuhUser"].forEach((k) => {
+            localStorage.removeItem(k);
+        });
+    }
+
+    function readActiveSession(preferredRole) {
+        if (preferredRole && ROLE_KEY_MAP[preferredRole]) {
+            const roleSession = parseSession(localStorage.getItem(ROLE_KEY_MAP[preferredRole]), preferredRole);
+            if (roleSession) return roleSession;
+        }
+        for (const key of FALLBACK_KEYS) {
+            const parsed = parseSession(localStorage.getItem(key), key === "studentInfo" ? "student" : "");
+            if (parsed) return parsed;
         }
         return null;
     }
@@ -128,7 +167,7 @@
         host.innerHTML = `
             <div class="tasamuh-identity-main">
                 <span class="tasamuh-identity-greeting">${getTimeGreeting()}، ${session.fullName}</span>
-                <span class="tasamuh-identity-meta">${session.email ? session.email : "جلسة محلية"}</span>
+                <span class="tasamuh-identity-meta">${roleLabel(session.role)}${session.email ? " · " + session.email : ""}</span>
             </div>
             <span class="tasamuh-state-pill ${state.className}">الحالة: ${state.label}</span>
         `;
@@ -136,7 +175,10 @@
 
     window.TasamuhSession = {
         getTimeGreeting,
+        roleLabel,
         normalizeAccountState,
+        setActiveSession,
+        clearAllSessions,
         readActiveSession,
         renderIdentityStrip
     };
