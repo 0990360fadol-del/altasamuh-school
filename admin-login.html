@@ -27,7 +27,7 @@
         .auth-links a { color: #1e3a5f; font-weight: 700; text-decoration: none; }
         .verify-box { display: none; margin-top: 14px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; gap: 8px; }
         .verify-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-        .msg { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; line-height: 1.55; }
+        .msg { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; line-height: 1.55; overflow-wrap: anywhere; }
     </style>
 </head>
 <body data-stage="all">
@@ -133,7 +133,18 @@
             const cred = await signInWithEmailAndPassword(auth, email, password);
             const user = cred.user;
             const uSnap = await getDoc(doc(db, "users", user.uid));
-            const role = uSnap.exists() ? uSnap.data()?.role : null;
+
+            if (!uSnap.exists()) {
+                const uidCopy = user.uid;
+                await signOut(auth);
+                window.TasamuhSession?.clearAllSessions?.();
+                setMsg(`هذا الحساب لا يملك صلاحية الإدارة (لم يُعثر على مستند users/${uidCopy}).`, "#9e4747");
+                submitBtn.disabled = false;
+                return;
+            }
+
+            const userData = uSnap.data() || {};
+            const role = String(userData.role || "").trim().toLowerCase();
 
             if (role !== "admin") {
                 await signOut(auth);
@@ -148,7 +159,7 @@
                 email: user.email,
                 role: "admin",
                 stage: "all",
-                fullName: uSnap.data()?.fullName || "الأستاذ إبراهيم",
+                fullName: userData.fullName || "الأستاذ إبراهيم",
                 status: "active",
                 emailVerified: Boolean(user.emailVerified),
                 loggedInAt: new Date().toISOString()
@@ -159,7 +170,12 @@
             updateVerifyUI(user);
             window.location.replace("admin-dashboard.html");
         } catch (err) {
-            setMsg(mapAuthError(err), "#9e4747");
+            const code = err?.code || "";
+            if (code === "permission-denied") {
+                setMsg("تعذّر التحقق من صلاحية الإدارة بسبب قواعد Firestore؛ راجع قواعد users/{uid}.", "#9e4747");
+            } else {
+                setMsg(mapAuthError(err), "#9e4747");
+            }
             submitBtn.disabled = false;
         }
     });
