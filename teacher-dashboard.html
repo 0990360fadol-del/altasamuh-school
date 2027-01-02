@@ -1,84 +1,61 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بوابة المعلم - مدارس ورياض التسامح الخاصة</title>
-    <link rel="stylesheet" href="stage-theme.css">
-    <link rel="stylesheet" href="tasamuh-layout-guard.css">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; }
-        html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1e293b; }
-        header { padding: 24px 12px; text-align: center; color: #fff; }
-        header img { width: 68px; height: 68px; object-fit: contain; background: #fff; border-radius: 14px; padding: 4px; border: 1.5px solid #cbd5e1; }
-        header h1 { margin: 8px 0 6px; font-size: clamp(18px, 3.4vw, 22px); }
-        main { width: 100%; max-width: 1040px; margin: 16px auto 36px; padding: 0 12px; display: grid; gap: 14px; }
-        .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 18px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
-        .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
-        .tool-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-        .tool-card h3 { margin: 0; font-size: 16px; }
-        .tool-card p { margin: 0; font-size: 13px; color: #475569; line-height: 1.55; }
-        .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-        footer { background: #1e293b; color: #e2e8f0; text-align: center; padding: 16px; font-size: 13px; border-top: 3px solid #7c9a5e; }
-    </style>
-</head>
-<body data-stage="middle">
-<header>
-    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
-    <h1>بوابة المعلم — مدارس ورياض التسامح الخاصة</h1>
-    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
-        <a href="teacher-results.html" class="pill pill-lime">حساب وإرسال النتائج</a>
-        <a href="index.html" class="pill">الرئيسية</a>
+<section class="card" id="teacherContactBox">
+    <h2>نافذة التواصل والمرجعية</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+        <input id="myTeacherPhone" placeholder="رقمي (مثال: 2499...)">
+        <input id="teacherInquiryText" placeholder="موضوع الاستفسار أو الكشف">
     </div>
-</header>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <button type="button" id="saveMyPhoneBtn">حفظ رقمي</button>
+        <a id="myWaBtn" target="_blank" rel="noopener">واتسابي</a>
+        <a id="myCallBtn">اتصال برقمي</a>
+        <a id="financeWaBtn" target="_blank" rel="noopener">تواصل مع الإدارة المالية (واتساب)</a>
+        <a id="financeCallBtn">اتصال بالمالية</a>
+        <a id="principalWaBtn" target="_blank" rel="noopener">تواصل مع المدير (واتساب)</a>
+        <a id="groupWaBtn" target="_blank" rel="noopener">مجموعة الواتساب</a>
+    </div>
+    <div id="teacherRefOut" style="margin-top:8px;font-weight:700;"></div>
+</section>
 
-<main>
-    <div id="teacherIdentityStrip" class="tasamuh-identity-strip"></div>
-
-    <section class="card">
-        <div class="top-bar">
-            <div>
-                <h2 style="margin:0 0 4px;font-size:18px;">الخدمات التعليمية والأكاديمية</h2>
-                <div style="font-size:13px;color:#475569;">اعتماد الكشوف النهائية يتم عبر الإدارة (الأستاذ إبراهيم).</div>
-            </div>
-            <button type="button" id="teacherLogoutBtn" class="act btn-no">تسجيل الخروج</button>
-        </div>
-
-        <div class="actions-grid">
-            <div class="tool-card">
-                <div>
-                    <h3>رصد وحساب النتائج</h3>
-                    <p>إدخال الدرجات، احتساب النسب والترتيب، وإرسال الكشوف للمراجعة الإدارية.</p>
-                </div>
-                <a href="teacher-results.html" class="btn btn-lime">فتح نافذة النتائج</a>
-            </div>
-            <div class="tool-card">
-                <div>
-                    <h3>الاطلاع على كشوف الطلاب</h3>
-                    <p>مراجعة الكشوف المعتمدة والبيانات الأكاديمية المسموح بها.</p>
-                </div>
-                <a href="student-dashboard.html" class="btn btn-primary">فتح عرض النتائج</a>
-            </div>
-        </div>
-    </section>
-</main>
-
-<footer>© 2027 مدارس ورياض التسامح الخاصة — بوابة المعلم</footer>
-
-<script src="./session-status.js"></script>
 <script type="module">
-    import { enforceRouteAccess, logoutAndRedirect } from "./route-guard.js";
+    import { SCHOOL_CONTACTS, buildInquiryRef, buildWhatsAppUrl } from "./school-contacts-finance.js";
 
-    enforceRouteAccess({
-        allowedRoles: ["teacher", "admin"],
-        loginRole: "teacher",
-        stripId: "teacherIdentityStrip"
+    const phoneInput = document.getElementById("myTeacherPhone");
+    const topicInput = document.getElementById("teacherInquiryText");
+    const refOut = document.getElementById("teacherRefOut");
+
+    const saved = JSON.parse(localStorage.getItem("tasamuh_teacher_contact") || "{}");
+    if (saved.phone) phoneInput.value = saved.phone;
+
+    function syncLinks() {
+        const ref = buildInquiryRef("TCH");
+        const topic = topicInput.value.trim() || "متابعة أكاديمية";
+        const myPhone = (phoneInput.value || saved.phone || "").replace(/\D/g, "");
+        const msg = `مرجع: ${ref} | ${topic}`;
+
+        refOut.textContent = `مرجعية الاستفسار الحالية: ${ref}`;
+
+        const myWa = document.getElementById("myWaBtn");
+        const myCall = document.getElementById("myCallBtn");
+        if (myPhone) {
+            myWa.href = buildWhatsAppUrl(myPhone, msg);
+            myCall.href = `tel:+${myPhone}`;
+            myWa.style.pointerEvents = myCall.style.pointerEvents = "auto";
+        } else {
+            myWa.removeAttribute("href");
+            myCall.removeAttribute("href");
+            myWa.style.pointerEvents = myCall.style.pointerEvents = "none";
+        }
+
+        document.getElementById("financeWaBtn").href = buildWhatsAppUrl(SCHOOL_CONTACTS.financePhone, msg);
+        document.getElementById("financeCallBtn").href = `tel:+${SCHOOL_CONTACTS.financePhone}`;
+        document.getElementById("principalWaBtn").href = buildWhatsAppUrl(SCHOOL_CONTACTS.principalPhone, msg);
+        document.getElementById("groupWaBtn").href = SCHOOL_CONTACTS.whatsappGroupUrl;
+    }
+
+    document.getElementById("saveMyPhoneBtn").addEventListener("click", () => {
+        localStorage.setItem("tasamuh_teacher_contact", JSON.stringify({ phone: phoneInput.value.trim() }));
+        syncLinks();
     });
-
-    document.getElementById("teacherLogoutBtn").addEventListener("click", () => logoutAndRedirect("teacher"));
+    topicInput.addEventListener("input", syncLinks);
+    syncLinks();
 </script>
-<script src="./school-branding.js"></script>
-<script src="./stage-theme.js"></script>
-<script src="./tasamuh-bridge.js"></script>
-</body>
-</html>
