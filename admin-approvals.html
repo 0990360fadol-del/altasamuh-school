@@ -14,6 +14,7 @@
         header h1 { margin: 8px 0 6px; font-size: clamp(18px, 3.4vw, 22px); }
         main { width: 100%; max-width: 1080px; margin: 16px auto 36px; padding: 0 12px; display: grid; gap: 14px; }
         .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 14px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
         table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 13px; }
         th, td { border: 1px solid #cbd5e1; padding: 8px 6px; text-align: center; }
         th { background: #1e293b; color: #f8fafc; white-space: nowrap; }
@@ -69,11 +70,10 @@
 <script type="module">
     import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { db } from "./firebase-config.js";
+    import { enforceRouteAccess } from "./route-guard.js";
 
     const bodyEl = document.getElementById("approvalsBody");
     const noteEl = document.getElementById("approvalsNote");
-
-    window.TasamuhSession?.renderIdentityStrip("approvalsIdentityStrip", "admin");
 
     function roleLabel(role) {
         if (role === "teacher") return "معلم";
@@ -145,7 +145,13 @@
     });
 
     document.getElementById("reloadApprovalsBtn").addEventListener("click", loadRequests);
-    loadRequests();
+
+    enforceRouteAccess({
+        allowedRoles: ["admin"],
+        loginRole: "admin",
+        stripId: "approvalsIdentityStrip",
+        onAuthorized: () => loadRequests()
+    });
 </script>
 <script src="./school-branding.js"></script>
 <script src="./stage-theme.js"></script>
