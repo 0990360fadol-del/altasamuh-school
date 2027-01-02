@@ -15,109 +15,160 @@
             max-width: 100%;
             overflow-x: clip;
             font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            background: #f1f5f9;
+            background: #0f172a;
             color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
         header {
             background: linear-gradient(135deg, #0f172a, #1e3a5f);
             color: #fff;
-            padding: 18px 12px;
+            padding: 22px 14px;
             text-align: center;
             border-bottom: 4px solid #eab308;
         }
-        header h1 { margin: 8px 0 4px; font-size: clamp(19px, 3.4vw, 24px); }
+        header h1 { margin: 8px 0 6px; font-size: clamp(20px, 3.6vw, 26px); }
+        .sub-title { font-size: 13.5px; color: #e2e8f0; }
         .identity-strip {
-            margin: 10px auto 0;
-            max-width: 960px;
+            margin: 12px auto 0;
+            max-width: 920px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 8px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
         }
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 12px;
-        }
-        .nav-links a {
+        .pill {
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(254, 240, 138, 0.45);
             color: #fef08a;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 700;
-            padding: 6px 12px;
-            border: 1px solid rgba(254, 240, 138, 0.4);
-            border-radius: 9px;
-            background: rgba(15, 23, 42, 0.35);
+        }
+        .pill-ok {
+            background: rgba(21, 128, 61, 0.25);
+            border-color: rgba(134, 239, 172, 0.6);
+            color: #dcfce7;
         }
         main {
+            flex: 1;
             width: 100%;
-            max-width: 1180px;
-            margin: 18px auto 34px;
-            padding: 0 12px;
+            max-width: 1060px;
+            margin: 22px auto 34px;
+            padding: 0 14px;
         }
-        .toolbar {
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+        }
+        .status-text {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+        .top-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 14px;
         }
         button {
             border: 1.5px solid #1e3a5f;
             border-radius: 10px;
             padding: 9px 14px;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
             background: #1e3a5f;
             color: #fff;
         }
         .btn-light { background: #fff; color: #0f172a; border-color: #94a3b8; }
-        .btn-approve { background: #15803d; border-color: #14532d; color: #fff; }
-        .btn-reject { background: #b91c1c; border-color: #7f1d1d; color: #fff; }
-        .stats-grid {
+        .hub-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 12px;
-            margin-bottom: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
         }
-        .stat-card {
-            background: #fff;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 14px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+        .hub-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            text-decoration: none;
+            color: #0f172a;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
         }
-        .stat-card .label { font-size: 12.5px; color: #475569; font-weight: 700; }
-        .stat-card .value { font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 4px; }
-        .card {
-            background: #fff;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 16px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        .hub-card:hover {
+            transform: translateY(-3px);
+            border-color: #eab308;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3);
         }
-        .card h2 { margin: 0 0 12px; font-size: 17px; color: #1e3a5f; }
-        .table-wrap { width: 100%; overflow-x: auto; }
-        table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13px; }
-        th, td { border: 1px solid #cbd5e1; padding: 9px 8px; text-align: center; }
-        th { background: #0f172a; color: #fff; white-space: nowrap; }
-        .badge {
-            display: inline-block;
-            padding: 3px 9px;
+        .hub-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .hub-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            background: #0f172a;
+            color: #fef08a;
+            flex-shrink: 0;
+        }
+        .hub-tag {
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 4px 10px;
             border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
             background: #e2e8f0;
             color: #0f172a;
+            white-space: nowrap;
         }
-        .badge-ok { background: #dcfce7; color: #166534; }
-        .badge-wait { background: #fef3c7; color: #92400e; }
-        .msg { margin-bottom: 12px; font-size: 13.5px; font-weight: 700; color: #1e3a5f; }
+        .hub-tag-warn { background: #fef3c7; color: #92400e; }
+        .hub-tag-ok { background: #dcfce7; color: #166534; }
+        .hub-card h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            color: #0f172a;
+        }
+        .hub-card p {
+            margin: 0;
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #475569;
+        }
+        .hub-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 13.5px;
+            background: #1e3a5f;
+            color: #fff;
+        }
+        .hub-card-finance .hub-cta { background: #15803d; }
+        .hub-card-gold .hub-cta { background: #0f172a; color: #fef08a; }
         footer {
             background: #0f172a;
             color: #e2e8f0;
@@ -130,84 +181,81 @@
 </head>
 <body data-stage="all">
 <header>
-    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" style="width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:4px;">
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" style="width:66px;height:66px;object-fit:contain;background:#fff;border-radius:16px;padding:4px;">
     <h1>لوحة الإدارة — مدارس ورياض التسامح الخاصة</h1>
+    <div class="sub-title">اختر القسم المطلوب لفتحه في صفحة مستقلة</div>
     <div id="adminIdentityStrip" class="identity-strip"></div>
-    <div class="nav-links">
-        <a href="index.html">الرئيسية</a>
-        <a href="admin-approvals.html">الاعتمادات</a>
-        <a href="admin-classes-exams.html">الصفوف والاختبارات</a>
-        <a href="admin-finance.html">الإدارة المالية</a>
-        <a href="teacher-results.html">كشوف النتائج</a>
-    </div>
 </header>
 
 <main>
-    <div class="toolbar">
-        <button type="button" id="refreshAllBtn">تحديث كل البيانات</button>
-        <button type="button" id="logoutAdminBtn" class="btn-light">تسجيل الخروج</button>
+    <div class="top-bar">
+        <div id="adminStatusMsg" class="status-text">جاهز لمتابعة أقسام المدرسة.</div>
+        <div class="top-actions">
+            <button type="button" id="refreshCountsBtn">تحديث المؤشرات</button>
+            <button type="button" id="logoutAdminBtn" class="btn-light">تسجيل الخروج</button>
+        </div>
     </div>
-    <div id="adminStatusMsg" class="msg"></div>
 
-    <section class="stats-grid">
-        <div class="stat-card">
-            <div class="label">طلبات الحسابات المعلقة</div>
-            <div class="value" id="pendingAccountsCount">0</div>
-        </div>
-        <div class="stat-card">
-            <div class="label">الحسابات المعتمدة</div>
-            <div class="value" id="approvedAccountsCount">0</div>
-        </div>
-        <div class="stat-card">
-            <div class="label">كشوف النتائج بانتظار المراجعة</div>
-            <div class="value" id="pendingResultsCount">0</div>
-        </div>
-        <div class="stat-card">
-            <div class="label">الكشوف المعتمدة</div>
-            <div class="value" id="approvedResultsCount">0</div>
-        </div>
-    </section>
+    <section class="hub-grid" aria-label="أقسام الإدارة المستقلة">
+        <a class="hub-card" href="admin-approvals.html">
+            <div>
+                <div class="hub-head">
+                    <div class="hub-icon">✅</div>
+                    <span id="approvalsBadge" class="hub-tag hub-tag-warn">معلق: 0</span>
+                </div>
+                <h2 style="margin-top:12px;">اعتماد الحسابات</h2>
+                <p>مراجعة طلبات المعلمين والطلاب وأولياء الأمور واعتمادها أو رفضها في صفحة مستقلة.</p>
+            </div>
+            <div class="hub-cta">فتح صفحة الاعتمادات</div>
+        </a>
 
-    <section class="card">
-        <h2>طلبات الحسابات (المعلمون / الطلاب / أولياء الأمور)</h2>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>الاسم</th>
-                        <th>الدور</th>
-                        <th>المرحلة</th>
-                        <th>البريد الإلكتروني</th>
-                        <th>الحالة</th>
-                        <th>الإجراء</th>
-                    </tr>
-                </thead>
-                <tbody id="accountsTableBody">
-                    <tr><td colspan="6">جاري التحميل...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
+        <a class="hub-card hub-card-gold" href="teacher-results.html">
+            <div>
+                <div class="hub-head">
+                    <div class="hub-icon">📊</div>
+                    <span id="resultsBadge" class="hub-tag hub-tag-warn">مراجعة: 0</span>
+                </div>
+                <h2 style="margin-top:12px;">كشوف النتائج والاختبارات</h2>
+                <p>معاينة الكشوف المرسلة من المعلمين، حساب الترتيب، والطباعة الرسمية في صفحة مستقلة.</p>
+            </div>
+            <div class="hub-cta">فتح صفحة الكشوف</div>
+        </a>
 
-    <section class="card">
-        <h2>ملف الاختبارات والدرجات (كشوف المعلمين)</h2>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>العنوان</th>
-                        <th>الصف</th>
-                        <th>المعلم</th>
-                        <th>عدد الطلاب</th>
-                        <th>الحالة</th>
-                        <th>الاعتماد</th>
-                    </tr>
-                </thead>
-                <tbody id="resultsTableBody">
-                    <tr><td colspan="6">جاري التحميل...</td></tr>
-                </tbody>
-            </table>
-        </div>
+        <a class="hub-card hub-card-finance" href="admin-finance.html">
+            <div>
+                <div class="hub-head">
+                    <div class="hub-icon">💳</div>
+                    <span id="financeBadge" class="hub-tag hub-tag-ok">قيود: 0</span>
+                </div>
+                <h2 style="margin-top:12px;">الإدارة المالية والمرجعية</h2>
+                <p>تسجيل الرسوم والمدفوعات، توليد مرجعيات الاستفسار، والربط المباشر بواتساب والمدير.</p>
+            </div>
+            <div class="hub-cta">فتح الإدارة المالية</div>
+        </a>
+
+        <a class="hub-card" href="admin-classes-exams.html">
+            <div>
+                <div class="hub-head">
+                    <div class="hub-icon">🏫</div>
+                    <span class="hub-tag">المراحل</span>
+                </div>
+                <h2 style="margin-top:12px;">الصفوف والاختبارات</h2>
+                <p>إدارة الصفوف الدراسية والمواد والدرجات العظمى للمرحلتين الابتدائية والمتوسطة.</p>
+            </div>
+            <div class="hub-cta">فتح إدارة الصفوف</div>
+        </a>
+
+        <a class="hub-card" href="index.html">
+            <div>
+                <div class="hub-head">
+                    <div class="hub-icon">🏠</div>
+                    <span class="hub-tag">البوابة</span>
+                </div>
+                <h2 style="margin-top:12px;">الصفحة الرئيسية</h2>
+                <p>العودة إلى بوابة المدرسة العامة، شاشات الدخول، والتواصل الرسمي.</p>
+            </div>
+            <div class="hub-cta">فتح الرئيسية</div>
+        </a>
     </section>
 </main>
 
@@ -219,19 +267,14 @@
 <script src="./route-guard.js"></script>
 <script type="module">
     import { signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-    import {
-        collection,
-        getDocs,
-        doc,
-        updateDoc,
-        setDoc,
-        serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
+    import { getFinanceRecords } from "./school-contacts-finance.js";
 
     const statusMsg = document.getElementById("adminStatusMsg");
-    const accountsBody = document.getElementById("accountsTableBody");
-    const resultsBody = document.getElementById("resultsTableBody");
+    const approvalsBadge = document.getElementById("approvalsBadge");
+    const resultsBadge = document.getElementById("resultsBadge");
+    const financeBadge = document.getElementById("financeBadge");
 
     function renderIdentity() {
         const s = window.TasamuhSession?.readActiveSession?.() || {};
@@ -240,150 +283,59 @@
         const name = s.fullName || "الأستاذ إبراهيم";
         const role = s.role || "admin";
         strip.innerHTML = `
-            <span class="badge badge-ok">المدير: ${name}</span>
-            <span class="badge">الدور: ${role}</span>
-            <span class="badge badge-ok">الحالة: نشط</span>
+            <span class="pill pill-ok">المدير: ${name}</span>
+            <span class="pill">الدور: ${role}</span>
+            <span class="pill pill-ok">الحالة: نشط</span>
         `;
     }
 
-    function escapeHtml(v) {
-        return String(v ?? "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
+    async function refreshIndicators() {
+        statusMsg.textContent = "جاري تحديث المؤشرات...";
+        let pendingAccounts = 0;
+        let pendingResults = 0;
 
-    async function loadAccounts() {
-        let rows = [];
         try {
-            const snap = await getDocs(collection(db, "account_requests"));
-            rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        } catch (err) {
-            const local = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
-            rows = local.map((r, i) => ({ id: r.uid || `local-${i}`, ...r }));
-            statusMsg.textContent = `تنبيه: عرض النسخة المحلية للطلبات (${err?.code || "sync"}).`;
-        }
-
-        const pending = rows.filter((r) => String(r.status || "").toLowerCase() === "pending_approval").length;
-        const approved = rows.filter((r) => ["approved", "active"].includes(String(r.status || "").toLowerCase())).length;
-        document.getElementById("pendingAccountsCount").textContent = String(pending);
-        document.getElementById("approvedAccountsCount").textContent = String(approved);
-
-        if (!rows.length) {
-            accountsBody.innerHTML = `<tr><td colspan="6">لا توجد طلبات حسابات حالياً.</td></tr>`;
-            return;
-        }
-
-        accountsBody.innerHTML = rows.map((r) => {
-            const st = String(r.status || "pending_approval").toLowerCase();
-            const isOk = ["approved", "active"].includes(st);
-            return `
-                <tr>
-                    <td>${escapeHtml(r.fullName || "-")}</td>
-                    <td>${escapeHtml(r.role || "-")}</td>
-                    <td>${escapeHtml(r.stage || "-")}</td>
-                    <td>${escapeHtml(r.email || "-")}</td>
-                    <td><span class="badge ${isOk ? "badge-ok" : "badge-wait"}">${escapeHtml(r.status || "pending_approval")}</span></td>
-                    <td>
-                        <button type="button" class="btn-approve" data-acc-approve="${escapeHtml(r.id)}" data-role="${escapeHtml(r.role || "teacher")}" data-name="${escapeHtml(r.fullName || "")}" data-email="${escapeHtml(r.email || "")}">اعتماد</button>
-                        <button type="button" class="btn-reject" data-acc-reject="${escapeHtml(r.id)}">رفض</button>
-                    </td>
-                </tr>
-            `;
-        }).join("");
-    }
-
-    async function loadResults() {
-        let rows = [];
-        try {
-            const snap = await getDocs(collection(db, "results_submissions"));
-            rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            const accSnap = await getDocs(collection(db, "account_requests"));
+            pendingAccounts = accSnap.docs.filter(
+                (d) => String(d.data().status || "").toLowerCase() === "pending_approval"
+            ).length;
         } catch (_) {
-            const local = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
-            rows = local;
+            const localAcc = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
+            pendingAccounts = localAcc.filter(
+                (r) => String(r.status || "").toLowerCase() === "pending_approval"
+            ).length;
         }
 
-        const pending = rows.filter((r) => String(r.status || "").toLowerCase() === "pending_review").length;
-        const approved = rows.filter((r) => String(r.status || "").toLowerCase() === "approved_by_principal").length;
-        document.getElementById("pendingResultsCount").textContent = String(pending);
-        document.getElementById("approvedResultsCount").textContent = String(approved);
-
-        if (!rows.length) {
-            resultsBody.innerHTML = `<tr><td colspan="6">لا توجد كشوف نتائج مرسلة بعد.</td></tr>`;
-            return;
+        try {
+            const resSnap = await getDocs(collection(db, "results_submissions"));
+            pendingResults = resSnap.docs.filter(
+                (d) => String(d.data().status || "").toLowerCase() === "pending_review"
+            ).length;
+        } catch (_) {
+            const localRes = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
+            pendingResults = localRes.filter(
+                (r) => String(r.status || "").toLowerCase() === "pending_review"
+            ).length;
         }
 
-        resultsBody.innerHTML = rows.map((r) => {
-            const isOk = String(r.status || "").toLowerCase() === "approved_by_principal";
-            const count = Array.isArray(r.results) ? r.results.length : 0;
-            return `
-                <tr>
-                    <td>${escapeHtml(r.examTitle || r.docType || "-")}</td>
-                    <td>${escapeHtml(r.gradeName || r.gradeId || "-")}</td>
-                    <td>${escapeHtml(r.teacherEmail || "-")}</td>
-                    <td>${count}</td>
-                    <td><span class="badge ${isOk ? "badge-ok" : "badge-wait"}">${escapeHtml(r.status || "pending_review")}</span></td>
-                    <td>
-                        <button type="button" class="btn-approve" data-res-approve="${escapeHtml(r.id)}">اعتماد الكشف</button>
-                    </td>
-                </tr>
-            `;
-        }).join("");
+        let financeCount = 0;
+        try {
+            financeCount = getFinanceRecords().length;
+        } catch (_) {
+            financeCount = JSON.parse(localStorage.getItem("tasamuh_finance_records") || "[]").length;
+        }
+
+        approvalsBadge.textContent = `معلق: ${pendingAccounts}`;
+        approvalsBadge.className = `hub-tag ${pendingAccounts ? "hub-tag-warn" : "hub-tag-ok"}`;
+
+        resultsBadge.textContent = `مراجعة: ${pendingResults}`;
+        resultsBadge.className = `hub-tag ${pendingResults ? "hub-tag-warn" : "hub-tag-ok"}`;
+
+        financeBadge.textContent = `قيود: ${financeCount}`;
+        statusMsg.textContent = "المؤشرات محدّثة — اضغط على أي بطاقة لفتح صفحتها المستقلة.";
     }
 
-    accountsBody.addEventListener("click", async (e) => {
-        const approveBtn = e.target.closest("[data-acc-approve]");
-        const rejectBtn = e.target.closest("[data-acc-reject]");
-        if (!approveBtn && !rejectBtn) return;
-
-        const id = (approveBtn || rejectBtn).dataset.accApprove || rejectBtn.dataset.accReject;
-        const nextStatus = approveBtn ? "approved" : "rejected";
-
-        try {
-            await updateDoc(doc(db, "account_requests", id), {
-                status: nextStatus,
-                reviewedAt: serverTimestamp()
-            });
-            if (approveBtn) {
-                await setDoc(doc(db, "users", id), {
-                    uid: id,
-                    role: approveBtn.dataset.role || "teacher",
-                    fullName: approveBtn.dataset.name || "",
-                    email: approveBtn.dataset.email || "",
-                    status: "active",
-                    updatedAt: serverTimestamp()
-                }, { merge: true });
-            }
-            statusMsg.textContent = `تم تحديث حالة الطلب (${id}) إلى ${nextStatus}.`;
-            await loadAccounts();
-        } catch (err) {
-            statusMsg.textContent = `تعذّر تحديث الطلب: ${err?.code || err?.message}`;
-        }
-    });
-
-    resultsBody.addEventListener("click", async (e) => {
-        const btn = e.target.closest("[data-res-approve]");
-        if (!btn) return;
-        const id = btn.dataset.resApprove;
-        try {
-            await updateDoc(doc(db, "results_submissions", id), {
-                status: "approved_by_principal",
-                approvedBy: "الأستاذ إبراهيم",
-                approvedAt: serverTimestamp()
-            });
-            statusMsg.textContent = `تم اعتماد الكشف (${id}) بواسطة الأستاذ إبراهيم.`;
-            await loadResults();
-        } catch (err) {
-            statusMsg.textContent = `تعذّر اعتماد الكشف: ${err?.code || err?.message}`;
-        }
-    });
-
-    document.getElementById("refreshAllBtn").addEventListener("click", async () => {
-        statusMsg.textContent = "جاري تحديث البيانات...";
-        await Promise.all([loadAccounts(), loadResults()]);
-        statusMsg.textContent = "تم تحديث البيانات بنجاح.";
-    });
+    document.getElementById("refreshCountsBtn").addEventListener("click", refreshIndicators);
 
     document.getElementById("logoutAdminBtn").addEventListener("click", async () => {
         window.TasamuhSession?.clearAllSessions?.();
@@ -392,7 +344,7 @@
     });
 
     renderIdentity();
-    await Promise.all([loadAccounts(), loadResults()]);
+    await refreshIndicators();
 </script>
 <script src="./school-branding.js"></script>
 <script src="./stage-theme.js"></script>
