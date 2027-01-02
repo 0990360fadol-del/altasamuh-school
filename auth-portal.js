@@ -28,9 +28,9 @@ export function portalForRole(role, stage = "all") {
 
 function isSessionExpired(session) {
     if (!session?.loggedInAt) return false;
-    const ts = Date.parse(session.loggedInAt);
-    if (Number.isNaN(ts)) return false;
-    return Date.now() - ts > SESSION_MAX_AGE_MS;
+    const t = Date.parse(session.loggedInAt);
+    if (Number.isNaN(t)) return false;
+    return Date.now() - t > SESSION_MAX_AGE_MS;
 }
 
 function persistSession(role, payload) {
@@ -122,7 +122,7 @@ async function resolveUserProfile(uid, fallbackEmail) {
         const uSnap = await getDoc(doc(db, "users", uid));
         if (uSnap.exists()) {
             const u = uSnap.data();
-            role = u.role || role;
+            role = String(u.role || role).trim().toLowerCase();
             fullName = u.fullName || fullName;
             stage = u.stage || stage;
             if (role === "admin") status = "active";
@@ -133,7 +133,7 @@ async function resolveUserProfile(uid, fallbackEmail) {
         const rSnap = await getDoc(doc(db, "account_requests", uid));
         if (rSnap.exists()) {
             const r = rSnap.data();
-            if (role !== "admin") role = r.role || role;
+            if (role !== "admin") role = String(r.role || role).trim().toLowerCase();
             fullName = r.fullName || fullName;
             stage = r.stage || stage;
             if (role !== "admin") status = r.status || status;
@@ -204,7 +204,7 @@ export function initAuthPortal() {
         registerForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             const btn = document.getElementById("regSubmitBtn");
-            const role = document.getElementById("regRole")?.value || "student";
+            const role = String(document.getElementById("regRole")?.value || "student").trim().toLowerCase();
             const stage = document.getElementById("regStage")?.value || "middle";
             const fullName = (document.getElementById("regName")?.value || "").trim();
             const code = (document.getElementById("regCode")?.value || "").trim();
@@ -216,7 +216,7 @@ export function initAuthPortal() {
                 return;
             }
             if (btn) btn.disabled = true;
-            setStatus("جاري إنشاء الحساب وفتح اللوحة...", "#1e3a5f");
+            setStatus("جاري إنشاء الحساب وإرسال طلب الاعتماد للإدارة...", "#1e3a5f");
 
             try {
                 const cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -240,8 +240,9 @@ export function initAuthPortal() {
 
                 persistSession(role, localPayload);
 
-                Promise.allSettled([
-                    setDoc(doc(db, "account_requests", user.uid), {
+                let cloudSaved = false;
+                try {
+                    await setDoc(doc(db, "account_requests", user.uid), {
                         uid: user.uid,
                         role,
                         stage,
@@ -250,9 +251,18 @@ export function initAuthPortal() {
                         email,
                         status: "pending_approval",
                         createdAt: serverTimestamp()
-                    }, { merge: true }),
-                    sendVerificationSafe(user)
-                ]);
+                    }, { merge: true });
+                    cloudSaved = true;
+                } catch (_) {
+                    cloudSaved = false;
+                }
+
+                // إرسال التحقق في الخلفية دون تعطيل فتح اللوحة
+                sendVerificationSafe(user).catch(() => {});
+
+                if (!cloudSaved) {
+                    localStorage.setItem("tasamuh_pending_sync_uid", user.uid);
+                }
 
                 window.closeAccountModal?.();
                 goToPortal(role, stage);
@@ -318,6 +328,29 @@ export function initAuthPortal() {
             refreshHomeSessionUI();
             return;
         }
+
+        // إعادة محاولة حفظ الطلب إذا كان قد تعذّر سحابياً أثناء التسجيل
+        const pendingSyncUid = localStorage.getItem("tasamuh_pending_sync_uid");
+        if (pendingSyncUid && pendingSyncUid === user.uid) {
+            const localReqs = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
+            const savedItem = localReqs.find((x) => x.uid === user.uid);
+            if (savedItem) {
+                try {
+                    await setDoc(doc(db, "account_requests", user.uid), {
+                        uid: user.uid,
+                        role: savedItem.role || "teacher",
+                        stage: savedItem.stage || "middle",
+                        fullName: savedItem.fullName || (user.email || "").split("@")[0],
+                        code: savedItem.code || "",
+                        email: user.email,
+                        status: "pending_approval",
+                        createdAt: serverTimestamp()
+                    }, { merge: true });
+                    localStorage.removeItem("tasamuh_pending_sync_uid");
+                } catch (_) {}
+            }
+        }
+
         const profile = await resolveUserProfile(user.uid, user.email);
         const prev = window.TasamuhSession?.readActiveSession?.() || {};
         persistSession(profile.role, {
@@ -338,3 +371,4 @@ export function initAuthPortal() {
 }
 
 initAuthPortal();
+ 
