@@ -69,6 +69,7 @@
         .hero-card h2 { margin: 0 0 6px; font-size: 20px; }
         .hero-card p { margin: 0 0 14px; color: #475569; font-size: 14px; }
         .action-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .guest-auth-actions { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
         .section-title { text-align: right; margin: 10px 4px 0; font-size: 17px; font-weight: 800; color: #1e293b; }
         .login-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
         .login-card {
@@ -164,11 +165,13 @@
         <h2>مرحبًا بكم في المنصة الإلكترونية</h2>
         <p>هوية موحدة للابتدائي والمتوسط مع عرض هادئ ومناسب للطباعة</p>
         <div class="action-bar">
-            <button type="button" class="btn btn-primary" onclick="openAccountModal('login')">تسجيل الدخول</button>
-            <button type="button" class="btn btn-ok" onclick="openAccountModal('register')">حساب جديد</button>
+            <div id="guestAuthActions" class="guest-auth-actions">
+                <button type="button" class="btn btn-primary" onclick="openAccountModal('login')">تسجيل الدخول</button>
+                <button type="button" class="btn btn-ok" onclick="openAccountModal('register')">حساب جديد</button>
+                <button type="button" class="btn" onclick="openAccountModal('reset')">استعادة كلمة المرور</button>
+            </div>
             <a href="student-dashboard.html?stage=primary" class="btn btn-pink">بوابة المرحلة الابتدائية</a>
             <a href="student-dashboard.html?stage=middle" class="btn btn-lime">بوابة المرحلة المتوسطة</a>
-            <button type="button" class="btn" onclick="openAccountModal('reset')">استعادة كلمة المرور</button>
         </div>
     </section>
 
@@ -309,6 +312,7 @@
     const modalStatus = document.getElementById("modalStatus");
     const activeSessionBox = document.getElementById("activeSessionBox");
     const openMyPortalBtn = document.getElementById("openMyPortalBtn");
+    const guestAuthActions = document.getElementById("guestAuthActions");
 
     function portalFor(role, stage = "all") {
         if (role === "admin") return "admin-dashboard.html";
@@ -320,35 +324,26 @@
     }
 
     function saveSessionForRole(role, payload) {
-        localStorage.removeItem("adminSession");
-        localStorage.removeItem("teacherSession");
-        localStorage.removeItem("parentSession");
-        if (role === "admin") localStorage.setItem("adminSession", JSON.stringify(payload));
-        else if (role === "teacher") localStorage.setItem("teacherSession", JSON.stringify(payload));
-        else if (role === "parent") localStorage.setItem("parentSession", JSON.stringify(payload));
-        else {
-            localStorage.setItem("studentInfo", JSON.stringify({
-                ...payload,
-                name: payload.fullName
-            }));
-            if (payload.stage === "primary" || payload.stage === "middle") {
-                localStorage.setItem("studentStage", payload.stage);
-            }
+        window.TasamuhSession?.clearAllSessions();
+        const normalized = { ...payload, role };
+        window.TasamuhSession?.setActiveSession(normalized);
+        localStorage.setItem("tasamuhUser", JSON.stringify(normalized));
+        if (normalized.stage === "primary" || normalized.stage === "middle") {
+            localStorage.setItem("studentStage", normalized.stage);
         }
-        localStorage.setItem("tasamuhUser", JSON.stringify(payload));
     }
 
     function refreshActiveBox() {
         const s = window.TasamuhSession?.readActiveSession();
         if (!s) {
             activeSessionBox.classList.remove("show");
+            if (guestAuthActions) guestAuthActions.style.display = "inline-flex";
             return;
         }
-        const savedUser = JSON.parse(localStorage.getItem("tasamuhUser") || "{}");
-        const role = savedUser.role || (localStorage.getItem("adminSession") ? "admin" : localStorage.getItem("teacherSession") ? "teacher" : localStorage.getItem("parentSession") ? "parent" : "student");
-        openMyPortalBtn.href = portalFor(role, savedUser.stage || localStorage.getItem("studentStage") || "all");
+        if (guestAuthActions) guestAuthActions.style.display = "none";
+        openMyPortalBtn.href = portalFor(s.role, s.stage || localStorage.getItem("studentStage") || "all");
         activeSessionBox.classList.add("show");
-        window.TasamuhSession?.renderIdentityStrip("homeIdentityStrip", role);
+        window.TasamuhSession?.renderIdentityStrip("homeIdentityStrip", s.role);
     }
 
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
@@ -405,12 +400,8 @@
                 loggedInAt: new Date().toISOString()
             };
             saveSessionForRole(role, sessionPayload);
-
-            modalStatus.style.color = "#2f6f5e";
-            modalStatus.textContent = "تم تسجيل الدخول بنجاح؛ جاري فتح لوحتك...";
-            setTimeout(() => {
-                window.location.href = portalFor(role, stage);
-            }, 350);
+            closeAccountModal();
+            window.location.href = portalFor(role, stage);
         } catch (err) {
             modalStatus.style.color = "#9e4747";
             modalStatus.textContent = mapAuthError(err);
@@ -467,12 +458,8 @@
                 emailVerified: false,
                 loggedInAt: new Date().toISOString()
             });
-
-            modalStatus.style.color = "#2f6f5e";
-            modalStatus.textContent = "تم إنشاء الحساب بنجاح؛ جاري فتح لوحتك (حالة الحساب: غير نشط بانتظار الاعتماد)...";
-            setTimeout(() => {
-                window.location.href = portalFor(role, stage);
-            }, 600);
+            closeAccountModal();
+            window.location.href = portalFor(role, stage);
         } catch (err) {
             modalStatus.style.color = "#9e4747";
             modalStatus.textContent = mapAuthError(err);
@@ -489,7 +476,7 @@
     });
 
     document.getElementById("homeLogoutBtn").addEventListener("click", async () => {
-        ["adminSession", "teacherSession", "parentSession", "studentInfo", "tasamuhUser"].forEach((k) => localStorage.removeItem(k));
+        window.TasamuhSession?.clearAllSessions();
         try { await signOut(auth); } catch (_) {}
         refreshActiveBox();
         if (window.refreshTasamuhGreeting) window.refreshTasamuhGreeting();
@@ -530,4 +517,3 @@
 <script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
- 
