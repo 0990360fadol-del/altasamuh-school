@@ -449,9 +449,9 @@
 
 <script src="./session-status.js"></script>
 <script type="module">
-    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-    import { collection, getDocs, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-    import { auth, db } from "./firebase-config.js";
+    import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { db } from "./firebase-config.js";
+    import { enforceRouteAccess, logoutAndRedirect } from "./route-guard.js";
 
     const teachersBody = document.getElementById("teachersBody");
     const parentsBody = document.getElementById("parentsBody");
@@ -461,8 +461,6 @@
     const previewModal = document.getElementById("previewModal");
 
     let cachedSubmissions = [];
-
-    window.TasamuhSession?.renderIdentityStrip("adminIdentityStrip", "admin");
 
     function badgeFor(status) {
         if (status === "approved" || status === "active" || status === "approved_by_principal") {
@@ -574,42 +572,18 @@
             : `<tr><td colspan="7">لا توجد كشوف نتائج مرسلة بعد.</td></tr>`;
     }
 
-    onAuthStateChanged(auth, async (user) => {
-        if (!user) {
-            adminAuthStatus.textContent = "غير مسجّل في Firebase Auth؛ الاعتمادات السحابية تتطلب دخول المدير.";
-            window.TasamuhSession?.renderIdentityStrip("adminIdentityStrip", "admin");
-            return;
+    enforceRouteAccess({
+        allowedRoles: ["admin"],
+        loginRole: "admin",
+        stripId: "adminIdentityStrip",
+        onAuthorized: ({ user }) => {
+            adminAuthStatus.textContent = `جلسة الإدارة نشطة: ${user.email || user.uid}`;
+            loadAccountRequests();
+            loadResultsSubmissions();
         }
-        const prev = JSON.parse(localStorage.getItem("adminSession") || "{}");
-        let fullName = prev.fullName || user.email?.split("@")[0] || "مدير النظام";
-        let role = prev.role || "admin";
-        try {
-            const snap = await getDoc(doc(db, "users", user.uid));
-            if (snap.exists()) {
-                fullName = snap.data().fullName || fullName;
-                role = snap.data().role || role;
-            }
-        } catch (_) {}
-
-        localStorage.setItem("adminSession", JSON.stringify({
-            uid: user.uid,
-            email: user.email,
-            fullName,
-            role,
-            status: "active",
-            emailVerified: Boolean(user.emailVerified),
-            loggedInAt: prev.loggedInAt || new Date().toISOString()
-        }));
-        adminAuthStatus.textContent = `جلسة الإدارة نشطة: ${user.email || user.uid}`;
-        window.TasamuhSession?.renderIdentityStrip("adminIdentityStrip", "admin");
-        if (window.refreshTasamuhGreeting) window.refreshTasamuhGreeting();
     });
 
-    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
-        localStorage.removeItem("adminSession");
-        try { await signOut(auth); } catch (_) {}
-        window.location.href = "admin-login.html";
-    });
+    document.getElementById("adminLogoutBtn").addEventListener("click", () => logoutAndRedirect("admin"));
 
     document.getElementById("closePreviewBtn").addEventListener("click", () => {
         previewModal.classList.remove("open");
@@ -684,9 +658,6 @@
         loadAccountRequests();
         loadResultsSubmissions();
     });
-
-    loadAccountRequests();
-    loadResultsSubmissions();
 </script>
 <script src="./school-branding.js"></script>
 <script src="./stage-theme.js"></script>
