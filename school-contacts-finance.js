@@ -1,10 +1,14 @@
-// إعدادات التواصل والمرجعيات - مدارس ورياض التسامح الخاصة
 export const SCHOOL_CONTACTS = {
     schoolName: "مدارس ورياض التسامح الخاصة",
     principalName: "الأستاذ إبراهيم",
-    principalPhone: "249900000000", // ضع رقم المدير بصيغة دولية
-    financePhone: "249900000001",   // ضع رقم الإدارة المالية بصيغة دولية
-    whatsappGroupUrl: "https://chat.whatsapp.com/REPLACE_WITH_INVITE_CODE" // رابط مجموعة الاستفسارات
+    principalPhone: "249900000000",
+    financePhone: "249900000001",
+    whatsappGroupUrl: "https://chat.whatsapp.com/REPLACE_WITH_INVITE_CODE",
+    bankAccounts: [
+        { bank: "بنك الخرطوم (بنكك)", accountName: "مدارس التسامح الخاصة", accountNumber: "0000000" },
+        { bank: "بنك فيصل الإسلامي", accountName: "مدارس التسامح الخاصة", accountNumber: "0000000" },
+        { bank: "بنك أمدرمان الوطني", accountName: "مدارس التسامح الخاصة", accountNumber: "0000000" }
+    ]
 };
 
 export function buildInquiryRef(prefix = "TSM") {
@@ -17,22 +21,15 @@ export function buildInquiryRef(prefix = "TSM") {
 }
 
 export function buildWhatsAppUrl(phoneOrGroup, text) {
-    const encoded = encodeURIComponent(text);
-    if (String(phoneOrGroup).startsWith("http")) {
-        return phoneOrGroup;
-    }
+    if (String(phoneOrGroup).startsWith("http")) return phoneOrGroup;
     const clean = String(phoneOrGroup).replace(/\D/g, "");
-    return `https://wa.me/${clean}?text=${encoded}`;
+    return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
 }
 
 export function saveFinanceRecord(record) {
     const key = "tasamuh_finance_records";
     const list = JSON.parse(localStorage.getItem(key) || "[]");
-    list.unshift({
-        id: record.ref || buildInquiryRef("FIN"),
-        createdAt: new Date().toISOString(),
-        ...record
-    });
+    list.unshift({ id: record.ref || buildInquiryRef("FIN"), createdAt: new Date().toISOString(), ...record });
     localStorage.setItem(key, JSON.stringify(list));
     return list;
 }
