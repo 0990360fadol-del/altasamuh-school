@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإدارة المالية ومرجعية الاستفسارات - مدارس ورياض التسامح الخاصة</title>
+    <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: clip;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        header {
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+            color: #fff;
+            padding: 18px 12px;
+            text-align: center;
+            border-bottom: 4px solid #eab308;
+        }
+        header h1 { margin: 8px 0 4px; font-size: clamp(18px, 3.2vw, 22px); }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .nav-links a {
+            color: #fef08a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border: 1px solid rgba(254, 240, 138, 0.35);
+            border-radius: 8px;
+        }
+        main {
+            width: 100%;
+            max-width: 1100px;
+            margin: 18px auto 32px;
+            padding: 0 12px;
+        }
+        .card {
+            background: #fff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+        .card h2 { margin: 0 0 12px; font-size: 17px; color: #1e3a5f; }
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+        input, select {
+            width: 100%;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            align-items: center;
+        }
+        button, .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1.5px solid #1e3a5f;
+        }
+        button { background: #1e3a5f; color: #fff; }
+        .btn-secondary { background: #f8fafc; color: #0f172a; border-color: #64748b; }
+        .btn-wa { background: #15803d; color: #fff; border-color: #14532d; }
+        .btn-call { background: #0f172a; color: #fef08a; border-color: #0f172a; }
+        .ref-box {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            color: #1e3a5f;
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+        .record-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background: #f8fafc;
+        }
+        .badge {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+        footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 16px 12px;
+            font-size: 13px;
+            border-top: 3px solid #eab308;
+        }
+    </style>
+</head>
+<body data-stage="all">
+<header>
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" style="width:62px;height:62px;object-fit:contain;background:#fff;border-radius:14px;padding:4px;">
+    <h1>الإدارة المالية ومرجعية الاستفسارات</h1>
+    <div style="font-size:13px;opacity:0.92;">مدارس ورياض التسامح الخاصة — اعتماد المدير: الأستاذ إبراهيم</div>
+    <div class="nav-links">
+        <a href="admin-dashboard.html">لوحة الإدارة</a>
+        <a href="admin-approvals.html">الاعتمادات</a>
+        <a href="admin-classes-exams.html">الصفوف والاختبارات</a>
+        <a href="index.html">الرئيسية</a>
+    </div>
+</header>
+
+<main>
+    <section class="card" id="financeSection">
+        <h2>تسجيل قيد مالي وتوليد مرجعية استفسار</h2>
+        <div class="grid-form">
+            <input id="finStudentName" placeholder="اسم الطالب / ولي الأمر">
+            <input id="finGrade" placeholder="الصف (مثال: الثاني متوسط)">
+            <input id="finAmount" type="number" min="0" step="0.5" placeholder="المبلغ (ج.س)">
+            <select id="finStatus">
+                <option value="مدفوع">مدفوع</option>
+                <option value="جزئي">سداد جزئي</option>
+                <option value="مستحق">مستحق</option>
+            </select>
+            <input id="finNote" placeholder="تفاصيل الاستفسار أو رقم الإيصال">
+        </div>
+
+        <div class="actions">
+            <button type="button" id="saveFinanceBtn">حفظ قيد وتوليد مرجعية</button>
+            <button type="button" id="clearFinanceBtn" class="btn-secondary">مسح السجل المحلي</button>
+            <a id="finWaGroupLink" class="action-link btn-wa" target="_blank" rel="noopener">مجموعة واتساب الاستفسارات</a>
+            <a id="finPrincipalWaLink" class="action-link btn-wa" target="_blank" rel="noopener">واتساب المدير (الأستاذ إبراهيم)</a>
+            <a id="finPrincipalTelLink" class="action-link btn-call">اتصال بالمدير</a>
+        </div>
+
+        <div id="finRefBox" class="ref-box">رقم المرجعية الجاهز: لم يُنشأ قيد بعد</div>
+    </section>
+
+    <section class="card">
+        <h2>سجل القيود والمرجعيات</h2>
+        <div id="finList"></div>
+    </section>
+</main>
+
+<footer>
+    © 2027 مدارس ورياض التسامح الخاصة — جميع الحقوق محفوظة | تطوير: <strong>أبو أشرقت</strong>
+</footer>
+
+<script src="./session-status.js"></script>
+<script src="./route-guard.js"></script>
+<script type="module">
+    import {
+        SCHOOL_CONTACTS,
+        buildInquiryRef,
+        buildWhatsAppUrl,
+        saveFinanceRecord,
+        getFinanceRecords
+    } from "./school-contacts-finance.js";
+
+    const refBox = document.getElementById("finRefBox");
+    const listEl = document.getElementById("finList");
+    const waGroup = document.getElementById("finWaGroupLink");
+    const pWa = document.getElementById("finPrincipalWaLink");
+    const pTel = document.getElementById("finPrincipalTelLink");
+
+    function refreshContactLinks(ref = "", summary = "") {
+        const msg = `مرجع استفسار: ${ref || "عام"} - ${SCHOOL_CONTACTS.schoolName}${summary ? " | " + summary : ""}`;
+        waGroup.href = SCHOOL_CONTACTS.whatsappGroupUrl;
+        pWa.href = buildWhatsAppUrl(SCHOOL_CONTACTS.principalPhone, msg);
+        pTel.href = `tel:+${SCHOOL_CONTACTS.principalPhone}`;
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function renderList() {
+        const rows = getFinanceRecords();
+        if (!rows.length) {
+            listEl.innerHTML = `<div style="color:#475569;font-size:13.5px;">لا توجد قيود مالية مسجلة بعد.</div>`;
+            return;
+        }
+        listEl.innerHTML = rows.map((r) => {
+            const msg = `مرجع استفسار: ${r.id} - ${r.studentName || ""} (${r.status || ""})`;
+            const waUrl = buildWhatsAppUrl(SCHOOL_CONTACTS.financePhone, msg);
+            return `
+                <div class="record-item">
+                    <div>
+                        <strong>${escapeHtml(r.id)}</strong> — ${escapeHtml(r.studentName || "-")} (${escapeHtml(r.grade || "-")})
+                        <div style="font-size:12.5px;color:#475569;margin-top:3px;">
+                            المبلغ: <strong>${escapeHtml(r.amount || 0)}</strong> | ${escapeHtml(r.note || "بدون ملاحظات")}
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span class="badge">${escapeHtml(r.status || "-")}</span>
+                        <a class="action-link btn-wa" style="padding:6px 10px;font-size:12.5px;" target="_blank" rel="noopener" href="${waUrl}">واتساب المالية</a>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("saveFinanceBtn").addEventListener("click", () => {
+        const ref = buildInquiryRef("FIN");
+        const studentName = document.getElementById("finStudentName").value.trim();
+        const grade = document.getElementById("finGrade").value.trim();
+        const amount = document.getElementById("finAmount").value.trim();
+        const status = document.getElementById("finStatus").value;
+        const note = document.getElementById("finNote").value.trim();
+
+        saveFinanceRecord({ ref, studentName, grade, amount, status, note });
+        refBox.textContent = `تم الحفظ — رقم المرجعية: ${ref}`;
+        refreshContactLinks(ref, `${studentName || "قيد"} - ${status}`);
+        renderList();
+    });
+
+    document.getElementById("clearFinanceBtn").addEventListener("click", () => {
+        localStorage.removeItem("tasamuh_finance_records");
+        refBox.textContent = "تم مسح السجل المحلي.";
+        renderList();
+    });
+
+    refreshContactLinks();
+    renderList();
+</script>
+<script src="./school-branding.js"></script>
+<script src="./stage-theme.js"></script>
+</body>
+</html>
