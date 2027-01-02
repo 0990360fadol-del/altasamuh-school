@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سداد الرسوم والإيصال الإلكتروني - مدارس ورياض التسامح الخاصة</title>
+    <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        header {
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+            color: #fff;
+            padding: 18px 12px;
+            text-align: center;
+            border-bottom: 4px solid #eab308;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .nav-links a {
+            color: #fef08a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border: 1px solid rgba(254, 240, 138, 0.4);
+            border-radius: 8px;
+        }
+        main {
+            max-width: 980px;
+            margin: 18px auto 34px;
+            padding: 0 12px;
+        }
+        .card {
+            background: #fff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+        .card h2 { margin: 0 0 10px; font-size: 17px; color: #1e3a5f; }
+        .banks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .bank-item {
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            font-size: 13px;
+        }
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+        input, select {
+            width: 100%;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        button, .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1.5px solid #1e3a5f;
+        }
+        button { background: #1e3a5f; color: #fff; }
+        .btn-wa { background: #15803d; color: #fff; border-color: #14532d; }
+        .btn-call { background: #0f172a; color: #fef08a; border-color: #0f172a; }
+        .receipt-box {
+            margin-top: 14px;
+            border: 2px dashed #15803d;
+            border-radius: 14px;
+            padding: 14px;
+            background: #f0fdf4;
+            display: none;
+        }
+        .receipt-box.show { display: block; }
+        .msg { margin-top: 10px; font-weight: 700; font-size: 13.5px; }
+        footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 16px 12px;
+            font-size: 13px;
+            border-top: 3px solid #eab308;
+        }
+        @media print {
+            header, footer, .actions, #pfReceiptFile { display: none !important; }
+            .receipt-box { display: block !important; border: 2px solid #000 !important; background: #fff !important; }
+        }
+    </style>
+</head>
+<body data-stage="all">
+<header>
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" style="width:62px;height:62px;background:#fff;border-radius:14px;padding:4px;">
+    <h1>سداد الرسوم والإيصال الإلكتروني — ولي الأمر</h1>
+    <div style="font-size:13px;">مدارس ورياض التسامح الخاصة — اعتماد المدير: الأستاذ إبراهيم</div>
+    <div class="nav-links">
+        <a href="parent-dashboard.html">بوابة ولي الأمر</a>
+        <a href="index.html">الرئيسية</a>
+    </div>
+</header>
+
+<main>
+    <section class="card">
+        <h2>الحسابات البنكية المعتمدة للمدرسة</h2>
+        <div id="bankAccountsList" class="banks-grid"></div>
+    </section>
+
+    <section class="card">
+        <h2>إرسال إشعار سداد أو طلب دفع كاش</h2>
+        <div class="grid-form">
+            <input id="pfStudentName" placeholder="اسم الطالب / الطالبة">
+            <input id="pfGrade" placeholder="الصف (مثال: الثاني متوسط)">
+            <select id="pfMethod">
+                <option value="تحويل بنكي">تحويل بنكي</option>
+                <option value="دفع كاش">دفع كاش</option>
+            </select>
+            <input id="pfAmount" type="number" min="0" step="0.5" placeholder="المبلغ">
+            <input id="pfTransferRef" placeholder="رقم الإشعار البنكي (إن وجد)">
+            <input id="pfReceiptFile" type="file" accept="image/*,.pdf">
+        </div>
+
+        <div class="actions">
+            <button type="button" id="submitPaymentBtn">إرسال وإصدار إيصال إلكتروني</button>
+            <a id="pfWaFinance" class="action-link btn-wa" target="_blank" rel="noopener">تواصل مع المالية (واتساب)</a>
+            <a id="pfTelFinance" class="action-link btn-call">اتصال بالمالية</a>
+            <button type="button" id="printReceiptBtn">طباعة الإيصال</button>
+        </div>
+
+        <div id="pfStatus" class="msg"></div>
+
+        <div id="receiptBox" class="receipt-box">
+            <div style="font-weight:800;font-size:16px;margin-bottom:6px;">إيصال إلكتروني (إشعار سداد مبدئي)</div>
+            <div id="receiptContent" style="font-size:13.5px;line-height:1.8;"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2027 مدارس ورياض التسامح الخاصة — جميع الحقوق محفوظة | تطوير: <strong>أبو أشرقت</strong>
+</footer>
+
+<script src="./session-status.js"></script>
+<script src="./route-guard.js"></script>
+<script type="module">
+    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { auth, db } from "./firebase-config.js";
+    import { SCHOOL_CONTACTS, buildInquiryRef, buildWhatsAppUrl } from "./school-contacts-finance.js";
+
+    const bankListEl = document.getElementById("bankAccountsList");
+    const statusEl = document.getElementById("pfStatus");
+    const receiptBox = document.getElementById("receiptBox");
+    const receiptContent = document.getElementById("receiptContent");
+
+    bankListEl.innerHTML = (SCHOOL_CONTACTS.bankAccounts || []).map((b) => `
+        <div class="bank-item">
+            <strong>${b.bank}</strong>
+            <div>الاسم: ${b.accountName}</div>
+            <div>الحساب: <strong>${b.accountNumber}</strong></div>
+        </div>
+    `).join("");
+
+    function syncFinanceContact(ref = "", summary = "") {
+        const msg = `إشعار رسوم - ${SCHOOL_CONTACTS.schoolName} | مرجع: ${ref || "عام"}${summary ? " | " + summary : ""}`;
+        document.getElementById("pfWaFinance").href = buildWhatsAppUrl(SCHOOL_CONTACTS.financePhone, msg);
+        document.getElementById("pfTelFinance").href = `tel:+${SCHOOL_CONTACTS.financePhone}`;
+    }
+
+    function readFileMeta(file) {
+        return new Promise((resolve) => {
+            if (!file) return resolve(null);
+            if (file.size > 450 * 1024) {
+                resolve({ name: file.name, size: file.size, skippedBase64: true });
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => resolve({ name: file.name, type: file.type, dataUrl: reader.result });
+            reader.onerror = () => resolve({ name: file.name, error: true });
+            reader.readAsDataURL(file);
+        });
+    }
+
+    document.getElementById("submitPaymentBtn").addEventListener("click", async () => {
+        const user = auth.currentUser;
+        if (!user?.uid) {
+            statusEl.style.color = "#b91c1c";
+            statusEl.textContent = "يرجى تسجيل الدخول بحساب ولي الأمر أولاً.";
+            return;
+        }
+
+        const studentName = document.getElementById("pfStudentName").value.trim();
+        const grade = document.getElementById("pfGrade").value.trim();
+        const method = document.getElementById("pfMethod").value;
+        const amount = Number(document.getElementById("pfAmount").value || 0);
+        const transferRef = document.getElementById("pfTransferRef").value.trim();
+        const file = document.getElementById("pfReceiptFile").files?.[0] || null;
+
+        if (!studentName || amount <= 0) {
+            statusEl.style.color = "#b91c1c";
+            statusEl.textContent = "أدخل اسم الطالب والمبلغ بشكل صحيح.";
+            return;
+        }
+
+        const receiptRef = buildInquiryRef("RCP");
+        const attachment = await readFileMeta(file);
+
+        const payload = {
+            receiptRef,
+            parentUid: user.uid,
+            parentEmail: user.email || "",
+            studentName,
+            grade,
+            method,
+            amount,
+            transferRef: transferRef || (method === "دفع كاش" ? "CASH" : ""),
+            attachmentName: attachment?.name || null,
+            attachmentDataUrl: attachment?.dataUrl || null,
+            status: "pending_verification",
+            submittedAt: new Date().toISOString()
+        };
+
+        const localKey = "tasamuh_parent_payments";
+        const localList = JSON.parse(localStorage.getItem(localKey) || "[]");
+        localList.unshift(payload);
+        localStorage.setItem(localKey, JSON.stringify(localList));
+
+        let cloudId = "";
+        try {
+            const docRef = await addDoc(collection(db, "finance_payments"), {
+                ...payload,
+                createdAt: serverTimestamp()
+            });
+            cloudId = docRef.id;
+            statusEl.style.color = "#15803d";
+            statusEl.textContent = `تم إرسال الإشعار سحابياً وإصدار الإيصال (${receiptRef}).`;
+        } catch (err) {
+            statusEl.style.color = "#b45309";
+            statusEl.textContent = `حُفظ الإيصال محلياً؛ تحقق من صلاحيات Firestore (${err?.code || "sync"}).`;
+        }
+
+        receiptContent.innerHTML = `
+            <div><strong>رقم الإيصال:</strong> ${receiptRef} ${cloudId ? `(مرجع سحابي: ${cloudId})` : ""}</div>
+            <div><strong>الطالب:</strong> ${studentName} — <strong>الصف:</strong> ${grade || "-"}</div>
+            <div><strong>طريقة السداد:</strong> ${method} — <strong>المبلغ:</strong> ${amount}</div>
+            <div><strong>رقم الإشعار البنكي:</strong> ${payload.transferRef || "-"}</div>
+            <div><strong>المرفق:</strong> ${attachment?.name || "لا يوجد"}</div>
+            <div><strong>الحالة:</strong> بانتظار التحقق من الإدارة المالية</div>
+        `;
+        receiptBox.classList.add("show");
+        syncFinanceContact(receiptRef, `${studentName} - ${method} - ${amount}`);
+    });
+
+    document.getElementById("printReceiptBtn").addEventListener("click", () => window.print());
+    syncFinanceContact();
+</script>
+</body>
+</html>
