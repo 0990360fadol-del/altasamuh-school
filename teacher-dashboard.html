@@ -18,18 +18,27 @@
 
 <script type="module">
     import { SCHOOL_CONTACTS, buildInquiryRef, buildWhatsAppUrl } from "./school-contacts-finance.js";
+    import { auth } from "./firebase-config.js";
 
     const phoneInput = document.getElementById("myTeacherPhone");
     const topicInput = document.getElementById("teacherInquiryText");
     const refOut = document.getElementById("teacherRefOut");
 
-    const saved = JSON.parse(localStorage.getItem("tasamuh_teacher_contact") || "{}");
-    if (saved.phone) phoneInput.value = saved.phone;
+    function getContactKey() {
+        const session = window.TasamuhSession?.readActiveSession?.() || {};
+        const uid = auth.currentUser?.uid || session.uid || session.email || "default";
+        return `tasamuh_teacher_contact_${uid}`;
+    }
+
+    function loadSavedPhone() {
+        const saved = JSON.parse(localStorage.getItem(getContactKey()) || "{}");
+        if (saved.phone) phoneInput.value = saved.phone;
+    }
 
     function syncLinks() {
         const ref = buildInquiryRef("TCH");
         const topic = topicInput.value.trim() || "متابعة أكاديمية";
-        const myPhone = (phoneInput.value || saved.phone || "").replace(/\D/g, "");
+        const myPhone = (phoneInput.value || "").replace(/\D/g, "");
         const msg = `مرجع: ${ref} | ${topic}`;
 
         refOut.textContent = `مرجعية الاستفسار الحالية: ${ref}`;
@@ -53,9 +62,10 @@
     }
 
     document.getElementById("saveMyPhoneBtn").addEventListener("click", () => {
-        localStorage.setItem("tasamuh_teacher_contact", JSON.stringify({ phone: phoneInput.value.trim() }));
+        localStorage.setItem(getContactKey(), JSON.stringify({ phone: phoneInput.value.trim() }));
         syncLinks();
     });
     topicInput.addEventListener("input", syncLinks);
+    loadSavedPhone();
     syncLinks();
 </script>
