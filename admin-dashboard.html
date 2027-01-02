@@ -15,649 +15,384 @@
             max-width: 100%;
             overflow-x: clip;
             font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            color: #1e293b;
+            background: #f1f5f9;
+            color: #0f172a;
         }
         header {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: clip;
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
             color: #fff;
-            padding: 20px 12px;
+            padding: 18px 12px;
             text-align: center;
+            border-bottom: 4px solid #eab308;
         }
-        header img {
-            width: 66px;
-            height: 66px;
-            object-fit: contain;
-            background: #fff;
-            border-radius: 14px;
-            padding: 4px;
-            border: 1.5px solid #cbd5e1;
-        }
-        header h1 {
-            margin: 8px 0 6px;
-            font-size: clamp(18px, 3.4vw, 23px);
-            line-height: 1.35;
-        }
-        .toolbar-stack {
-            width: 100%;
-            max-width: 1080px;
-            margin: 12px auto 0;
-            display: grid;
-            gap: 9px;
-        }
-        .toolbar-row {
+        header h1 { margin: 8px 0 4px; font-size: clamp(19px, 3.4vw, 24px); }
+        .identity-strip {
+            margin: 10px auto 0;
+            max-width: 960px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 8px;
-            max-width: 100%;
+            font-size: 13px;
+            font-weight: 700;
         }
-        .toolbar-row .pill,
-        .toolbar-row .act,
-        .toolbar-row .btn {
-            max-width: 100%;
-            white-space: nowrap;
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .nav-links a {
+            color: #fef08a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border: 1px solid rgba(254, 240, 138, 0.4);
+            border-radius: 9px;
+            background: rgba(15, 23, 42, 0.35);
         }
         main {
             width: 100%;
-            max-width: 1120px;
-            margin: 16px auto 36px;
+            max-width: 1180px;
+            margin: 18px auto 34px;
             padding: 0 12px;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: 14px;
-            overflow-x: clip;
         }
-        .auth-strip {
-            background: #fff;
-            border: 1px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 12px 14px;
+        .toolbar {
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        button {
+            border: 1.5px solid #1e3a5f;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13.5px;
             font-weight: 700;
-            font-size: 13px;
-            min-width: 0;
+            cursor: pointer;
+            background: #1e3a5f;
+            color: #fff;
         }
-        .auth-strip > span {
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-        .quick-grid {
+        .btn-light { background: #fff; color: #0f172a; border-color: #94a3b8; }
+        .btn-approve { background: #15803d; border-color: #14532d; color: #fff; }
+        .btn-reject { background: #b91c1c; border-color: #7f1d1d; color: #fff; }
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
             gap: 12px;
-            min-width: 0;
+            margin-bottom: 16px;
         }
         .stat-card {
             background: #fff;
-            border: 1px solid #cbd5e1;
+            border: 1.5px solid #cbd5e1;
             border-radius: 14px;
-            padding: 16px 14px;
-            text-align: center;
-            text-decoration: none;
-            color: #1e293b;
-            min-width: 0;
-        }
-        .stat-card.blue { border-top: 4px solid #1e3a5f; }
-        .stat-card.pink { border-top: 4px solid #b56584; }
-        .stat-card.lime { border-top: 4px solid #7c9a5e; }
-        .stat-num { font-size: 26px; font-weight: 800; margin: 8px 0 12px; }
-        .section-card {
-            background: #fff;
-            border: 1px solid #cbd5e1;
-            border-radius: 16px;
             padding: 14px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-            min-width: 0;
-            max-width: 100%;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
         }
-        .section-head {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
+        .stat-card .label { font-size: 12.5px; color: #475569; font-weight: 700; }
+        .stat-card .value { font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 4px; }
+        .card {
+            background: #fff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
         }
-        .section-head h2 {
-            margin: 0;
-            font-size: clamp(15px, 2.6vw, 18px);
-            min-width: 0;
-        }
-        .table-wrap {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border-radius: 10px;
-        }
-        table {
-            width: 100%;
-            min-width: 640px;
-            border-collapse: collapse;
-            font-size: 13px;
-        }
-        th, td {
-            border: 1px solid #cbd5e1;
-            padding: 8px 6px;
-            text-align: center;
-            vertical-align: middle;
-        }
-        th { background: #1e293b; color: #f8fafc; white-space: nowrap; }
-        .action-cell {
-            display: inline-flex;
-            flex-wrap: nowrap;
-            gap: 6px;
-            justify-content: center;
-            align-items: center;
-            white-space: nowrap;
-        }
-        .action-cell .act {
-            padding: 6px 10px;
-            font-size: 12px;
-        }
+        .card h2 { margin: 0 0 12px; font-size: 17px; color: #1e3a5f; }
+        .table-wrap { width: 100%; overflow-x: auto; }
+        table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 13px; }
+        th, td { border: 1px solid #cbd5e1; padding: 9px 8px; text-align: center; }
+        th { background: #0f172a; color: #fff; white-space: nowrap; }
         .badge {
             display: inline-block;
             padding: 3px 9px;
             border-radius: 999px;
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 700;
-            white-space: nowrap;
+            background: #e2e8f0;
+            color: #0f172a;
         }
-        .badge-wait { background: #fef3c7; color: #92400e; }
         .badge-ok { background: #dcfce7; color: #166534; }
-        .badge-no { background: #fee2e2; color: #991b1b; }
-        .note {
-            font-size: 12.5px;
-            font-weight: 700;
-            margin-top: 8px;
-            overflow-wrap: anywhere;
-        }
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.65);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 12px;
-            z-index: 99999;
-        }
-        .modal-backdrop.open { display: flex; }
-        .modal-sheet {
-            width: 100%;
-            max-width: min(820px, 100%);
-            max-height: 90dvh;
-            overflow: auto;
-            background: #fff;
-            border: 1.5px solid #334155;
-            border-radius: 14px;
-            padding: 16px;
-        }
-        .official-head {
-            border: 1.5px solid #1e293b;
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-bottom: 12px;
-        }
-        .official-top { text-align: center; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
-        .official-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1.5px solid #1e293b;
-            padding-bottom: 8px;
-            font-size: 12.5px;
-            font-weight: 700;
-        }
-        .official-grid img { justify-self: center; }
-        .official-left { text-align: left; }
-        .official-sign {
-            margin-top: 16px;
-            padding-top: 10px;
-            border-top: 1px dashed #334155;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 700;
-        }
+        .badge-wait { background: #fef3c7; color: #92400e; }
+        .msg { margin-bottom: 12px; font-size: 13.5px; font-weight: 700; color: #1e3a5f; }
         footer {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: clip;
-            background: #1e293b;
+            background: #0f172a;
             color: #e2e8f0;
             text-align: center;
             padding: 16px 12px;
             font-size: 13px;
-            border-top: 3px solid #7c9a5e;
-        }
-        @media (max-width: 640px) {
-            .toolbar-row {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-            .toolbar-row > :last-child:nth-child(odd) {
-                grid-column: 1 / -1;
-            }
-            .official-grid {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            .official-left { text-align: center; }
-        }
-        @media print {
-            @page { size: A4 portrait; margin: 10mm; }
-            body * { visibility: hidden !important; }
-            #previewModal, #previewModal * { visibility: visible !important; }
-            #previewModal { position: static !important; background: #fff !important; padding: 0 !important; }
-            .modal-sheet { border: none !important; max-height: none !important; overflow: visible !important; padding: 0 !important; }
-            .no-print { display: none !important; }
+            border-top: 3px solid #eab308;
         }
     </style>
 </head>
 <body data-stage="all">
 <header>
-    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
+    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة" style="width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:4px;">
     <h1>لوحة الإدارة — مدارس ورياض التسامح الخاصة</h1>
-
-    <div class="toolbar-stack">
-        <div class="toolbar-row themes">
-            <button type="button" class="pill pill-dark" onclick="setStage('all')">الهوية العامة</button>
-            <button type="button" class="pill pill-pink" onclick="setStage('primary')">المرحلة الابتدائية</button>
-            <button type="button" class="pill pill-lime" onclick="setStage('middle')">المرحلة المتوسطة</button>
-        </div>
-        <div class="toolbar-row nav">
-            <a href="#teachers-section" class="pill pill-pink">المعلمون الجدد</a>
-            <a href="#parents-section" class="pill pill-dark">أولياء الأمور</a>
-            <a href="#results-section" class="pill pill-lime">الاختبارات والدرجات</a>
-            <a href="admin-classes-exams.html" class="pill btn-academic">الإدارة الأكاديمية</a>
-            <a href="teacher-results.html" class="pill pill-lime">حساب النتائج</a>
-            <a href="admin-approvals.html" class="pill pill-pink">الاعتمادات</a>
-            <a href="index.html" class="pill">الرئيسية</a>
-        </div>
+    <div id="adminIdentityStrip" class="identity-strip"></div>
+    <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="admin-approvals.html">الاعتمادات</a>
+        <a href="admin-classes-exams.html">الصفوف والاختبارات</a>
+        <a href="admin-finance.html">الإدارة المالية</a>
+        <a href="teacher-results.html">كشوف النتائج</a>
     </div>
 </header>
 
 <main>
-    <div id="adminIdentityStrip" class="tasamuh-identity-strip"></div>
-
-    <div class="auth-strip">
-        <span id="adminAuthStatus">جاري التحقق من جلسة المدير...</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="admin-login.html" class="pill pill-dark">دخول المدير</a>
-            <button type="button" id="adminLogoutBtn" class="act btn-no">تسجيل الخروج</button>
-        </div>
+    <div class="toolbar">
+        <button type="button" id="refreshAllBtn">تحديث كل البيانات</button>
+        <button type="button" id="logoutAdminBtn" class="btn-light">تسجيل الخروج</button>
     </div>
+    <div id="adminStatusMsg" class="msg"></div>
 
-    <section class="quick-grid">
-        <div class="stat-card pink">
-            <div>المعلمون الجدد بانتظار القبول</div>
-            <div class="stat-num" id="countTeachers">0</div>
-            <a href="#teachers-section" class="pill pill-pink">مراجعة المعلمين</a>
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="label">طلبات الحسابات المعلقة</div>
+            <div class="value" id="pendingAccountsCount">0</div>
         </div>
-        <div class="stat-card blue">
-            <div>طلبات التسجيل والحجز لأولياء الأمور</div>
-            <div class="stat-num" id="countParents">0</div>
-            <a href="#parents-section" class="pill pill-dark">مراجعة الطلبات</a>
+        <div class="stat-card">
+            <div class="label">الحسابات المعتمدة</div>
+            <div class="value" id="approvedAccountsCount">0</div>
         </div>
-        <div class="stat-card lime">
-            <div>ملف الاختبارات والدرجات المرسلة</div>
-            <div class="stat-num" id="countResults">0</div>
-            <a href="#results-section" class="pill pill-lime">معاينة الكشوف</a>
+        <div class="stat-card">
+            <div class="label">كشوف النتائج بانتظار المراجعة</div>
+            <div class="value" id="pendingResultsCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">الكشوف المعتمدة</div>
+            <div class="value" id="approvedResultsCount">0</div>
         </div>
     </section>
 
-    <section class="section-card" id="teachers-section">
-        <div class="section-head">
-            <h2>نافذة المعلمون الجدد</h2>
-            <button type="button" class="act btn-ref" id="refreshAllBtn">تحديث كل البيانات</button>
-        </div>
+    <section class="card">
+        <h2>طلبات الحسابات (المعلمون / الطلاب / أولياء الأمور)</h2>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
                         <th>الاسم</th>
-                        <th>البريد الإلكتروني</th>
-                        <th>الرقم الوظيفي</th>
-                        <th>المصدر</th>
-                        <th>الحالة</th>
-                        <th>إجراء</th>
-                    </tr>
-                </thead>
-                <tbody id="teachersBody"></tbody>
-            </table>
-        </div>
-        <div id="adminNote" class="note"></div>
-    </section>
-
-    <section class="section-card" id="parents-section">
-        <div class="section-head">
-            <h2>طلبات التسجيل والحجز لأولياء الأمور والطلاب</h2>
-        </div>
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>الاسم</th>
-                        <th>الصفة</th>
+                        <th>الدور</th>
                         <th>المرحلة</th>
-                        <th>البريد / الرقم</th>
-                        <th>المصدر</th>
+                        <th>البريد الإلكتروني</th>
                         <th>الحالة</th>
-                        <th>إجراء</th>
+                        <th>الإجراء</th>
                     </tr>
                 </thead>
-                <tbody id="parentsBody"></tbody>
+                <tbody id="accountsTableBody">
+                    <tr><td colspan="6">جاري التحميل...</td></tr>
+                </tbody>
             </table>
         </div>
     </section>
 
-    <section class="section-card" id="results-section">
-        <div class="section-head">
-            <h2>ملف الاختبارات والدرجات (الكشوف المرسلة من المعلمين)</h2>
-            <a href="admin-classes-exams.html" class="pill btn-academic">الإدارة الأكاديمية</a>
-        </div>
+    <section class="card">
+        <h2>ملف الاختبارات والدرجات (كشوف المعلمين)</h2>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>الوثيقة / الاختبار</th>
-                        <th>الصف / المرحلة</th>
+                        <th>العنوان</th>
+                        <th>الصف</th>
+                        <th>المعلم</th>
                         <th>عدد الطلاب</th>
-                        <th>الأول على الكشف</th>
-                        <th>المصدر</th>
                         <th>الحالة</th>
-                        <th>إجراء</th>
+                        <th>الاعتماد</th>
                     </tr>
                 </thead>
-                <tbody id="resultsBody"></tbody>
+                <tbody id="resultsTableBody">
+                    <tr><td colspan="6">جاري التحميل...</td></tr>
+                </tbody>
             </table>
         </div>
     </section>
 </main>
 
-<div id="previewModal" class="modal-backdrop">
-    <div class="modal-sheet">
-        <div class="official-head">
-            <div class="official-top">بسم الله الرحمن الرحيم</div>
-            <div class="official-grid">
-                <div>
-                    <div>وزارة التعليم والتربية الوطنية</div>
-                    <div>مدرسة التسامح الخاصة بنين &amp; بنات</div>
-                    <div>محلية شرق النيل — السودان</div>
-                </div>
-                <img src="logo.png" alt="شعار المدرسة" style="width:54px;height:54px;object-fit:contain;">
-                <div class="official-left">
-                    <div>الوثيقة: <span id="prevDocType">كشف نتيجة</span></div>
-                    <div>العام الدراسي: 2026 / 2027م</div>
-                    <div>الصف: <span id="prevGrade">-</span></div>
-                </div>
-            </div>
-            <div style="padding-top:8px;font-size:13px;font-weight:700;">
-                العنوان: <span id="prevTitle">-</span> | المعلم: <span id="prevTeacher">-</span>
-            </div>
-        </div>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>الترتيب</th>
-                        <th>الاسم</th>
-                        <th>المجموع</th>
-                        <th>النسبة</th>
-                        <th>التقدير</th>
-                        <th>الحالة</th>
-                    </tr>
-                </thead>
-                <tbody id="previewRows"></tbody>
-            </table>
-        </div>
-
-        <div class="official-sign">
-            <div>مراجعة الكنترول: 2nd Intermediate / القسم</div>
-            <div>اعتماد مدير المدرسة: الأستاذ إبراهيم</div>
-        </div>
-
-        <div class="no-print" style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;">
-            <button type="button" class="act btn-print" onclick="window.print()">طباعة A4</button>
-            <button type="button" class="act btn-no" id="closePreviewBtn">إغلاق</button>
-        </div>
-    </div>
-</div>
-
-<footer>© 2027 مدارس ورياض التسامح الخاصة — لوحة الإدارة الموحدة</footer>
-
-<script>
-    function setStage(stage) {
-        document.body.dataset.stage = stage;
-        localStorage.setItem("tasamuhTheme", stage);
-        if (window.setTasamuhStage) window.setTasamuhStage(stage);
-    }
-    const savedTheme = localStorage.getItem("tasamuhTheme");
-    if (savedTheme) document.body.dataset.stage = savedTheme;
-</script>
+<footer>
+    © 2027 مدارس ورياض التسامح الخاصة — جميع الحقوق محفوظة | تطوير: <strong>أبو أشرقت</strong>
+</footer>
 
 <script src="./session-status.js"></script>
+<script src="./route-guard.js"></script>
 <script type="module">
-    import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
-    import { db } from "./firebase-config.js";
-    import { enforceRouteAccess, logoutAndRedirect } from "./route-guard.js";
+    import { signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import {
+        collection,
+        getDocs,
+        doc,
+        updateDoc,
+        setDoc,
+        serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { auth, db } from "./firebase-config.js";
 
-    const teachersBody = document.getElementById("teachersBody");
-    const parentsBody = document.getElementById("parentsBody");
-    const resultsBody = document.getElementById("resultsBody");
-    const adminNote = document.getElementById("adminNote");
-    const adminAuthStatus = document.getElementById("adminAuthStatus");
-    const previewModal = document.getElementById("previewModal");
+    const statusMsg = document.getElementById("adminStatusMsg");
+    const accountsBody = document.getElementById("accountsTableBody");
+    const resultsBody = document.getElementById("resultsTableBody");
 
-    let cachedSubmissions = [];
-
-    function badgeFor(status) {
-        if (status === "approved" || status === "active" || status === "approved_by_principal") {
-            return `<span class="badge badge-ok">معتمد</span>`;
-        }
-        if (status === "rejected") {
-            return `<span class="badge badge-no">مرفوض</span>`;
-        }
-        return `<span class="badge badge-wait">بانتظار المراجعة</span>`;
+    function renderIdentity() {
+        const s = window.TasamuhSession?.readActiveSession?.() || {};
+        const strip = document.getElementById("adminIdentityStrip");
+        if (!strip) return;
+        const name = s.fullName || "الأستاذ إبراهيم";
+        const role = s.role || "admin";
+        strip.innerHTML = `
+            <span class="badge badge-ok">المدير: ${name}</span>
+            <span class="badge">الدور: ${role}</span>
+            <span class="badge badge-ok">الحالة: نشط</span>
+        `;
     }
 
-    function sourceBadge(source) {
-        return source === "cloud"
-            ? `<span class="badge badge-ok">سحابي</span>`
-            : `<span class="badge badge-wait">محلي</span>`;
+    function escapeHtml(v) {
+        return String(v ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
     }
 
-    async function loadAccountRequests() {
+    async function loadAccounts() {
         let rows = [];
         try {
             const snap = await getDocs(collection(db, "account_requests"));
-            rows = snap.docs.map((d) => ({ id: d.id, source: "cloud", ...d.data() }));
-            adminNote.style.color = "#15803d";
-            adminNote.textContent = "متصل بقاعدة بيانات Firestore.";
+            rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         } catch (err) {
             const local = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
-            rows = local.map((item, i) => ({ id: "local-" + i, source: "local", ...item }));
-            adminNote.style.color = "#b45309";
-            adminNote.textContent = "يتم العرض من النسخة المحلية مؤقتاً: " + err.message;
+            rows = local.map((r, i) => ({ id: r.uid || `local-${i}`, ...r }));
+            statusMsg.textContent = `تنبيه: عرض النسخة المحلية للطلبات (${err?.code || "sync"}).`;
         }
 
-        const teachers = rows.filter((r) => r.role === "teacher");
-        const parentsAndStudents = rows.filter((r) => r.role !== "teacher");
+        const pending = rows.filter((r) => String(r.status || "").toLowerCase() === "pending_approval").length;
+        const approved = rows.filter((r) => ["approved", "active"].includes(String(r.status || "").toLowerCase())).length;
+        document.getElementById("pendingAccountsCount").textContent = String(pending);
+        document.getElementById("approvedAccountsCount").textContent = String(approved);
 
-        document.getElementById("countTeachers").textContent = teachers.length;
-        document.getElementById("countParents").textContent = parentsAndStudents.length;
-
-        teachersBody.innerHTML = teachers.length
-            ? teachers.map((t) => `
-                <tr>
-                    <td>${t.fullName || "-"}</td>
-                    <td>${t.email || "-"}</td>
-                    <td>${t.code || "-"}</td>
-                    <td>${sourceBadge(t.source)}</td>
-                    <td>${badgeFor(t.status)}</td>
-                    <td>
-                        <div class="action-cell">
-                            <button class="act btn-ok" data-req-id="${t.id}" data-status="approved">اعتماد</button>
-                            <button class="act btn-no" data-req-id="${t.id}" data-status="rejected">رفض</button>
-                        </div>
-                    </td>
-                </tr>
-            `).join("")
-            : `<tr><td colspan="6">لا توجد طلبات معلمين جدد حالياً.</td></tr>`;
-
-        parentsBody.innerHTML = parentsAndStudents.length
-            ? parentsAndStudents.map((p) => `
-                <tr>
-                    <td>${p.fullName || "-"}</td>
-                    <td>${p.role === "parent" ? "ولي أمر" : "طالب / حجز"}</td>
-                    <td>${p.stage === "primary" ? "ابتدائي" : (p.stage === "middle" ? "متوسط" : "-")}</td>
-                    <td>${p.email || p.code || "-"}</td>
-                    <td>${sourceBadge(p.source)}</td>
-                    <td>${badgeFor(p.status)}</td>
-                    <td>
-                        <div class="action-cell">
-                            <button class="act btn-ok" data-req-id="${p.id}" data-status="approved">قبول الطلب</button>
-                            <button class="act btn-no" data-req-id="${p.id}" data-status="rejected">رفض</button>
-                        </div>
-                    </td>
-                </tr>
-            `).join("")
-            : `<tr><td colspan="7">لا توجد طلبات تسجيل أو حجز حالياً.</td></tr>`;
-    }
-
-    async function loadResultsSubmissions() {
-        let list = [];
-        try {
-            const snap = await getDocs(collection(db, "results_submissions"));
-            list = snap.docs.map((d) => ({ id: d.id, source: "cloud", ...d.data() }));
-        } catch (_) {
-            list = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]")
-                .map((item, idx) => ({ id: item.id || "local-" + idx, source: "local", ...item }));
-        }
-
-        cachedSubmissions = list;
-        document.getElementById("countResults").textContent = list.length;
-
-        resultsBody.innerHTML = list.length
-            ? list.map((item) => {
-                const top = item.results?.[0];
-                return `
-                    <tr>
-                        <td><strong>${item.docType || "كشف نتيجة"}:</strong> ${item.examTitle || "-"}</td>
-                        <td>${item.gradeName || "-"}</td>
-                        <td>${item.results?.length || 0}</td>
-                        <td>${top ? `${top.name} (${top.percentage}%)` : "-"}</td>
-                        <td>${sourceBadge(item.source)}</td>
-                        <td>${badgeFor(item.status)}</td>
-                        <td>
-                            <div class="action-cell">
-                                <button class="act btn-ref" data-preview-id="${item.id}">معاينة / طباعة</button>
-                                <button class="act btn-ok" data-sub-id="${item.id}" data-source="${item.source}">اعتماد الكشف</button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join("")
-            : `<tr><td colspan="7">لا توجد كشوف نتائج مرسلة بعد.</td></tr>`;
-    }
-
-    enforceRouteAccess({
-        allowedRoles: ["admin"],
-        loginRole: "admin",
-        stripId: "adminIdentityStrip",
-        onAuthorized: ({ user }) => {
-            adminAuthStatus.textContent = `جلسة الإدارة نشطة: ${user.email || user.uid}`;
-            loadAccountRequests();
-            loadResultsSubmissions();
-        }
-    });
-
-    document.getElementById("adminLogoutBtn").addEventListener("click", () => logoutAndRedirect("admin"));
-
-    document.getElementById("closePreviewBtn").addEventListener("click", () => {
-        previewModal.classList.remove("open");
-    });
-
-    document.addEventListener("click", async (e) => {
-        const prevBtn = e.target.closest("button[data-preview-id]");
-        if (prevBtn) {
-            const item = cachedSubmissions.find((x) => String(x.id) === String(prevBtn.dataset.previewId));
-            if (!item) return;
-            document.getElementById("prevDocType").textContent = item.docType || "كشف نتيجة";
-            document.getElementById("prevGrade").textContent = item.gradeName || "-";
-            document.getElementById("prevTitle").textContent = item.examTitle || "-";
-            document.getElementById("prevTeacher").textContent = item.teacherEmail || "أ. فضل إسحاق";
-            const rows = Array.isArray(item.results) ? item.results : [];
-            document.getElementById("previewRows").innerHTML = rows.length
-                ? rows.map((r) => `
-                    <tr>
-                        <td>${r.rank ?? "-"}</td>
-                        <td>${r.name || "-"}</td>
-                        <td>${r.total ?? "-"} / ${r.totalMax ?? "-"}</td>
-                        <td>${r.percentage ?? "-"}%</td>
-                        <td>${r.rating || "-"}</td>
-                        <td>${r.passed ? "ناجح" : "يحتاج متابعة"}</td>
-                    </tr>
-                `).join("")
-                : `<tr><td colspan="6">لا توجد بيانات تفصيلية للكشف.</td></tr>`;
-            previewModal.classList.add("open");
+        if (!rows.length) {
+            accountsBody.innerHTML = `<tr><td colspan="6">لا توجد طلبات حسابات حالياً.</td></tr>`;
             return;
         }
 
-        const reqBtn = e.target.closest("button[data-req-id]");
-        if (reqBtn) {
-            const id = reqBtn.dataset.reqId;
-            const status = reqBtn.dataset.status;
-            try {
-                await updateDoc(doc(db, "account_requests", id), { status });
-                adminNote.style.color = "#15803d";
-                adminNote.textContent = "تم تحديث حالة الطلب في قاعدة البيانات.";
-                loadAccountRequests();
-            } catch (err) {
-                adminNote.style.color = "#b91c1c";
-                adminNote.textContent = "تعذّر تحديث الطلب: " + err.message;
-            }
+        accountsBody.innerHTML = rows.map((r) => {
+            const st = String(r.status || "pending_approval").toLowerCase();
+            const isOk = ["approved", "active"].includes(st);
+            return `
+                <tr>
+                    <td>${escapeHtml(r.fullName || "-")}</td>
+                    <td>${escapeHtml(r.role || "-")}</td>
+                    <td>${escapeHtml(r.stage || "-")}</td>
+                    <td>${escapeHtml(r.email || "-")}</td>
+                    <td><span class="badge ${isOk ? "badge-ok" : "badge-wait"}">${escapeHtml(r.status || "pending_approval")}</span></td>
+                    <td>
+                        <button type="button" class="btn-approve" data-acc-approve="${escapeHtml(r.id)}" data-role="${escapeHtml(r.role || "teacher")}" data-name="${escapeHtml(r.fullName || "")}" data-email="${escapeHtml(r.email || "")}">اعتماد</button>
+                        <button type="button" class="btn-reject" data-acc-reject="${escapeHtml(r.id)}">رفض</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    async function loadResults() {
+        let rows = [];
+        try {
+            const snap = await getDocs(collection(db, "results_submissions"));
+            rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        } catch (_) {
+            const local = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
+            rows = local;
         }
 
-        const subBtn = e.target.closest("button[data-sub-id]");
-        if (subBtn) {
-            const id = subBtn.dataset.subId;
-            const source = subBtn.dataset.source;
-            if (source === "cloud") {
-                try {
-                    await updateDoc(doc(db, "results_submissions", id), { status: "approved_by_principal" });
-                    adminNote.style.color = "#15803d";
-                    adminNote.textContent = "تم اعتماد الكشف سحابياً.";
-                    loadResultsSubmissions();
-                } catch (err) {
-                    adminNote.style.color = "#b91c1c";
-                    adminNote.textContent = "تعذّر اعتماد الكشف: " + err.message;
-                }
-            } else {
-                const local = JSON.parse(localStorage.getItem("tasamuh_results_submissions") || "[]");
-                const target = local.find((x) => x.id === id);
-                if (target) target.status = "approved_by_principal";
-                localStorage.setItem("tasamuh_results_submissions", JSON.stringify(local));
-                loadResultsSubmissions();
+        const pending = rows.filter((r) => String(r.status || "").toLowerCase() === "pending_review").length;
+        const approved = rows.filter((r) => String(r.status || "").toLowerCase() === "approved_by_principal").length;
+        document.getElementById("pendingResultsCount").textContent = String(pending);
+        document.getElementById("approvedResultsCount").textContent = String(approved);
+
+        if (!rows.length) {
+            resultsBody.innerHTML = `<tr><td colspan="6">لا توجد كشوف نتائج مرسلة بعد.</td></tr>`;
+            return;
+        }
+
+        resultsBody.innerHTML = rows.map((r) => {
+            const isOk = String(r.status || "").toLowerCase() === "approved_by_principal";
+            const count = Array.isArray(r.results) ? r.results.length : 0;
+            return `
+                <tr>
+                    <td>${escapeHtml(r.examTitle || r.docType || "-")}</td>
+                    <td>${escapeHtml(r.gradeName || r.gradeId || "-")}</td>
+                    <td>${escapeHtml(r.teacherEmail || "-")}</td>
+                    <td>${count}</td>
+                    <td><span class="badge ${isOk ? "badge-ok" : "badge-wait"}">${escapeHtml(r.status || "pending_review")}</span></td>
+                    <td>
+                        <button type="button" class="btn-approve" data-res-approve="${escapeHtml(r.id)}">اعتماد الكشف</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    accountsBody.addEventListener("click", async (e) => {
+        const approveBtn = e.target.closest("[data-acc-approve]");
+        const rejectBtn = e.target.closest("[data-acc-reject]");
+        if (!approveBtn && !rejectBtn) return;
+
+        const id = (approveBtn || rejectBtn).dataset.accApprove || rejectBtn.dataset.accReject;
+        const nextStatus = approveBtn ? "approved" : "rejected";
+
+        try {
+            await updateDoc(doc(db, "account_requests", id), {
+                status: nextStatus,
+                reviewedAt: serverTimestamp()
+            });
+            if (approveBtn) {
+                await setDoc(doc(db, "users", id), {
+                    uid: id,
+                    role: approveBtn.dataset.role || "teacher",
+                    fullName: approveBtn.dataset.name || "",
+                    email: approveBtn.dataset.email || "",
+                    status: "active",
+                    updatedAt: serverTimestamp()
+                }, { merge: true });
             }
+            statusMsg.textContent = `تم تحديث حالة الطلب (${id}) إلى ${nextStatus}.`;
+            await loadAccounts();
+        } catch (err) {
+            statusMsg.textContent = `تعذّر تحديث الطلب: ${err?.code || err?.message}`;
         }
     });
 
-    document.getElementById("refreshAllBtn").addEventListener("click", () => {
-        loadAccountRequests();
-        loadResultsSubmissions();
+    resultsBody.addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-res-approve]");
+        if (!btn) return;
+        const id = btn.dataset.resApprove;
+        try {
+            await updateDoc(doc(db, "results_submissions", id), {
+                status: "approved_by_principal",
+                approvedBy: "الأستاذ إبراهيم",
+                approvedAt: serverTimestamp()
+            });
+            statusMsg.textContent = `تم اعتماد الكشف (${id}) بواسطة الأستاذ إبراهيم.`;
+            await loadResults();
+        } catch (err) {
+            statusMsg.textContent = `تعذّر اعتماد الكشف: ${err?.code || err?.message}`;
+        }
     });
+
+    document.getElementById("refreshAllBtn").addEventListener("click", async () => {
+        statusMsg.textContent = "جاري تحديث البيانات...";
+        await Promise.all([loadAccounts(), loadResults()]);
+        statusMsg.textContent = "تم تحديث البيانات بنجاح.";
+    });
+
+    document.getElementById("logoutAdminBtn").addEventListener("click", async () => {
+        window.TasamuhSession?.clearAllSessions?.();
+        try { await signOut(auth); } catch (_) {}
+        window.location.replace("admin-login.html");
+    });
+
+    renderIdentity();
+    await Promise.all([loadAccounts(), loadResults()]);
 </script>
 <script src="./school-branding.js"></script>
 <script src="./stage-theme.js"></script>
