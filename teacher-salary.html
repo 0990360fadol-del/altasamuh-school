@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرتب الشهري والتواصل المالي - بوابة المعلم</title>
+    <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+            background: #090d16;
+            color: #0f172a;
+        }
+        header {
+            background: linear-gradient(135deg, #090d16, #1e293b);
+            color: #fff;
+            padding: 18px 12px;
+            text-align: center;
+            border-bottom: 4px solid #a3e635;
+        }
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .nav-links a {
+            color: #a3e635;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border: 1px solid rgba(163, 230, 53, 0.35);
+            border-radius: 8px;
+        }
+        main {
+            max-width: 980px;
+            margin: 18px auto 34px;
+            padding: 0 12px;
+        }
+        .card {
+            background: #fff;
+            border: 2px solid #090d16;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+        .card h2 { margin: 0 0 10px; font-size: 17px; color: #090d16; }
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+        input {
+            width: 100%;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1.5px solid #090d16;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        button, .action-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1.5px solid #090d16;
+        }
+        button { background: #15803d; color: #fff; border-color: #052e16; }
+        .btn-wa { background: #166534; color: #fff; }
+        .btn-call { background: #090d16; color: #a3e635; }
+        table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; }
+        th { background: #090d16; color: #fff; }
+        .table-wrap { overflow-x: auto; }
+        .msg { margin-top: 10px; font-weight: 700; font-size: 13.5px; }
+        footer {
+            background: #090d16;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 16px 12px;
+            font-size: 13px;
+            border-top: 3px solid #a3e635;
+        }
+    </style>
+</head>
+<body data-stage="middle">
+<header>
+    <img src="logo.png" alt="شعار المدرسة" style="width:60px;height:60px;background:#fff;border-radius:12px;padding:4px;">
+    <h1>المرتب الشهري والتواصل المالي — بوابة المعلم</h1>
+    <div class="nav-links">
+        <a href="teacher-dashboard.html">لوحة المعلم</a>
+        <a href="teacher-results.html">كشوف النتائج</a>
+        <a href="index.html">الرئيسية</a>
+    </div>
+</header>
+
+<main>
+    <section class="card">
+        <h2>طلب كشف / صرف المرتب الشهري</h2>
+        <div class="grid-form">
+            <input id="tsTeacherName" placeholder="اسم المعلم">
+            <input id="tsMonth" value="يناير 2027" placeholder="الشهر">
+            <input id="tsAmount" type="number" min="0" step="0.5" placeholder="المبلغ المتوقع (اختياري)">
+            <input id="tsNote" placeholder="ملاحظة (سلف / استفسار مرتب)">
+        </div>
+        <div class="actions">
+            <button type="button" id="requestSalaryBtn">إرسال طلب المرتب للمالية</button>
+            <a id="tsWaFinance" class="action-link btn-wa" target="_blank" rel="noopener">واتساب الإدارة المالية</a>
+            <a id="tsTelFinance" class="action-link btn-call">اتصال بالمالية</a>
+            <a id="tsWaPrincipal" class="action-link btn-wa" target="_blank" rel="noopener">واتساب المدير</a>
+        </div>
+        <div id="tsStatus" class="msg"></div>
+    </section>
+
+    <section class="card">
+        <h2>سجل طلباتي الشهرية</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>المرجع</th><th>الشهر</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+                <tbody id="tsHistoryBody"><tr><td colspan="4">جاري التحميل...</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2027 مدارس ورياض التسامح الخاصة — جميع الحقوق محفوظة | تطوير: <strong>أبو أشرقت</strong>
+</footer>
+
+<script src="./session-status.js"></script>
+<script src="./route-guard.js"></script>
+<script type="module">
+    import { collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { auth, db } from "./firebase-config.js";
+    import { SCHOOL_CONTACTS, buildInquiryRef, buildWhatsAppUrl } from "./school-contacts-finance.js";
+
+    const statusEl = document.getElementById("tsStatus");
+    const historyBody = document.getElementById("tsHistoryBody");
+    const nameInput = document.getElementById("tsTeacherName");
+
+    const session = window.TasamuhSession?.readActiveSession?.() || {};
+    if (session.fullName) nameInput.value = session.fullName;
+
+    function syncContacts(ref = "", month = "") {
+        const msg = `طلب مرتب - ${SCHOOL_CONTACTS.schoolName} | مرجع: ${ref || "عام"} | شهر: ${month || ""}`;
+        document.getElementById("tsWaFinance").href = buildWhatsAppUrl(SCHOOL_CONTACTS.financePhone, msg);
+        document.getElementById("tsTelFinance").href = `tel:+${SCHOOL_CONTACTS.financePhone}`;
+        document.getElementById("tsWaPrincipal").href = buildWhatsAppUrl(SCHOOL_CONTACTS.principalPhone, msg);
+    }
+
+    async function loadHistory() {
+        const uid = auth.currentUser?.uid || session.uid;
+        let rows = [];
+        if (uid) {
+            try {
+                const q = query(collection(db, "salary_requests"), where("teacherUid", "==", uid));
+                const snap = await getDocs(q);
+                rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            } catch (_) {}
+        }
+        if (!rows.length) {
+            rows = JSON.parse(localStorage.getItem("tasamuh_salary_requests") || "[]");
+        }
+        historyBody.innerHTML = rows.length ? rows.map((r) => `
+            <tr>
+                <td>${r.salaryRef || r.id}</td>
+                <td>${r.month || "-"}</td>
+                <td>${r.amount || "-"}</td>
+                <td>${r.status || "pending_finance"}</td>
+            </tr>
+        `).join("") : `<tr><td colspan="4">لا توجد طلبات مسجلة بعد.</td></tr>`;
+    }
+
+    document.getElementById("requestSalaryBtn").addEventListener("click", async () => {
+        const user = auth.currentUser;
+        if (!user?.uid) {
+            statusEl.style.color = "#b91c1c";
+            statusEl.textContent = "يرجى تسجيل الدخول بحساب المعلم أولاً.";
+            return;
+        }
+
+        const salaryRef = buildInquiryRef("SAL");
+        const month = document.getElementById("tsMonth").value.trim() || "يناير 2027";
+        const amount = Number(document.getElementById("tsAmount").value || 0);
+        const note = document.getElementById("tsNote").value.trim();
+        const teacherName = nameInput.value.trim() || user.email || "معلم";
+
+        const payload = {
+            salaryRef,
+            teacherUid: user.uid,
+            teacherEmail: user.email || "",
+            teacherName,
+            month,
+            amount,
+            note,
+            status: "pending_finance",
+            submittedAt: new Date().toISOString()
+        };
+
+        const localList = JSON.parse(localStorage.getItem("tasamuh_salary_requests") || "[]");
+        localList.unshift(payload);
+        localStorage.setItem("tasamuh_salary_requests", JSON.stringify(localList));
+
+        try {
+            await addDoc(collection(db, "salary_requests"), {
+                ...payload,
+                createdAt: serverTimestamp()
+            });
+            statusEl.style.color = "#15803d";
+            statusEl.textContent = `تم إرسال طلب المرتب للمالية (مرجع: ${salaryRef}).`;
+        } catch (err) {
+            statusEl.style.color = "#b45309";
+            statusEl.textContent = `حُفظ الطلب محلياً؛ تحقق من اعتماد المعلم وصلاحيات Firestore (${err?.code || "sync"}).`;
+        }
+
+        syncContacts(salaryRef, month);
+        await loadHistory();
+    });
+
+    syncContacts();
+    await loadHistory();
+</script>
+</body>
+</html>
