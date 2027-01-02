@@ -8,65 +8,91 @@
     <link rel="stylesheet" href="tasamuh-layout-guard.css">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-            background: #090d16;
-            color: #0f172a;
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-height: 100vh;
+            overflow-x: clip;
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif !important;
+            background: #090d16 !important;
+            color: #0f172a !important;
+            display: flex;
+            flex-direction: column;
         }
         header {
-            background: linear-gradient(135deg, #090d16, #1e293b);
-            color: #fff;
-            padding: 18px 12px;
-            text-align: center;
-            border-bottom: 4px solid #a3e635;
+            background: linear-gradient(135deg, #090d16, #1e293b) !important;
+            color: #ffffff !important;
+            padding: 18px 12px !important;
+            text-align: center !important;
+            border-bottom: 4px solid #a3e635 !important;
+        }
+        header h1 {
+            margin: 8px 0 4px !important;
+            font-size: clamp(18px, 3.3vw, 23px) !important;
+            color: #ffffff !important;
         }
         .nav-links {
-            display: flex;
+            display: flex !important;
             flex-wrap: wrap;
             justify-content: center;
             gap: 8px;
             margin-top: 10px;
         }
         .nav-links a {
-            color: #a3e635;
-            text-decoration: none;
+            color: #a3e635 !important;
+            text-decoration: none !important;
             font-size: 13px;
             font-weight: 700;
-            padding: 5px 11px;
-            border: 1px solid rgba(163, 230, 53, 0.35);
-            border-radius: 8px;
+            padding: 6px 12px;
+            border: 1px solid rgba(163, 230, 53, 0.45);
+            border-radius: 9px;
+            background: rgba(9, 13, 22, 0.55);
+        }
+        .system-controls-host {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
         }
         main {
-            max-width: 980px;
+            flex: 1;
+            width: 100%;
+            max-width: 1000px;
             margin: 18px auto 34px;
             padding: 0 12px;
         }
         .card {
-            background: #fff;
-            border: 2px solid #090d16;
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border: 2px solid #1e293b !important;
+            border-radius: 16px !important;
+            padding: 16px !important;
+            margin-bottom: 14px !important;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28) !important;
         }
-        .card h2 { margin: 0 0 10px; font-size: 17px; color: #090d16; }
+        .card h2 {
+            margin: 0 0 12px !important;
+            font-size: 17px !important;
+            color: #090d16 !important;
+        }
         .grid-form {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
             gap: 10px;
         }
         input {
             width: 100%;
             min-width: 0;
             padding: 10px 12px;
-            border: 1.5px solid #090d16;
+            border: 1.5px solid #0f172a !important;
             border-radius: 10px;
             font-size: 14px;
-            background: #fff;
+            background: #f8fafc !important;
+            color: #0f172a !important;
         }
         .actions {
-            display: flex;
+            display: flex !important;
             flex-wrap: wrap;
             gap: 8px;
             margin-top: 12px;
@@ -79,21 +105,66 @@
             border-radius: 10px;
             font-size: 13.5px;
             font-weight: 700;
-            text-decoration: none;
+            text-decoration: none !important;
             cursor: pointer;
             border: 1.5px solid #090d16;
         }
-        button { background: #15803d; color: #fff; border-color: #052e16; }
-        .btn-wa { background: #166534; color: #fff; }
-        .btn-call { background: #090d16; color: #a3e635; }
-        table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px; }
-        th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; }
-        th { background: #090d16; color: #fff; }
-        .table-wrap { overflow-x: auto; }
-        .msg { margin-top: 10px; font-weight: 700; font-size: 13.5px; }
+        button {
+            background: #15803d !important;
+            color: #ffffff !important;
+            border-color: #052e16 !important;
+        }
+        .btn-wa {
+            background: #166534 !important;
+            color: #ffffff !important;
+            border-color: #052e16 !important;
+        }
+        .btn-call {
+            background: #090d16 !important;
+            color: #a3e635 !important;
+            border-color: #090d16 !important;
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            min-width: 580px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 9px 8px;
+            text-align: center;
+        }
+        th {
+            background: #090d16 !important;
+            color: #ffffff !important;
+        }
+        .status-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status-pill.paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .msg {
+            margin-top: 10px;
+            font-weight: 700;
+            font-size: 13.5px;
+            color: #1e293b;
+        }
         footer {
-            background: #090d16;
-            color: #e2e8f0;
+            background: #090d16 !important;
+            color: #e2e8f0 !important;
             text-align: center;
             padding: 16px 12px;
             font-size: 13px;
@@ -103,13 +174,14 @@
 </head>
 <body data-stage="middle">
 <header>
-    <img src="logo.png" alt="شعار المدرسة" style="width:60px;height:60px;background:#fff;border-radius:12px;padding:4px;">
+    <img src="logo.png" alt="شعار مدرسة التسامح الخاصة" style="width:60px;height:60px;background:#fff;border-radius:12px;padding:4px;">
     <h1>المرتب الشهري والتواصل المالي — بوابة المعلم</h1>
     <div class="nav-links">
         <a href="teacher-dashboard.html">لوحة المعلم</a>
         <a href="teacher-results.html">كشوف النتائج</a>
         <a href="index.html">الرئيسية</a>
     </div>
+    <div id="systemControlsHost" class="system-controls-host"></div>
 </header>
 
 <main>
@@ -134,8 +206,17 @@
         <h2>سجل طلباتي الشهرية</h2>
         <div class="table-wrap">
             <table>
-                <thead><tr><th>المرجع</th><th>الشهر</th><th>المبلغ</th><th>الحالة</th></tr></thead>
-                <tbody id="tsHistoryBody"><tr><td colspan="4">جاري التحميل...</td></tr></tbody>
+                <thead>
+                    <tr>
+                        <th>المرجع</th>
+                        <th>الشهر</th>
+                        <th>المبلغ</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="tsHistoryBody">
+                    <tr><td colspan="4">جاري التحميل...</td></tr>
+                </tbody>
             </table>
         </div>
     </section>
@@ -150,20 +231,32 @@
 <script type="module">
     import { collection, addDoc, getDocs, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
-    import { SCHOOL_CONTACTS, buildInquiryRef, buildWhatsAppUrl } from "./school-contacts-finance.js";
+    import { SCHOOL_CONTACTS, buildInquiryRef, buildWhatsAppUrl, buildTelUrl } from "./school-contacts-finance.js";
+    import { mountSystemHeaderControls, pushNotification, getSystemSettings } from "./school-system-ui.js";
 
     const statusEl = document.getElementById("tsStatus");
     const historyBody = document.getElementById("tsHistoryBody");
     const nameInput = document.getElementById("tsTeacherName");
 
+    mountSystemHeaderControls("#systemControlsHost", { allowEditSettings: false });
+
     const session = window.TasamuhSession?.readActiveSession?.() || {};
     if (session.fullName) nameInput.value = session.fullName;
 
+    function getEffectiveContacts() {
+        const s = getSystemSettings();
+        return {
+            financePhone: s.financePhone || SCHOOL_CONTACTS.financePhone,
+            principalPhone: s.principalPhone || SCHOOL_CONTACTS.principalPhone
+        };
+    }
+
     function syncContacts(ref = "", month = "") {
+        const contacts = getEffectiveContacts();
         const msg = `طلب مرتب - ${SCHOOL_CONTACTS.schoolName} | مرجع: ${ref || "عام"} | شهر: ${month || ""}`;
-        document.getElementById("tsWaFinance").href = buildWhatsAppUrl(SCHOOL_CONTACTS.financePhone, msg);
-        document.getElementById("tsTelFinance").href = `tel:+${SCHOOL_CONTACTS.financePhone}`;
-        document.getElementById("tsWaPrincipal").href = buildWhatsAppUrl(SCHOOL_CONTACTS.principalPhone, msg);
+        document.getElementById("tsWaFinance").href = buildWhatsAppUrl(contacts.financePhone, msg);
+        document.getElementById("tsTelFinance").href = buildTelUrl(contacts.financePhone);
+        document.getElementById("tsWaPrincipal").href = buildWhatsAppUrl(contacts.principalPhone, msg);
     }
 
     async function loadHistory() {
@@ -179,14 +272,18 @@
         if (!rows.length) {
             rows = JSON.parse(localStorage.getItem("tasamuh_salary_requests") || "[]");
         }
-        historyBody.innerHTML = rows.length ? rows.map((r) => `
-            <tr>
-                <td>${r.salaryRef || r.id}</td>
-                <td>${r.month || "-"}</td>
-                <td>${r.amount || "-"}</td>
-                <td>${r.status || "pending_finance"}</td>
-            </tr>
-        `).join("") : `<tr><td colspan="4">لا توجد طلبات مسجلة بعد.</td></tr>`;
+        historyBody.innerHTML = rows.length ? rows.map((r) => {
+            const st = String(r.status || "pending_finance");
+            const isPaid = st === "paid";
+            return `
+                <tr>
+                    <td>${r.salaryRef || r.id}</td>
+                    <td>${r.month || "-"}</td>
+                    <td>${r.amount || "-"}</td>
+                    <td><span class="status-pill ${isPaid ? "paid" : ""}">${st}</span></td>
+                </tr>
+            `;
+        }).join("") : `<tr><td colspan="4">لا توجد طلبات مسجلة بعد.</td></tr>`;
     }
 
     document.getElementById("requestSalaryBtn").addEventListener("click", async () => {
@@ -231,10 +328,18 @@
             statusEl.textContent = `حُفظ الطلب محلياً؛ تحقق من اعتماد المعلم وصلاحيات Firestore (${err?.code || "sync"}).`;
         }
 
+        pushNotification({
+            title: "طلب مرتب شهري",
+            body: `أرسل ${teacherName} طلب مرتب لشهر ${month}.`,
+            ref: salaryRef,
+            role: "finance"
+        });
+
         syncContacts(salaryRef, month);
         await loadHistory();
     });
 
+    window.addEventListener("tasamuh:settings-updated", () => syncContacts());
     syncContacts();
     await loadHistory();
 </script>
