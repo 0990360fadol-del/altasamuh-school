@@ -52,6 +52,11 @@
             border-color: rgba(134, 239, 172, 0.6);
             color: #dcfce7;
         }
+        .system-controls-host {
+            margin-top: 12px;
+            display: flex;
+            justify-content: center;
+        }
         main {
             flex: 1;
             width: 100%;
@@ -185,6 +190,7 @@
     <h1>لوحة الإدارة — مدارس ورياض التسامح الخاصة</h1>
     <div class="sub-title">اختر القسم المطلوب لفتحه في صفحة مستقلة</div>
     <div id="adminIdentityStrip" class="identity-strip"></div>
+    <div id="systemControlsHost" class="system-controls-host"></div>
 </header>
 
 <main>
@@ -233,6 +239,18 @@
             <div class="hub-cta">فتح الإدارة المالية</div>
         </a>
 
+        <a class="hub-card" href="finance-dashboard.html">
+            <div>
+                <div class="hub-head">
+                    <div class="hub-icon">🧾</div>
+                    <span id="paymentsBadge" class="hub-tag hub-tag-warn">إشعارات: 0</span>
+                </div>
+                <h2 style="margin-top:12px;">لوحة الحساب المالي</h2>
+                <p>متابعة إشعارات سداد أولياء الأمور وطلبات مرتبات المعلمين في حساب مالي مستقل.</p>
+            </div>
+            <div class="hub-cta">فتح لوحة الحساب المالي</div>
+        </a>
+
         <a class="hub-card" href="admin-classes-exams.html">
             <div>
                 <div class="hub-head">
@@ -270,11 +288,15 @@
     import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
     import { getFinanceRecords } from "./school-contacts-finance.js";
+    import { mountSystemHeaderControls, pushNotification, getNotifications } from "./school-system-ui.js";
 
     const statusMsg = document.getElementById("adminStatusMsg");
     const approvalsBadge = document.getElementById("approvalsBadge");
     const resultsBadge = document.getElementById("resultsBadge");
     const financeBadge = document.getElementById("financeBadge");
+    const paymentsBadge = document.getElementById("paymentsBadge");
+
+    mountSystemHeaderControls("#systemControlsHost", { allowEditSettings: true });
 
     function renderIdentity() {
         const s = window.TasamuhSession?.readActiveSession?.() || {};
@@ -289,10 +311,25 @@
         `;
     }
 
+    function syncPendingNotification(key, title, count, ref) {
+        if (count <= 0) return;
+        const existing = getNotifications().some((n) => n.id === key);
+        if (!existing) {
+            pushNotification({
+                id: key,
+                title,
+                body: `يوجد (${count}) عنصر بانتظار المراجعة أو الاعتماد.`,
+                ref,
+                role: "admin"
+            });
+        }
+    }
+
     async function refreshIndicators() {
         statusMsg.textContent = "جاري تحديث المؤشرات...";
         let pendingAccounts = 0;
         let pendingResults = 0;
+        let pendingPayments = 0;
 
         try {
             const accSnap = await getDocs(collection(db, "account_requests"));
@@ -318,6 +355,18 @@
             ).length;
         }
 
+        try {
+            const paySnap = await getDocs(collection(db, "finance_payments"));
+            pendingPayments = paySnap.docs.filter(
+                (d) => String(d.data().status || "").toLowerCase() === "pending_verification"
+            ).length;
+        } catch (_) {
+            const localPay = JSON.parse(localStorage.getItem("tasamuh_parent_payments") || "[]");
+            pendingPayments = localPay.filter(
+                (r) => String(r.status || "").toLowerCase() === "pending_verification"
+            ).length;
+        }
+
         let financeCount = 0;
         try {
             financeCount = getFinanceRecords().length;
@@ -332,7 +381,15 @@
         resultsBadge.className = `hub-tag ${pendingResults ? "hub-tag-warn" : "hub-tag-ok"}`;
 
         financeBadge.textContent = `قيود: ${financeCount}`;
-        statusMsg.textContent = "المؤشرات محدّثة — اضغط على أي بطاقة لفتح صفحتها المستقلة.";
+
+        paymentsBadge.textContent = `إشعارات: ${pendingPayments}`;
+        paymentsBadge.className = `hub-tag ${pendingPayments ? "hub-tag-warn" : "hub-tag-ok"}`;
+
+        syncPendingNotification("sync-acc-pending", "طلبات حسابات معلقة", pendingAccounts, "ACC");
+        syncPendingNotification("sync-res-pending", "كشوف نتائج للمراجعة", pendingResults, "RES");
+        syncPendingNotification("sync-pay-pending", "إشعارات سداد رسوم", pendingPayments, "RCP");
+
+        statusMsg.textContent = "المؤشرات والإشعارات محدّثة — اضغط على أي بطاقة لفتح صفحتها المستقلة.";
     }
 
     document.getElementById("refreshCountsBtn").addEventListener("click", refreshIndicators);
@@ -351,4 +408,3 @@
 <script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
- 
