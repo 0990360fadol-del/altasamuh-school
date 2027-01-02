@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#1b2b40">
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="stage-theme.css">
+    <link rel="stylesheet" href="tasamuh-layout-guard.css">
     <title>مدرسة التسامح الخاصة | المنصة الإلكترونية</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; }
@@ -23,11 +24,11 @@
         header {
             width: 100%;
             color: #fff;
-            padding: 28px 16px 38px;
+            padding: 26px 16px 38px;
         }
         header img {
-            width: 84px;
-            height: 84px;
+            width: 82px;
+            height: 82px;
             object-fit: contain;
             background: #fff;
             border-radius: 18px;
@@ -39,23 +40,36 @@
         header p { margin: 0; font-size: 14.5px; opacity: 0.92; }
         main {
             width: 100%;
-            max-width: 920px;
+            max-width: 940px;
             margin: -20px auto 0;
             padding: 0 14px 38px;
             overflow-x: clip;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
         }
+        .active-session-box {
+            display: none;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            text-align: right;
+        }
+        .active-session-box.show { display: grid; gap: 10px; }
+        .active-session-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
         .hero-card {
             background: #fff;
             border-radius: 18px;
             padding: 22px 18px;
             box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
             border: 1px solid #cbd5e1;
-            margin-bottom: 22px;
         }
         .hero-card h2 { margin: 0 0 6px; font-size: 20px; }
         .hero-card p { margin: 0 0 14px; color: #475569; font-size: 14px; }
         .action-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-        .section-title { text-align: right; margin: 24px 4px 12px; font-size: 17px; font-weight: 800; color: #1e293b; }
+        .section-title { text-align: right; margin: 10px 4px 0; font-size: 17px; font-weight: 800; color: #1e293b; }
         .login-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
         .login-card {
             background: #fff;
@@ -70,7 +84,7 @@
         .card-primary { border-top: 4px solid #b56584; }
         .card-middle  { border-top: 4px solid #7c9a5e; }
         .card-admin   { border-top: 4px solid #1e3a5f; }
-        .icon { font-size: 36px; line-height: 1.25; }
+        .icon { font-size: 34px; line-height: 1.25; }
         .visitor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
         .visitor-card {
             background: #fff;
@@ -103,8 +117,8 @@
         .modal-backdrop.open { display: flex; }
         .modal-box {
             width: 100%;
-            max-width: 440px;
-            max-height: 90dvh;
+            max-width: 450px;
+            max-height: 92dvh;
             overflow-y: auto;
             background: #fff;
             border-radius: 18px;
@@ -115,14 +129,15 @@
         .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .modal-header h3 { margin: 0; font-size: 17px; }
         .close-btn { background: #f1f5f9; border: 1px solid #cbd5e1; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; }
-        .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-        .tab-btn { padding: 10px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; font-weight: 700; cursor: pointer; color: #1e293b; }
+        .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+        .tab-btn { padding: 9px 6px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: #1e293b; }
         .tab-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
         .form-group { margin-bottom: 11px; }
         .form-group label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: 700; }
         .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 10px; font-size: 14px; }
-        .submit-btn { width: 100%; padding: 12px; border: 1px solid #1e3a5f; border-radius: 11px; background: #1e3a5f; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
-        .status-msg { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; }
+        .submit-btn { width: 100%; padding: 12px; border: 1px solid #1e3a5f; border-radius: 11px; background: #1e3a5f; color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+        .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+        .status-msg { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; line-height: 1.5; }
         footer { background: #1e293b; color: #e2e8f0; padding: 18px 14px; font-size: 13px; border-top: 3px solid #7c9a5e; }
         @media (max-width: 720px) {
             .login-container, .visitor-grid { grid-template-columns: 1fr; }
@@ -135,12 +150,22 @@
     <h1>مدارس ورياض التسامح الخاصة</h1>
     <p>تغيير مفاهيم وإنارة عقول وفن وابتكار</p>
 </header>
+
 <main>
+    <section id="activeSessionBox" class="active-session-box">
+        <div id="homeIdentityStrip" class="tasamuh-identity-strip"></div>
+        <div class="active-session-actions">
+            <a id="openMyPortalBtn" href="student-dashboard.html" class="btn btn-primary">فتح لوحتي الآن</a>
+            <button type="button" id="homeLogoutBtn" class="btn btn-no">تسجيل الخروج</button>
+        </div>
+    </section>
+
     <section class="hero-card">
         <h2>مرحبًا بكم في المنصة الإلكترونية</h2>
         <p>هوية موحدة للابتدائي والمتوسط مع عرض هادئ ومناسب للطباعة</p>
         <div class="action-bar">
-            <button type="button" class="btn btn-primary" onclick="openAccountModal('register')">تسجيل حساب جديد</button>
+            <button type="button" class="btn btn-primary" onclick="openAccountModal('login')">تسجيل الدخول</button>
+            <button type="button" class="btn btn-ok" onclick="openAccountModal('register')">حساب جديد</button>
             <a href="student-dashboard.html?stage=primary" class="btn btn-pink">بوابة المرحلة الابتدائية</a>
             <a href="student-dashboard.html?stage=middle" class="btn btn-lime">بوابة المرحلة المتوسطة</a>
             <button type="button" class="btn" onclick="openAccountModal('reset')">استعادة كلمة المرور</button>
@@ -202,14 +227,28 @@
 <div id="accountModal" class="modal-backdrop">
     <div class="modal-box">
         <div class="modal-header">
-            <h3 id="modalTitle">تسجيل حساب جديد</h3>
+            <h3 id="modalTitle">تسجيل الدخول</h3>
             <button type="button" class="close-btn" onclick="closeAccountModal()">✕</button>
         </div>
         <div class="tabs">
-            <button type="button" id="tab-register" class="tab-btn active" onclick="switchTab('register')">تسجيل جديد</button>
-            <button type="button" id="tab-reset" class="tab-btn" onclick="switchTab('reset')">استعادة كلمة المرور</button>
+            <button type="button" id="tab-login" class="tab-btn active" onclick="switchTab('login')">دخول</button>
+            <button type="button" id="tab-register" class="tab-btn" onclick="switchTab('register')">حساب جديد</button>
+            <button type="button" id="tab-reset" class="tab-btn" onclick="switchTab('reset')">استعادة</button>
         </div>
-        <form id="registerForm">
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">البريد الإلكتروني</label>
+                <input type="email" id="loginEmail" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">كلمة المرور</label>
+                <input type="password" id="loginPassword" required autocomplete="current-password">
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="submit-btn">دخول وفتح لوحتي</button>
+        </form>
+
+        <form id="registerForm" style="display:none;">
             <div class="form-group">
                 <label for="regRole">نوع الحساب</label>
                 <select id="regRole" required>
@@ -238,11 +277,12 @@
                 <input type="email" id="regEmail" required>
             </div>
             <div class="form-group">
-                <label for="regPassword">كلمة المرور</label>
+                <label for="regPassword">كلمة المرور (6 أحرف فأكثر)</label>
                 <input type="password" id="regPassword" minlength="6" required>
             </div>
-            <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
+            <button type="submit" id="regSubmitBtn" class="submit-btn">إنشاء الحساب وفتح اللوحة</button>
         </form>
+
         <form id="resetForm" style="display:none;">
             <div class="form-group">
                 <label for="resetEmail">البريد الإلكتروني المسجل</label>
@@ -250,26 +290,152 @@
             </div>
             <button type="submit" class="submit-btn">إرسال رابط الاستعادة</button>
         </form>
+
         <div id="modalStatus" class="status-msg"></div>
     </div>
 </div>
 
+<script src="./session-status.js"></script>
 <script type="module">
-    import { createUserWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-    import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import {
+        signInWithEmailAndPassword,
+        createUserWithEmailAndPassword,
+        signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
     import { auth, db } from "./firebase-config.js";
+    import { normalizeAndValidateEmail, sendVerificationSafe, sendResetSafe, mapAuthError } from "./email-guard.js";
 
     const modalStatus = document.getElementById("modalStatus");
+    const activeSessionBox = document.getElementById("activeSessionBox");
+    const openMyPortalBtn = document.getElementById("openMyPortalBtn");
+
+    function portalFor(role, stage = "all") {
+        if (role === "admin") return "admin-dashboard.html";
+        if (role === "teacher") return "teacher-dashboard.html";
+        if (role === "parent") return "parent-dashboard.html";
+        return stage === "primary" || stage === "middle"
+            ? `student-dashboard.html?stage=${encodeURIComponent(stage)}`
+            : "student-dashboard.html";
+    }
+
+    function saveSessionForRole(role, payload) {
+        localStorage.removeItem("adminSession");
+        localStorage.removeItem("teacherSession");
+        localStorage.removeItem("parentSession");
+        if (role === "admin") localStorage.setItem("adminSession", JSON.stringify(payload));
+        else if (role === "teacher") localStorage.setItem("teacherSession", JSON.stringify(payload));
+        else if (role === "parent") localStorage.setItem("parentSession", JSON.stringify(payload));
+        else {
+            localStorage.setItem("studentInfo", JSON.stringify({
+                ...payload,
+                name: payload.fullName
+            }));
+            if (payload.stage === "primary" || payload.stage === "middle") {
+                localStorage.setItem("studentStage", payload.stage);
+            }
+        }
+        localStorage.setItem("tasamuhUser", JSON.stringify(payload));
+    }
+
+    function refreshActiveBox() {
+        const s = window.TasamuhSession?.readActiveSession();
+        if (!s) {
+            activeSessionBox.classList.remove("show");
+            return;
+        }
+        const savedUser = JSON.parse(localStorage.getItem("tasamuhUser") || "{}");
+        const role = savedUser.role || (localStorage.getItem("adminSession") ? "admin" : localStorage.getItem("teacherSession") ? "teacher" : localStorage.getItem("parentSession") ? "parent" : "student");
+        openMyPortalBtn.href = portalFor(role, savedUser.stage || localStorage.getItem("studentStage") || "all");
+        activeSessionBox.classList.add("show");
+        window.TasamuhSession?.renderIdentityStrip("homeIdentityStrip", role);
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("loginSubmitBtn");
+        const { email, valid } = normalizeAndValidateEmail(document.getElementById("loginEmail").value);
+        const password = document.getElementById("loginPassword").value;
+        if (!valid) {
+            modalStatus.style.color = "#9e4747";
+            modalStatus.textContent = "صيغة البريد الإلكتروني غير صحيحة.";
+            return;
+        }
+        btn.disabled = true;
+        modalStatus.style.color = "#1e3a5f";
+        modalStatus.textContent = "جاري التحقق من الحساب وفتح اللوحة...";
+        try {
+            const cred = await signInWithEmailAndPassword(auth, email, password);
+            const uid = cred.user.uid;
+            let role = "student";
+            let stage = "all";
+            let fullName = email.split("@")[0];
+            let status = "pending_approval";
+
+            try {
+                const userSnap = await getDoc(doc(db, "users", uid));
+                if (userSnap.exists()) {
+                    const u = userSnap.data();
+                    role = u.role || role;
+                    fullName = u.fullName || fullName;
+                    stage = u.stage || stage;
+                    if (role === "admin") status = "active";
+                }
+            } catch (_) {}
+
+            try {
+                const reqSnap = await getDoc(doc(db, "account_requests", uid));
+                if (reqSnap.exists()) {
+                    const r = reqSnap.data();
+                    if (role !== "admin") role = r.role || role;
+                    fullName = r.fullName || fullName;
+                    stage = r.stage || stage;
+                    if (role !== "admin") status = r.status || status;
+                }
+            } catch (_) {}
+
+            const sessionPayload = {
+                uid,
+                email: cred.user.email,
+                role,
+                stage,
+                fullName,
+                status,
+                emailVerified: Boolean(cred.user.emailVerified),
+                loggedInAt: new Date().toISOString()
+            };
+            saveSessionForRole(role, sessionPayload);
+
+            modalStatus.style.color = "#2f6f5e";
+            modalStatus.textContent = "تم تسجيل الدخول بنجاح؛ جاري فتح لوحتك...";
+            setTimeout(() => {
+                window.location.href = portalFor(role, stage);
+            }, 350);
+        } catch (err) {
+            modalStatus.style.color = "#9e4747";
+            modalStatus.textContent = mapAuthError(err);
+            btn.disabled = false;
+        }
+    });
+
     document.getElementById("registerForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        const btn = document.getElementById("regSubmitBtn");
         const role = document.getElementById("regRole").value;
         const stage = document.getElementById("regStage").value;
         const fullName = document.getElementById("regName").value.trim();
         const code = document.getElementById("regCode").value.trim();
-        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const { email, valid } = normalizeAndValidateEmail(document.getElementById("regEmail").value);
         const password = document.getElementById("regPassword").value;
+
+        if (!valid) {
+            modalStatus.style.color = "#9e4747";
+            modalStatus.textContent = "صيغة البريد الإلكتروني غير صحيحة.";
+            return;
+        }
+        btn.disabled = true;
         modalStatus.style.color = "#1e3a5f";
-        modalStatus.textContent = "جاري الإرسال...";
+        modalStatus.textContent = "جاري إنشاء الحساب وإرساله للإدارة...";
         try {
             const cred = await createUserWithEmailAndPassword(auth, email, password);
             const uid = cred.user.uid;
@@ -284,36 +450,56 @@
                 createdAt: serverTimestamp()
             };
             await setDoc(doc(db, "account_requests", uid), requestDoc, { merge: true });
+            await sendVerificationSafe(cred.user);
 
             const localReqs = JSON.parse(localStorage.getItem("tasamuh_account_requests") || "[]");
             localReqs.unshift({ uid, role, stage, fullName, code, email, status: "pending_approval", createdAt: new Date().toISOString() });
             localStorage.setItem("tasamuh_account_requests", JSON.stringify(localReqs));
 
+            saveSessionForRole(role, {
+                uid,
+                email,
+                role,
+                stage,
+                fullName,
+                code,
+                status: "pending_approval",
+                emailVerified: false,
+                loggedInAt: new Date().toISOString()
+            });
+
             modalStatus.style.color = "#2f6f5e";
-            modalStatus.textContent = "تم إرسال الطلب وربطه بحسابك بنجاح.";
-            e.target.reset();
+            modalStatus.textContent = "تم إنشاء الحساب بنجاح؛ جاري فتح لوحتك (حالة الحساب: غير نشط بانتظار الاعتماد)...";
+            setTimeout(() => {
+                window.location.href = portalFor(role, stage);
+            }, 600);
         } catch (err) {
             modalStatus.style.color = "#9e4747";
-            modalStatus.textContent = err?.message || "تعذّر الإرسال";
+            modalStatus.textContent = mapAuthError(err);
+            btn.disabled = false;
         }
     });
 
     document.getElementById("resetForm").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const email = document.getElementById("resetEmail").value.trim().toLowerCase();
-        try {
-            await sendPasswordResetEmail(auth, email);
-            modalStatus.style.color = "#2f6f5e";
-            modalStatus.textContent = "تم إرسال رابط الاستعادة.";
-            e.target.reset();
-        } catch (err) {
-            modalStatus.style.color = "#9e4747";
-            modalStatus.textContent = err?.message || "تعذّر الإرسال";
-        }
+        const res = await sendResetSafe(auth, document.getElementById("resetEmail").value);
+        modalStatus.style.color = res.ok ? "#2f6f5e" : "#9e4747";
+        modalStatus.textContent = res.message;
+        if (res.ok) e.target.reset();
     });
+
+    document.getElementById("homeLogoutBtn").addEventListener("click", async () => {
+        ["adminSession", "teacherSession", "parentSession", "studentInfo", "tasamuhUser"].forEach((k) => localStorage.removeItem(k));
+        try { await signOut(auth); } catch (_) {}
+        refreshActiveBox();
+        if (window.refreshTasamuhGreeting) window.refreshTasamuhGreeting();
+    });
+
+    refreshActiveBox();
 </script>
+
 <script>
-    function openAccountModal(tab = "register") {
+    function openAccountModal(tab = "login") {
         document.getElementById("accountModal").classList.add("open");
         document.body.classList.add("modal-open");
         switchTab(tab);
@@ -324,12 +510,16 @@
         document.getElementById("modalStatus").textContent = "";
     }
     function switchTab(tab) {
+        const isLogin = tab === "login";
         const isReg = tab === "register";
+        const isReset = tab === "reset";
+        document.getElementById("tab-login").classList.toggle("active", isLogin);
         document.getElementById("tab-register").classList.toggle("active", isReg);
-        document.getElementById("tab-reset").classList.toggle("active", !isReg);
+        document.getElementById("tab-reset").classList.toggle("active", isReset);
+        document.getElementById("loginForm").style.display = isLogin ? "block" : "none";
         document.getElementById("registerForm").style.display = isReg ? "block" : "none";
-        document.getElementById("resetForm").style.display = isReg ? "none" : "block";
-        document.getElementById("modalTitle").textContent = isReg ? "تسجيل حساب جديد" : "استعادة كلمة المرور";
+        document.getElementById("resetForm").style.display = isReset ? "block" : "none";
+        document.getElementById("modalTitle").textContent = isLogin ? "تسجيل الدخول" : (isReg ? "إنشاء حساب جديد" : "استعادة كلمة المرور");
     }
     document.getElementById("accountModal").addEventListener("click", (e) => {
         if (e.target.id === "accountModal") closeAccountModal();
@@ -340,3 +530,4 @@
 <script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
+ 
