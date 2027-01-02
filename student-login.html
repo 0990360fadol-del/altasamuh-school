@@ -3,76 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دخول الطالب - مدارس ورياض التسامح الخاصة</title>
+    <title>تسجيل دخول الطالب - مدارس ورياض التسامح الخاصة</title>
     <link rel="stylesheet" href="stage-theme.css">
     <link rel="stylesheet" href="tasamuh-layout-guard.css">
     <style>
-        body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1e293b; }
-        header { padding: 24px 14px; text-align: center; color: #fff; }
-        header img { width: 68px; height: 68px; object-fit: contain; background: #fff; border-radius: 14px; padding: 4px; border: 1.5px solid #cbd5e1; }
-        header h1 { margin: 8px 0 4px; font-size: clamp(19px, 3.5vw, 24px); }
-        main { max-width: 460px; margin: 24px auto 40px; padding: 0 14px; }
-        .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 22px 18px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
-        .form-group { margin-bottom: 12px; }
-        label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-        input, select { width: 100%; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 10px; font-size: 14px; }
-        .actions { display: grid; gap: 8px; margin-top: 14px; }
-        footer { background: #1e293b; color: #e2e8f0; text-align: center; padding: 16px; font-size: 13px; border-top: 3px solid #7c9a5e; }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip; font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #1e293b; }
+        body { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .auth-card { width: 100%; max-width: 430px; background: #fff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 24px 20px; box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1); text-align: right; }
+        .auth-brand { text-align: center; margin-bottom: 18px; }
+        .auth-brand img { width: 72px; height: 72px; object-fit: contain; background: #fff; border-radius: 16px; padding: 5px; border: 1.5px solid #cbd5e1; }
+        .auth-brand h1 { margin: 10px 0 4px; font-size: 20px; color: #1e293b; }
+        .auth-brand p { margin: 0; font-size: 13px; color: #475569; font-weight: 700; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+        .input-row { display: flex; gap: 6px; align-items: center; }
+        .input-row input, .field input { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #94a3b8; border-radius: 10px; font-size: 14px; }
+        .toggle-btn { flex: 0 0 auto; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; color: #1e293b; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .submit-btn { width: 100%; padding: 12px; border: 1px solid #9b4f6e; border-radius: 11px; background: #9b4f6e; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 4px; }
+        .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+        .auth-links { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; }
+        .link-btn { background: none; border: none; padding: 0; color: #1e3a5f; font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 13px; }
+        .auth-links a { color: #1e3a5f; font-weight: 700; text-decoration: none; }
+        .verify-box { display: none; margin-top: 14px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; gap: 8px; }
+        .verify-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+        .msg { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; line-height: 1.55; }
     </style>
 </head>
-<body data-stage="all">
-<header>
-    <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
-    <h1>بوابة الطالب — مدرسة التسامح الخاصة</h1>
-    <p style="margin:0;font-size:13.5px;opacity:.9;">وزارة التعليم والتربية الوطنية — بنين &amp; بنات</p>
-</header>
+<body data-stage="primary">
+<div class="auth-card">
+    <div class="auth-brand">
+        <img src="logo.png" alt="شعار مدارس ورياض التسامح الخاصة">
+        <h1>مدارس ورياض التسامح الخاصة</h1>
+        <p>تسجيل دخول الطالب</p>
+    </div>
 
-<main>
-    <section class="card">
-        <form id="studentLoginForm">
-            <div class="form-group">
-                <label for="studentName">اسم الطالب / الطالبة</label>
-                <input type="text" id="studentName" required>
+    <form id="studentLoginForm" novalidate>
+        <div class="field">
+            <label for="studentEmail">البريد الإلكتروني</label>
+            <input type="email" id="studentEmail" required autocomplete="username" placeholder="student@example.com">
+        </div>
+        <div class="field">
+            <label for="studentPassword">كلمة المرور</label>
+            <div class="input-row">
+                <input type="password" id="studentPassword" required autocomplete="current-password" placeholder="••••••••">
+                <button type="button" class="toggle-btn" data-toggle-password="studentPassword" aria-pressed="false">إظهار</button>
             </div>
-            <div class="form-group">
-                <label for="studentCode">الرقم الدراسي</label>
-                <input type="text" id="studentCode" required>
-            </div>
-            <div class="form-group">
-                <label for="studentStage">المرحلة الدراسية</label>
-                <select id="studentStage">
-                    <option value="primary">المرحلة الابتدائية</option>
-                    <option value="middle">المرحلة المتوسطة</option>
-                </select>
-            </div>
-            <div class="actions">
-                <button type="submit" class="btn btn-primary">دخول بوابة الطالب</button>
-                <a href="index.html" class="btn">العودة للرئيسية</a>
-            </div>
-        </form>
-    </section>
-</main>
+        </div>
+        <button type="submit" id="studentLoginBtn" class="submit-btn">تسجيل الدخول</button>
+    </form>
 
-<footer>© 2027 مدارس ورياض التسامح الخاصة — بوابة الطالب</footer>
+    <div class="auth-links">
+        <a href="index.html">إنشاء حساب جديد</a>
+        <button type="button" class="link-btn" id="studentResetBtn">استعادة كلمة المرور</button>
+        <a href="index.html">الرئيسية</a>
+    </div>
 
-<script>
-    const stageSelect = document.getElementById("studentStage");
-    stageSelect.addEventListener("change", () => {
-        if (window.setTasamuhStage) window.setTasamuhStage(stageSelect.value);
+    <div id="verificationTools" class="verify-box">
+        <div id="emailVerificationState" style="font-size:12.5px;font-weight:700;"></div>
+        <div class="verify-actions">
+            <button type="button" class="toggle-btn" id="resendVerifyBtn">إعادة إرسال رسالة التحقق</button>
+            <button type="button" class="toggle-btn" id="checkVerifyBtn">تحديث حالة التحقق</button>
+        </div>
+    </div>
+
+    <div id="studentLoginMsg" class="msg"></div>
+</div>
+
+<script src="./session-status.js"></script>
+<script type="module">
+    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+    import { auth, db } from "./firebase-config.js";
+    import {
+        normalizeAndValidateEmail,
+        sendVerificationSafe,
+        refreshVerificationStatus,
+        sendResetSafe,
+        mapAuthError
+    } from "./email-guard.js";
+
+    const form = document.getElementById("studentLoginForm");
+    const emailInput = document.getElementById("studentEmail");
+    const passInput = document.getElementById("studentPassword");
+    const submitBtn = document.getElementById("studentLoginBtn");
+    const msgEl = document.getElementById("studentLoginMsg");
+    const verifyBox = document.getElementById("verificationTools");
+    const verifyState = document.getElementById("emailVerificationState");
+
+    function setMsg(text, color = "#1e3a5f") {
+        msgEl.style.color = color;
+        msgEl.textContent = text;
+    }
+
+    function updateVerifyUI(user) {
+        if (!user) {
+            verifyBox.style.display = "none";
+            return;
+        }
+        verifyBox.style.display = "grid";
+        verifyState.style.color = user.emailVerified ? "#166534" : "#92400e";
+        verifyState.textContent = user.emailVerified
+            ? `حالة البريد (${user.email || ""}): تم التحقق`
+            : `حالة البريد (${user.email || ""}): لم يتم التحقق`;
+    }
+
+    document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.getAttribute("data-toggle-password"));
+            if (!target) return;
+            const show = target.type === "password";
+            target.type = show ? "text" : "password";
+            btn.textContent = show ? "إخفاء" : "إظهار";
+            btn.setAttribute("aria-pressed", String(show));
+        });
     });
 
-    document.getElementById("studentLoginForm").addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const name = document.getElementById("studentName").value.trim();
-        const code = document.getElementById("studentCode").value.trim();
-        const stage = stageSelect.value;
-        localStorage.setItem("studentInfo", JSON.stringify({ name, code, stage }));
-        localStorage.setItem("studentStage", stage);
-        window.location.href = `student-dashboard.html?stage=${encodeURIComponent(stage)}`;
+        const { email, valid } = normalizeAndValidateEmail(emailInput.value);
+        const password = passInput.value || "";
+        if (!valid) {
+            setMsg("صيغة البريد الإلكتروني غير صحيحة.", "#9e4747");
+            return;
+        }
+        submitBtn.disabled = true;
+        setMsg("جاري تسجيل الدخول وفتح بوابة الطالب...", "#1e3a5f");
+
+        try {
+            const cred = await signInWithEmailAndPassword(auth, email, password);
+            const user = cred.user;
+            let role = "student";
+            let fullName = email.split("@")[0];
+            let stage = "primary";
+            let status = "pending_approval";
+
+            try {
+                const reqSnap = await getDoc(doc(db, "account_requests", user.uid));
+                if (reqSnap.exists()) {
+                    const r = reqSnap.data();
+                    role = r.role || role;
+                    fullName = r.fullName || fullName;
+                    stage = r.stage || stage;
+                    status = r.status || status;
+                }
+            } catch (_) {}
+
+            const payload = {
+                uid: user.uid,
+                email: user.email,
+                role,
+                stage,
+                fullName,
+                status,
+                emailVerified: Boolean(user.emailVerified),
+                loggedInAt: new Date().toISOString()
+            };
+            window.TasamuhSession?.clearAllSessions?.();
+            window.TasamuhSession?.setActiveSession?.(payload);
+            localStorage.setItem("tasamuhUser", JSON.stringify(payload));
+            if (stage === "primary" || stage === "middle") {
+                localStorage.setItem("studentStage", stage);
+            }
+            updateVerifyUI(user);
+            const target =
+                role === "admin" ? "admin-dashboard.html" :
+                role === "teacher" ? "teacher-dashboard.html" :
+                role === "parent" ? "parent-dashboard.html" :
+                `student-dashboard.html?stage=${encodeURIComponent(stage)}`;
+            window.location.replace(target);
+        } catch (err) {
+            setMsg(mapAuthError(err), "#9e4747");
+            submitBtn.disabled = false;
+        }
+    });
+
+    document.getElementById("studentResetBtn").addEventListener("click", async () => {
+        const res = await sendResetSafe(auth, emailInput.value);
+        setMsg(res.message, res.ok ? "#166534" : "#9e4747");
+    });
+
+    document.getElementById("resendVerifyBtn").addEventListener("click", async () => {
+        const res = await sendVerificationSafe(auth.currentUser);
+        setMsg(res.message, res.ok ? "#166534" : "#9e4747");
+        updateVerifyUI(auth.currentUser);
+    });
+
+    document.getElementById("checkVerifyBtn").addEventListener("click", async () => {
+        const res = await refreshVerificationStatus(auth.currentUser);
+        setMsg(res.message, res.ok && res.verified ? "#166534" : "#92400e");
+        updateVerifyUI(auth.currentUser);
     });
 </script>
 <script src="./school-branding.js"></script>
 <script src="./stage-theme.js"></script>
-<script src="./tasamuh-bridge.js"></script>
 </body>
 </html>
